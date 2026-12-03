@@ -2,9 +2,131 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title>Inbox</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      color: #2b2140;
+      background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a18cd1, #84fab0);
+      background-size: 400% 400%;
+      animation: bgShift 14s ease infinite;
+      overflow: hidden;
+    }
+
+    @keyframes bgShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* 背景に漂うキラキラ */
+    .sparkle {
+      position: fixed;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
+      animation: floatUp linear infinite;
+      pointer-events: none;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(110vh) scale(0.6); opacity: 0; }
+      15%  { opacity: 1; }
+      to   { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 560px;
+      padding: 56px 40px 48px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 28px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 20px 60px rgba(80, 40, 120, 0.25);
+      animation: popIn 0.9s cubic-bezier(.2, 1.4, .4, 1) both;
+    }
+    @keyframes popIn {
+      from { transform: translateY(30px) scale(0.92); opacity: 0; }
+      to   { transform: none; opacity: 1; }
+    }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 6px 16px;
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      color: #fff;
+      background: linear-gradient(90deg, #f857a6, #ff5858);
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(248, 87, 166, 0.4);
+    }
+
+    h1 {
+      font-size: clamp(32px, 8vw, 48px);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      background: linear-gradient(90deg, #6a11cb, #f857a6, #ff9a44);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .btn {
+      display: block;
+      margin: 36px auto 0;
+      padding: 16px 48px;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(90deg, #6a11cb, #f857a6, #ff9a44, #6a11cb);
+      background-size: 300% 100%;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(106, 17, 203, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s, background-position 0.6s;
+    }
+    .btn:hover {
+      transform: translateY(-3px) scale(1.04);
+      background-position: 100% 0;
+      box-shadow: 0 12px 30px rgba(248, 87, 166, 0.5);
+    }
+    .btn:active { transform: scale(0.97); }
+  </style>
 </head>
 <body>
-  <button type="button" onclick="alert('OK')">クリック</button>
+  <main class="card">
+    <span class="badge">MN INTER-FASHION</span>
+    <button type="button" class="btn" onclick="alert('OK')">クリック</button>
+  </main>
+
+  <script>
+    // 背景のキラキラを生成
+    for (let i = 0; i < 24; i++) {
+      const s = document.createElement("div");
+      const size = 4 + Math.random() * 10;
+      s.className = "sparkle";
+      s.style.width = s.style.height = size + "px";
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.animationDuration = 8 + Math.random() * 10 + "s";
+      s.style.animationDelay = -Math.random() * 18 + "s";
+      document.body.appendChild(s);
+    }
+  </script>
 </body>
 </html>
