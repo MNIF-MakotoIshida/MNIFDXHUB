@@ -1,0 +1,4823 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIGITALCLOTHING AI STUDIO</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Noto Sans JP','Meiryo UI','Meiryo',sans-serif;background:#F0F0F0;color:#111;-webkit-font-smoothing:antialiased}
+#root{height:100%;display:flex;flex-direction:column}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#EEE}::-webkit-scrollbar-thumb{background:#CCC;border-radius:3px}
+input,textarea,button,select{font-family:inherit}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInScale{from{opacity:0;transform:scale(0.97)}to{opacity:1;transform:scale(1)}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.fade-in{animation:fadeIn .4s ease forwards}
+.fade-in-scale{animation:fadeInScale .5s ease forwards}
+.hue-slider{-webkit-appearance:none;appearance:none;width:100%;height:14px;border-radius:7px;outline:none;cursor:pointer;border:1px solid #DDD;background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}
+.hue-slider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#FFF;border:2px solid rgba(0,0,0,0.3);box-shadow:0 1px 4px rgba(0,0,0,0.4);cursor:pointer}
+</style>
+<script>
+
+/* Preact 10 core + hooks + compat (replaces React 18 + ReactDOM 18) */
+!function(n,t){"object"==typeof exports&&"undefined"!=typeof module?t(exports):"function"==typeof define&&define.amd?define(["exports"],t):t((n||self).preact={})}(this,function(n){var t,i,e,r,o,f,u,c,s,a,h,l,p,y,v,d,w="http://www.w3.org/2000/svg",_="http://www.w3.org/1999/xhtml",g=null,m=void 0,b={},k=[],x=/acit|ex(?:s|g|n|p|$)|rph|grid|ows|mnc|ntw|ine[ch]|zoo|^ord|itera/i,M=Array.isArray;function S(n,t){for(var i in t)n[i]=t[i];return n}function T(n){n&&n.parentNode&&n.parentNode.removeChild(n)}function $(n,i,e){var r,o,f,u={};for(f in i)"key"==f?r=i[f]:"ref"==f?o=i[f]:u[f]=i[f];if(arguments.length>2&&(u.children=arguments.length>3?t.call(arguments,2):e),"function"==typeof n&&n.defaultProps!=g)for(f in n.defaultProps)u[f]===m&&(u[f]=n.defaultProps[f]);return C(n,u,r,o,g)}function C(n,t,r,o,f){var u={type:n,props:t,key:r,ref:o,__k:g,__:g,__b:0,__e:g,__c:g,constructor:m,__v:f==g?++e:f,__i:-1,__u:0};return f==g&&i.vnode!=g&&i.vnode(u),u}function I(n){return n.children}function P(n,t){this.props=n,this.context=t}function j(n,t){if(t==g)return n.__?j(n.__,n.__i+1):g;for(var i;t<n.__k.length;t++)if((i=n.__k[t])!=g&&i.__e!=g)return i.__e;return"function"==typeof n.type?j(n):g}function A(n){if(n.__P&&n.__d){var t=n.__v,e=t.__e,r=[],o=[],f=S({},t);f.__v=t.__v+1,i.vnode&&i.vnode(f),E(n.__P,f,t,n.__n,n.__P.namespaceURI,32&t.__u?[e]:g,r,e==g?j(t):e,!!(32&t.__u),o),f.__v=t.__v,f.__.__k[f.__i]=f,J(r,f,o),t.__e=t.__=null,f.__e!=e&&H(f)}}function H(n){if((n=n.__)!=g&&n.__c!=g)return n.__e=n.__c.base=g,n.__k.some(function(t){if(t!=g&&t.__e!=g)return n.__e=n.__c.base=t.__e}),H(n)}function L(n){(!n.__d&&(n.__d=!0)&&o.push(n)&&!F.__r++||f!=i.debounceRendering)&&((f=i.debounceRendering)||u)(F)}function F(){try{for(var n,t=1;o.length;)o.length>t&&o.sort(c),n=o.shift(),t=o.length,A(n)}finally{o.length=F.__r=0}}function O(n,t,i,e,r,o,f,u,c,s,a){var h,l,p,y,v,d,w,_=e&&e.__k||k,x=t.length;for(c=z(i,t,_,c,x),h=0;h<x;h++)(p=i.__k[h])!=g&&(l=-1!=p.__i&&_[p.__i]||b,p.__i=h,d=E(n,p,l,r,o,f,u,c,s,a),y=p.__e,p.ref&&l.ref!=p.ref&&(l.ref&&R(l.ref,g,p),a.push(p.ref,p.__c||y,p)),v==g&&y!=g&&(v=y),(w=!!(4&p.__u))||l.__k===p.__k?(c=N(p,c,n,w),w&&l.__e&&(l.__e=g)):"function"==typeof p.type&&d!==m?c=d:y&&(c=y.nextSibling),p.__u&=-7);return i.__e=v,c}function z(n,t,i,e,r){var o,f,u,c,s,a=i.length,h=a,l=0;for(n.__k=new Array(r),o=0;o<r;o++)(f=t[o])!=g&&"boolean"!=typeof f&&"function"!=typeof f?("string"==typeof f||"number"==typeof f||"bigint"==typeof f||f.constructor==String?f=n.__k[o]=C(g,f,g,g,g):M(f)?f=n.__k[o]=C(I,{children:f},g,g,g):f.constructor===m&&f.__b>0?f=n.__k[o]=C(f.type,f.props,f.key,f.ref?f.ref:g,f.__v):n.__k[o]=f,c=o+l,f.__=n,f.__b=n.__b+1,s=f.__i=V(f,i,c,h),u=g,-1!=s&&(h--,(u=i[s])&&(u.__u|=2)),u==g||u.__v==g?(-1==s&&(r>a?l--:r<a&&l++),"function"!=typeof f.type&&(f.__u|=4)):s!=c&&(s==c-1?l--:s==c+1?l++:(s>c?l--:l++,f.__u|=4))):n.__k[o]=g;if(h)for(o=0;o<a;o++)(u=i[o])!=g&&0==(2&u.__u)&&(u.__e==e&&(e=j(u)),U(u,u));return e}function N(n,t,i,e){var r,o;if("function"==typeof n.type){for(r=n.__k,o=0;r&&o<r.length;o++)r[o]&&(r[o].__=n,t=N(r[o],t,i,e));return t}n.__e!=t&&(e&&(t&&n.type&&!t.parentNode&&(t=j(n)),i.insertBefore(n.__e,t||g)),t=n.__e);do{t=t&&t.nextSibling}while(t!=g&&8==t.nodeType);return t}function V(n,t,i,e){var r,o,f,u=n.key,c=n.type,s=t[i],a=s!=g&&0==(2&s.__u);if(s===g&&null==u||a&&u==s.key&&c==s.type)return i;if(e>(a?1:0))for(r=i-1,o=i+1;r>=0||o<t.length;)if((s=t[f=r>=0?r--:o++])!=g&&0==(2&s.__u)&&u==s.key&&c==s.type)return f;return-1}function q(n,t,i){"-"==t[0]?n.setProperty(t,i==g?"":i):n[t]=i==g?"":"number"!=typeof i||x.test(t)?i:i+"px"}function B(n,t,i,e,r){var o,f;n:if("style"==t)if("string"==typeof i)n.style.cssText=i;else{if("string"==typeof e&&(n.style.cssText=e=""),e)for(t in e)i&&t in i||q(n.style,t,"");if(i)for(t in i)e&&i[t]==e[t]||q(n.style,t,i[t])}else if("o"==t[0]&&"n"==t[1])o=t!=(t=t.replace(l,"$1")),f=t.toLowerCase(),t=f in n||"onFocusOut"==t||"onFocusIn"==t?f.slice(2):t.slice(2),n.l||(n.l={}),n.l[t+o]=i,i?e?i[h]=e[h]:(i[h]=p,n.addEventListener(t,o?v:y,o)):n.removeEventListener(t,o?v:y,o);else{if(r==w)t=t.replace(/xlink(H|:h)/,"h").replace(/sName$/,"s");else if("width"!=t&&"height"!=t&&"href"!=t&&"list"!=t&&"form"!=t&&"tabIndex"!=t&&"download"!=t&&"rowSpan"!=t&&"colSpan"!=t&&"role"!=t&&"popover"!=t&&t in n)try{n[t]=i==g?"":i;break n}catch(n){}"function"==typeof i||(i==g||!1===i&&"-"!=t[4]?n.removeAttribute(t):n.setAttribute(t,"popover"==t&&1==i?"":i))}}function D(n){return function(t){if(this.l){var e=this.l[t.type+n];if(t[a]==g)t[a]=p++;else if(t[a]<e[h])return;return e(i.event?i.event(t):t)}}}function E(n,t,e,r,o,f,u,c,s,a){var h,l,p,y,v,d,w,_,b,x,$,C,j,A,H,L=t.type;if(t.constructor!==m)return g;128&e.__u&&(s=!!(32&e.__u),f=[c=t.__e=e.__e]),(h=i.__b)&&h(t);n:if("function"==typeof L)try{if(_=t.props,b=L.prototype&&L.prototype.render,x=(h=L.contextType)&&r[h.__c],$=h?x?x.props.value:h.__:r,e.__c?w=(l=t.__c=e.__c).__=l.__E:(b?t.__c=l=new L(_,$):(t.__c=l=new P(_,$),l.constructor=L,l.render=W),x&&x.sub(l),l.state||(l.state={}),l.__n=r,p=l.__d=!0,l.__h=[],l._sb=[]),b&&l.__s==g&&(l.__s=l.state),b&&L.getDerivedStateFromProps!=g&&(l.__s==l.state&&(l.__s=S({},l.__s)),S(l.__s,L.getDerivedStateFromProps(_,l.__s))),y=l.props,v=l.state,l.__v=t,p)b&&L.getDerivedStateFromProps==g&&l.componentWillMount!=g&&l.componentWillMount(),b&&l.componentDidMount!=g&&l.__h.push(l.componentDidMount);else{if(b&&L.getDerivedStateFromProps==g&&_!==y&&l.componentWillReceiveProps!=g&&l.componentWillReceiveProps(_,$),t.__v==e.__v||!l.__e&&l.shouldComponentUpdate!=g&&!1===l.shouldComponentUpdate(_,l.__s,$)){t.__v!=e.__v&&(l.props=_,l.state=l.__s,l.__d=!1),t.__e=e.__e,t.__k=e.__k,t.__k.some(function(n){n&&(n.__=t)}),k.push.apply(l.__h,l._sb),l._sb=[],l.__h.length&&u.push(l);break n}l.componentWillUpdate!=g&&l.componentWillUpdate(_,l.__s,$),b&&l.componentDidUpdate!=g&&l.__h.push(function(){l.componentDidUpdate(y,v,d)})}if(l.context=$,l.props=_,l.__P=n,l.__e=!1,C=i.__r,j=0,b)l.state=l.__s,l.__d=!1,C&&C(t),h=l.render(l.props,l.state,l.context),k.push.apply(l.__h,l._sb),l._sb=[];else do{l.__d=!1,C&&C(t),h=l.render(l.props,l.state,l.context),l.state=l.__s}while(l.__d&&++j<25);l.state=l.__s,l.getChildContext!=g&&(r=S(S({},r),l.getChildContext())),b&&!p&&l.getSnapshotBeforeUpdate!=g&&(d=l.getSnapshotBeforeUpdate(y,v)),A=h!=g&&h.type===I&&h.key==g?K(h.props.children):h,c=O(n,M(A)?A:[A],t,e,r,o,f,u,c,s,a),l.base=t.__e,t.__u&=-161,l.__h.length&&u.push(l),w&&(l.__E=l.__=g)}catch(n){if(t.__v=g,s||f!=g)if(n.then){for(t.__u|=s?160:128;c&&8==c.nodeType&&c.nextSibling;)c=c.nextSibling;f[f.indexOf(c)]=g,t.__e=c}else{for(H=f.length;H--;)T(f[H]);G(t)}else t.__e=e.__e,t.__k=e.__k,n.then||G(t);i.__e(n,t,e)}else f==g&&t.__v==e.__v?(t.__k=e.__k,t.__e=e.__e):c=t.__e=Q(e.__e,t,e,r,o,f,u,s,a);return(h=i.diffed)&&h(t),128&t.__u?void 0:c}function G(n){n&&(n.__c&&(n.__c.__e=!0),n.__k&&n.__k.some(G))}function J(n,t,e){for(var r=0;r<e.length;r++)R(e[r],e[++r],e[++r]);i.__c&&i.__c(t,n),n.some(function(t){try{n=t.__h,t.__h=[],n.some(function(n){n.call(t)})}catch(n){i.__e(n,t.__v)}})}function K(n){return"object"!=typeof n||n==g||n.__b>0?n:M(n)?n.map(K):n.constructor!==m?null:S({},n)}function Q(n,e,r,o,f,u,c,s,a){var h,l,p,y,v,d,k,x=r.props||b,S=e.props,$=e.type;if("svg"==$?f=w:"math"==$?f="http://www.w3.org/1998/Math/MathML":f||(f=_),u!=g)for(h=0;h<u.length;h++)if((v=u[h])&&"setAttribute"in v==!!$&&($?v.localName==$:3==v.nodeType)){n=v,u[h]=g;break}if(n==g){if($==g)return document.createTextNode(S);n=document.createElementNS(f,$,S.is&&S),s&&(i.__m&&i.__m(e,u),s=!1),u=g}if($==g)x===S||s&&n.data==S||(n.data=S);else{if(u="textarea"==$&&S.defaultValue!=g?g:u&&t.call(n.childNodes),!s&&u!=g)for(x={},h=0;h<n.attributes.length;h++)x[(v=n.attributes[h]).name]=v.value;for(h in x)v=x[h],"dangerouslySetInnerHTML"==h?p=v:"children"==h||h in S||"value"==h&&"defaultValue"in S||"checked"==h&&"defaultChecked"in S||B(n,h,g,v,f);for(h in S)v=S[h],"children"==h?y=v:"dangerouslySetInnerHTML"==h?l=v:"value"==h?d=v:"checked"==h?k=v:s&&"function"!=typeof v||x[h]===v||B(n,h,v,x[h],f);if(l)s||p&&(l.__html==p.__html||l.__html==n.innerHTML)||(n.innerHTML=l.__html),e.__k=[];else if(p&&(n.innerHTML=""),O("template"==e.type?n.content:n,M(y)?y:[y],e,r,o,"foreignObject"==$?_:f,u,c,u?u[0]:r.__k&&j(r,0),s,a),u!=g)for(h=u.length;h--;)T(u[h]);s&&"textarea"!=$||(h="value","progress"==$&&d==g?n.removeAttribute("value"):d!=m&&(d!==n[h]||"progress"==$&&!d||"option"==$&&d!=x[h])&&B(n,h,d,x[h],f),h="checked",k!=m&&k!=n[h]&&B(n,h,k,x[h],f))}return n}function R(n,t,e){try{if("function"==typeof n){var r="function"==typeof n.__u;r&&n.__u(),r&&t==g||(n.__u=n(t))}else n.current=t}catch(n){i.__e(n,e)}}function U(n,t,e){var r,o;if(i.unmount&&i.unmount(n),(r=n.ref)&&(r.current&&r.current!=n.__e||R(r,g,t)),(r=n.__c)!=g){if(r.componentWillUnmount)try{r.componentWillUnmount()}catch(n){i.__e(n,t)}r.base=r.__P=g}if(r=n.__k)for(o=0;o<r.length;o++)r[o]&&U(r[o],t,e||"function"!=typeof n.type);e||T(n.__e),n.__c=n.__=n.__e=m}function W(n,t,i){return this.constructor(n,i)}function X(n,e,r){var o,f,u,c;e==document&&(e=document.documentElement),i.__&&i.__(n,e),f=(o="function"==typeof r)?g:r&&r.__k||e.__k,u=[],c=[],E(e,n=(!o&&r||e).__k=$(I,g,[n]),f||b,b,e.namespaceURI,!o&&r?[r]:f?g:e.firstChild?t.call(e.childNodes):g,u,!o&&r?r:f?f.__e:e.firstChild,o,c),J(u,n,c)}t=k.slice,i={__e:function(n,t,i,e){for(var r,o,f;t=t.__;)if((r=t.__c)&&!r.__)try{if((o=r.constructor)&&o.getDerivedStateFromError!=g&&(r.setState(o.getDerivedStateFromError(n)),f=r.__d),r.componentDidCatch!=g&&(r.componentDidCatch(n,e||{}),f=r.__d),f)return r.__E=r}catch(t){n=t}throw n}},e=0,r=function(n){return n!=g&&n.constructor===m},P.prototype.setState=function(n,t){var i;i=this.__s!=g&&this.__s!=this.state?this.__s:this.__s=S({},this.state),"function"==typeof n&&(n=n(S({},i),this.props)),n&&S(i,n),n!=g&&this.__v&&(t&&this._sb.push(t),L(this))},P.prototype.forceUpdate=function(n){this.__v&&(this.__e=!0,n&&this.__h.push(n),L(this))},P.prototype.render=I,o=[],u="function"==typeof Promise?Promise.prototype.then.bind(Promise.resolve()):setTimeout,c=function(n,t){return n.__v.__b-t.__v.__b},F.__r=0,s=Math.random().toString(8),a="__d"+s,h="__a"+s,l=/(PointerCapture)$|Capture$/i,p=0,y=D(!1),v=D(!0),d=0,n.Component=P,n.Fragment=I,n.cloneElement=function(n,i,e){var r,o,f,u,c=S({},n.props);for(f in n.type&&n.type.defaultProps&&(u=n.type.defaultProps),i)"key"==f?r=i[f]:"ref"==f?o=i[f]:c[f]=i[f]===m&&u!=m?u[f]:i[f];return arguments.length>2&&(c.children=arguments.length>3?t.call(arguments,2):e),C(n.type,c,r||n.key,o||n.ref,g)},n.createContext=function(n){function t(n){var i,e;return this.getChildContext||(i=new Set,(e={})[t.__c]=this,this.getChildContext=function(){return e},this.componentWillUnmount=function(){i=g},this.shouldComponentUpdate=function(n){this.props.value!=n.value&&i.forEach(function(n){n.__e=!0,L(n)})},this.sub=function(n){i.add(n);var t=n.componentWillUnmount;n.componentWillUnmount=function(){i&&i.delete(n),t&&t.call(n)}}),n.children}return t.__c="__cC"+d++,t.__=n,t.Provider=t.__l=(t.Consumer=function(n,t){return n.children(t)}).contextType=t,t},n.createElement=$,n.createRef=function(){return{current:g}},n.h=$,n.hydrate=function n(t,i){X(t,i,n)},n.isValidElement=r,n.options=i,n.render=X,n.toChildArray=function n(t,i){return i=i||[],t==g||"boolean"==typeof t||(M(t)?t.some(function(t){n(t,i)}):i.push(t)),i}});
+//# sourceMappingURL=preact.umd.js.map
+!function(n,t){"object"==typeof exports&&"undefined"!=typeof module?t(exports,require("preact")):"function"==typeof define&&define.amd?define(["exports","preact"],t):t((n||self).preactHooks={},n.preact)}(this,function(n,t){var u,r,i,o,f=0,c=[],e=t.options,a=e.__b,v=e.__r,l=e.diffed,d=e.__c,s=e.unmount,p=e.__;function y(n,t){e.__h&&e.__h(r,n,f||t),f=0;var u=r.__H||(r.__H={__:[],__h:[]});return n>=u.__.length&&u.__.push({}),u.__[n]}function h(n){return f=1,m(j,n)}function m(n,t,i){var o=y(u++,2);if(o.t=n,!o.__c&&(o.__=[i?i(t):j(void 0,t),function(n){var t=o.__N?o.__N[0]:o.__[0],u=o.t(t,n);t!==u&&(o.__N=[u,o.__[1]],o.__c.setState({}))}],o.__c=r,!r.__f)){var f=function(n,t,u){if(!o.__c.__H)return!0;var r=o.__c.__H.__.filter(function(n){return n.__c});if(r.every(function(n){return!n.__N}))return!c||c.call(this,n,t,u);var i=o.__c.props!==n;return r.some(function(n){if(n.__N){var t=n.__[0];n.__=n.__N,n.__N=void 0,t!==n.__[0]&&(i=!0)}}),c&&c.call(this,n,t,u)||i};r.__f=!0;var c=r.shouldComponentUpdate,e=r.componentWillUpdate;r.componentWillUpdate=function(n,t,u){if(this.__e){var r=c;c=void 0,f(n,t,u),c=r}e&&e.call(this,n,t,u)},r.shouldComponentUpdate=f}return o.__N||o.__}function T(n,t){var i=y(u++,4);!e.__s&&g(i.__H,t)&&(i.__=n,i.u=t,r.__h.push(i))}function _(n,t){var r=y(u++,7);return g(r.__H,t)&&(r.__=n(),r.__H=t,r.__h=n),r.__}function b(){for(var n;n=c.shift();){var t=n.__H;if(n.__P&&t)try{t.__h.some(A),t.__h.some(F),t.__h=[]}catch(u){t.__h=[],e.__e(u,n.__v)}}}e.__b=function(n){r=null,a&&a(n)},e.__=function(n,t){n&&t.__k&&t.__k.__m&&(n.__m=t.__k.__m),p&&p(n,t)},e.__r=function(n){v&&v(n),u=0;var t=(r=n.__c).__H;t&&(i===r?(t.__h=[],r.__h=[],t.__.some(function(n){n.__N&&(n.__=n.__N),n.u=n.__N=void 0})):(t.__h.some(A),t.__h.some(F),t.__h=[],u=0)),i=r},e.diffed=function(n){l&&l(n);var t=n.__c;t&&t.__H&&(t.__H.__h.length&&(1!==c.push(t)&&o===e.requestAnimationFrame||((o=e.requestAnimationFrame)||x)(b)),t.__H.__.some(function(n){n.u&&(n.__H=n.u),n.u=void 0})),i=r=null},e.__c=function(n,t){t.some(function(n){try{n.__h.some(A),n.__h=n.__h.filter(function(n){return!n.__||F(n)})}catch(u){t.some(function(n){n.__h&&(n.__h=[])}),t=[],e.__e(u,n.__v)}}),d&&d(n,t)},e.unmount=function(n){s&&s(n);var t,u=n.__c;u&&u.__H&&(u.__H.__.some(function(n){try{A(n)}catch(n){t=n}}),u.__H=void 0,t&&e.__e(t,u.__v))};var q="function"==typeof requestAnimationFrame;function x(n){var t,u=function(){clearTimeout(r),q&&cancelAnimationFrame(t),setTimeout(n)},r=setTimeout(u,35);q&&(t=requestAnimationFrame(u))}function A(n){var t=r,u=n.__c;"function"==typeof u&&(n.__c=void 0,u()),r=t}function F(n){var t=r;n.__c=n.__(),r=t}function g(n,t){return!n||n.length!==t.length||t.some(function(t,u){return t!==n[u]})}function j(n,t){return"function"==typeof t?t(n):t}n.useCallback=function(n,t){return f=8,_(function(){return n},t)},n.useContext=function(n){var t=r.context[n.__c],i=y(u++,9);return i.c=n,t?(null==i.__&&(i.__=!0,t.sub(r)),t.props.value):n.__},n.useDebugValue=function(n,t){e.useDebugValue&&e.useDebugValue(t?t(n):n)},n.useEffect=function(n,t){var i=y(u++,3);!e.__s&&g(i.__H,t)&&(i.__=n,i.u=t,r.__H.__h.push(i))},n.useErrorBoundary=function(n){var t=y(u++,10),i=h();return t.__=n,r.componentDidCatch||(r.componentDidCatch=function(n,u){t.__&&t.__(n,u),i[1](n)}),[i[0],function(){i[1](void 0)}]},n.useId=function(){var n=y(u++,11);if(!n.__){for(var t=r.__v;null!==t&&!t.__m&&null!==t.__;)t=t.__;var i=t.__m||(t.__m=[0,0]);n.__="P"+i[0]+"-"+i[1]++}return n.__},n.useImperativeHandle=function(n,t,u){f=6,T(function(){if("function"==typeof n){var u=n(t());return function(){n(null),u&&"function"==typeof u&&u()}}if(n)return n.current=t(),function(){return n.current=null}},null==u?u:u.concat(n))},n.useLayoutEffect=T,n.useMemo=_,n.useReducer=m,n.useRef=function(n){return f=5,_(function(){return{current:n}},[])},n.useState=h});
+//# sourceMappingURL=hooks.umd.js.map
+!function(n,t){"object"==typeof exports&&"undefined"!=typeof module?t(exports,require("preact"),require("preact/hooks")):"function"==typeof define&&define.amd?define(["exports","preact","preact/hooks"],t):t((n||self).preactCompat={},n.preact,n.preactHooks)}(this,function(n,t,e){function r(n,t){for(var e in t)n[e]=t[e];return n}function u(n,t){for(var e in n)if("__source"!==e&&!(e in t))return!0;for(var r in t)if("__source"!==r&&n[r]!==t[r])return!0;return!1}function o(n,t){var r=t(),u=e.useState({t:{__:r,u:t}}),o=u[0].t,c=u[1];return e.useLayoutEffect(function(){o.__=r,o.u=t,i(o)&&c({t:o})},[n,r,t]),e.useEffect(function(){return i(o)&&c({t:o}),n(function(){i(o)&&c({t:o})})},[n]),r}function i(n){try{return!((t=n.__)===(e=n.u())&&(0!==t||1/t==1/e)||t!=t&&e!=e)}catch(n){return!0}var t,e}function c(n){n()}function f(n){return n}function l(){return[!1,c]}var a=e.useLayoutEffect;function s(n,t){this.props=n,this.context=t}function h(n,e){function r(n){var t=this.props.ref;return t!=n.ref&&t&&("function"==typeof t?t(null):t.current=null),e?!e(this.props,n)||t!=n.ref:u(this.props,n)}function o(e){return this.shouldComponentUpdate=r,t.createElement(n,e)}return o.displayName="Memo("+(n.displayName||n.name)+")",o.__f=o.prototype.isReactComponent=!0,o.type=n,o}(s.prototype=new t.Component).isPureReactComponent=!0,s.prototype.shouldComponentUpdate=function(n,t){return u(this.props,n)||u(this.state,t)};var d=t.options.__b;t.options.__b=function(n){n.type&&n.type.__f&&n.ref&&(n.props.ref=n.ref,n.ref=null),d&&d(n)};var v="undefined"!=typeof Symbol&&Symbol.for&&Symbol.for("react.forward_ref")||3911;function p(n){function t(t){var e=r({},t);return delete e.ref,n(e,t.ref||null)}return t.$$typeof=v,t.render=n,t.prototype.isReactComponent=t.__f=!0,t.displayName="ForwardRef("+(n.displayName||n.name)+")",t}var m=function(n,e){return null==n?null:t.toChildArray(t.toChildArray(n).map(e))},b={map:m,forEach:m,count:function(n){return n?t.toChildArray(n).length:0},only:function(n){var e=t.toChildArray(n);if(1!==e.length)throw"Children.only";return e[0]},toArray:t.toChildArray},y=t.options.__e;t.options.__e=function(n,t,e,r){if(n.then)for(var u,o=t;o=o.__;)if((u=o.__c)&&u.__c)return null==t.__e&&(t.__e=e.__e,t.__k=e.__k),u.__c(n,t);y(n,t,e,r)};var _=t.options.unmount;function g(n,t,e){return n&&(n.__c&&n.__c.__H&&(n.__c.__H.__.forEach(function(n){"function"==typeof n.__c&&n.__c()}),n.__c.__H=null),null!=(n=r({},n)).__c&&(n.__c.__P===e&&(n.__c.__P=t),n.__c.__e=!0,n.__c=null),n.__k=n.__k&&n.__k.map(function(n){return g(n,t,e)})),n}function S(n,t,e){return n&&e&&(n.__v=null,n.__k=n.__k&&n.__k.map(function(n){return S(n,t,e)}),n.__c&&n.__c.__P===t&&(n.__e&&e.appendChild(n.__e),n.__c.__e=!0,n.__c.__P=e)),n}function E(){this.__u=0,this.o=null,this.__b=null}function C(n){var t=n.__&&n.__.__c;return t&&t.__a&&t.__a(n)}function O(n){var e,r,u,o=null;function i(i){if(e||(e=n()).then(function(n){n&&(o=n.default||n),u=!0},function(n){r=n,u=!0}),r)throw r;if(!u)throw e;return o?t.createElement(o,i):null}return i.displayName="Lazy",i.__f=!0,i}function R(){this.i=null,this.l=null}t.options.unmount=function(n){var t=n.__c;t&&(t.__z=!0),t&&t.__R&&t.__R(),t&&32&n.__u&&(n.type=null),_&&_(n)},(E.prototype=new t.Component).__c=function(n,t){var e=t.__c,r=this;null==r.o&&(r.o=[]),r.o.push(e);var u=C(r.__v),o=!1,i=function(){o||r.__z||(o=!0,e.__R=null,u?u(f):f())};e.__R=i;var c=e.__P;e.__P=null;var f=function(){if(!--r.__u){if(r.state.__a){var n=r.state.__a;r.__v.__k[0]=S(n,n.__c.__P,n.__c.__O)}var t;for(r.setState({__a:r.__b=null});t=r.o.pop();)t.__P=c,t.forceUpdate()}};r.__u++||32&t.__u||r.setState({__a:r.__b=r.__v.__k[0]}),n.then(i,i)},E.prototype.componentWillUnmount=function(){this.o=[]},E.prototype.render=function(n,e){if(this.__b){if(this.__v.__k){var r=document.createElement("div"),u=this.__v.__k[0].__c;this.__v.__k[0]=g(this.__b,r,u.__O=u.__P)}this.__b=null}var o=e.__a&&t.createElement(t.Fragment,null,n.fallback);return o&&(o.__u&=-33),[t.createElement(t.Fragment,null,e.__a?null:n.children),o]};var x=function(n,t,e){if(++e[1]===e[0]&&n.l.delete(t),n.props.revealOrder&&("t"!==n.props.revealOrder[0]||!n.l.size))for(e=n.i;e;){for(;e.length>3;)e.pop()();if(e[1]<e[0])break;n.i=e=e[2]}};function w(n){return this.getChildContext=function(){return n.context},n.children}function j(n){var e=this,r=n.h;if(e.componentWillUnmount=function(){t.render(null,e.v),e.v=null,e.h=null},e.h&&e.h!==r&&e.componentWillUnmount(),!e.v){for(var u=e.__v;null!==u&&!u.__m&&null!==u.__;)u=u.__;e.h=r,e.v={nodeType:1,parentNode:r,childNodes:[],__k:{__m:u.__m},contains:function(){return!0},namespaceURI:r.namespaceURI,insertBefore:function(n,t){this.childNodes.push(n),e.h.insertBefore(n,t)},removeChild:function(n){this.childNodes.splice(this.childNodes.indexOf(n)>>>1,1),e.h.removeChild(n)}}}t.render(t.createElement(w,{context:e.context},n.__v),e.v)}function k(n,e){var r=t.createElement(j,{__v:n,h:e});return r.containerInfo=e,r}(R.prototype=new t.Component).__a=function(n){var t=this,e=C(t.__v),r=t.l.get(n);return r[0]++,function(u){var o=function(){t.props.revealOrder?(r.push(u),x(t,n,r)):u()};e?e(o):o()}},R.prototype.render=function(n){this.i=null,this.l=new Map;var e=t.toChildArray(n.children);n.revealOrder&&"b"===n.revealOrder[0]&&e.reverse();for(var r=e.length;r--;)this.l.set(e[r],this.i=[1,0,this.i]);return n.children},R.prototype.componentDidUpdate=R.prototype.componentDidMount=function(){var n=this;this.l.forEach(function(t,e){x(n,e,t)})};var I="undefined"!=typeof Symbol&&Symbol.for&&Symbol.for("react.element")||60103,T=/^(?:accent|alignment|arabic|baseline|cap|clip(?!PathU)|color|dominant|fill|flood|font|glyph(?!R)|horiz|image(!S)|letter|lighting|marker(?!H|W|U)|overline|paint|pointer|shape|stop|strikethrough|stroke|text(?!L)|transform|underline|unicode|units|v|vector|vert|word|writing|x(?!C))[A-Z]/,M=/^on(Ani|Tra|Tou|BeforeInp|Compo)/,N=/[A-Z0-9]/g,A="undefined"!=typeof document,D=function(n){return("undefined"!=typeof Symbol&&"symbol"==typeof Symbol()?/fil|che|rad/:/fil|che|ra/).test(n)};function L(n,e,r){return null==e.__k&&(e.textContent=""),t.render(n,e),"function"==typeof r&&r(),n?n.__c:null}function U(n,e,r){return t.hydrate(n,e),"function"==typeof r&&r(),n?n.__c:null}t.Component.prototype.isReactComponent=!0,["componentWillMount","componentWillReceiveProps","componentWillUpdate"].forEach(function(n){Object.defineProperty(t.Component.prototype,n,{configurable:!0,get:function(){return this["UNSAFE_"+n]},set:function(t){Object.defineProperty(this,n,{configurable:!0,writable:!0,value:t})}})});var F=t.options.event;t.options.event=function(n){return F&&(n=F(n)),n.persist=function(){},n.isPropagationStopped=function(){return this.cancelBubble},n.isDefaultPrevented=function(){return this.defaultPrevented},n.nativeEvent=n};var V,W={configurable:!0,get:function(){return this.class}},P=t.options.vnode;t.options.vnode=function(n){"string"==typeof n.type&&function(n){var e=n.props,r=n.type,u={},o=-1==r.indexOf("-");for(var i in e){var c=e[i];if(!("value"===i&&"defaultValue"in e&&null==c||A&&"children"===i&&"noscript"===r||"class"===i||"className"===i)){var f=i.toLowerCase();"defaultValue"===i&&"value"in e&&null==e.value?i="value":"download"===i&&!0===c?c="":"translate"===f&&"no"===c?c=!1:"o"===f[0]&&"n"===f[1]?"ondoubleclick"===f?i="ondblclick":"onchange"!==f||"input"!==r&&"textarea"!==r||D(e.type)?"onfocus"===f?i="onfocusin":"onblur"===f?i="onfocusout":M.test(i)&&(i=f):f=i="oninput":o&&T.test(i)?i=i.replace(N,"-$&").toLowerCase():null===c&&(c=void 0),"oninput"===f&&u[i=f]&&(i="oninputCapture"),u[i]=c}}"select"==r&&(u.multiple&&Array.isArray(u.value)&&(u.value=t.toChildArray(e.children).forEach(function(n){n.props.selected=-1!=u.value.indexOf(n.props.value)})),null!=u.defaultValue&&(u.value=t.toChildArray(e.children).forEach(function(n){n.props.selected=u.multiple?-1!=u.defaultValue.indexOf(n.props.value):u.defaultValue==n.props.value}))),e.class&&!e.className?(u.class=e.class,Object.defineProperty(u,"className",W)):e.className&&(u.class=u.className=e.className),n.props=u}(n),n.$$typeof=I,P&&P(n)};var z=t.options.__r;t.options.__r=function(n){z&&z(n),V=n.__c};var B=t.options.diffed;t.options.diffed=function(n){B&&B(n);var t=n.props,e=n.__e;null!=e&&"textarea"===n.type&&"value"in t&&t.value!==e.value&&(e.value=null==t.value?"":t.value),V=null};var H={ReactCurrentDispatcher:{current:{readContext:function(n){return V.__n[n.__c].props.value},useCallback:e.useCallback,useContext:e.useContext,useDebugValue:e.useDebugValue,useDeferredValue:f,useEffect:e.useEffect,useId:e.useId,useImperativeHandle:e.useImperativeHandle,useInsertionEffect:a,useLayoutEffect:e.useLayoutEffect,useMemo:e.useMemo,useReducer:e.useReducer,useRef:e.useRef,useState:e.useState,useSyncExternalStore:o,useTransition:l}}},q="18.3.1";function Z(n){return t.createElement.bind(null,n)}function Y(n){return!!n&&n.$$typeof===I}function $(n){return Y(n)&&n.type===t.Fragment}function G(n){return!!n&&"string"==typeof n.displayName&&0==n.displayName.indexOf("Memo(")}function J(n){return Y(n)?t.cloneElement.apply(null,arguments):n}function K(n){return!!n.__k&&(t.render(null,n),!0)}function Q(n){return n&&(n.base||1===n.nodeType&&n)||null}var X=function(n,t){return n(t)},nn=function(n,e){var r=t.options.debounceRendering;t.options.debounceRendering=function(n){return n()};var u=n(e);return t.options.debounceRendering=r,u},tn=Y,en={useState:e.useState,useId:e.useId,useReducer:e.useReducer,useEffect:e.useEffect,useLayoutEffect:e.useLayoutEffect,useInsertionEffect:a,useTransition:l,useDeferredValue:f,useSyncExternalStore:o,startTransition:c,useRef:e.useRef,useImperativeHandle:e.useImperativeHandle,useMemo:e.useMemo,useCallback:e.useCallback,useContext:e.useContext,useDebugValue:e.useDebugValue,version:q,Children:b,render:L,hydrate:U,unmountComponentAtNode:K,createPortal:k,createElement:t.createElement,createContext:t.createContext,createFactory:Z,cloneElement:J,createRef:t.createRef,Fragment:t.Fragment,isValidElement:Y,isElement:tn,isFragment:$,isMemo:G,findDOMNode:Q,Component:t.Component,PureComponent:s,memo:h,forwardRef:p,flushSync:nn,unstable_batchedUpdates:X,StrictMode:t.Fragment,Suspense:E,SuspenseList:R,lazy:O,__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED:H};Object.defineProperty(n,"Component",{enumerable:!0,get:function(){return t.Component}}),Object.defineProperty(n,"Fragment",{enumerable:!0,get:function(){return t.Fragment}}),Object.defineProperty(n,"StrictMode",{enumerable:!0,get:function(){return t.Fragment}}),Object.defineProperty(n,"createContext",{enumerable:!0,get:function(){return t.createContext}}),Object.defineProperty(n,"createElement",{enumerable:!0,get:function(){return t.createElement}}),Object.defineProperty(n,"createRef",{enumerable:!0,get:function(){return t.createRef}}),n.Children=b,n.PureComponent=s,n.Suspense=E,n.SuspenseList=R,n.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED=H,n.cloneElement=J,n.createFactory=Z,n.createPortal=k,n.default=en,n.findDOMNode=Q,n.flushSync=nn,n.forwardRef=p,n.hydrate=U,n.isElement=tn,n.isFragment=$,n.isMemo=G,n.isValidElement=Y,n.lazy=O,n.memo=h,n.render=L,n.startTransition=c,n.unmountComponentAtNode=K,n.unstable_batchedUpdates=X,n.useDeferredValue=f,n.useInsertionEffect=a,n.useSyncExternalStore=o,n.useTransition=l,n.version=q,Object.keys(e).forEach(function(t){"default"===t||n.hasOwnProperty(t)||Object.defineProperty(n,t,{enumerable:!0,get:function(){return e[t]}})})});
+//# sourceMappingURL=compat.umd.js.map
+/* React / ReactDOM global shim */
+window.React = Object.assign({}, window.preactCompat, {
+  version: '18.3.1-preact'
+});
+__log("②Preact loaded");
+window.ReactDOM = {
+  render: window.preactCompat.render,
+  createRoot: function(container) {
+    return {
+      render: function(element) {
+        window.preactCompat.render(element, container);
+      },
+      unmount: function() {
+        window.preactCompat.render(null, container);
+      }
+    };
+  }
+};
+
+</script>
+<script>
+
+
+const {
+  useState,
+  useRef,
+  useCallback,
+  useEffect
+} = React;
+const ADMIN_EMAIL = 'r.mikoshiba@mn-interfashion.com';
+const INITIAL_ACCOUNTS = [{
+  id: 'r.mikoshiba@mn-interfashion.com',
+  pw: 'd5447@',
+  role: 'admin',
+  name: '管理者'
+}, {
+  id: 'DIGICLO01',
+  pw: 'DC1202',
+  role: 'user',
+  name: 'DIGICLO01'
+}, {
+  id: 'sa.nosaka@mn-interfashion.com',
+  pw: 'h6260@',
+  role: 'user',
+  name: 'sa.nosaka'
+}];
+
+/* ═══ Firebase Cloud Sync ═══ */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDsF6uR1co5tu_u-HJp-KhgLkrZzuqKFPU",
+  authDomain: "digitalclothing-studioo.firebaseapp.com",
+  databaseURL: "https://digitalclothing-studioo-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "digitalclothing-studioo",
+  storageBucket: "digitalclothing-studioo.firebasestorage.app",
+  messagingSenderId: "921533599799",
+  appId: "1:921533599799:web:66440145ab3f30812b2fb2"
+};
+let fbDb = null;
+let fbRef = null;
+try {
+  if (typeof firebase !== 'undefined' && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.databaseURL) {
+    firebase.initializeApp(FIREBASE_CONFIG);
+    fbDb = firebase.database();
+    fbRef = fbDb.ref('dc_accounts');
+    console.log('Firebase connected');
+  }
+} catch (e) {
+  console.warn('Firebase init failed:', e);
+}
+
+// Cloud sync functions
+async function fbLoadAccounts() {
+  if (!fbRef) return null;
+  try {
+    const snap = await fbRef.once('value');
+    const data = snap.val();
+    if (data && Array.isArray(data) && data.length > 0) return data;
+  } catch (e) {
+    console.warn('Firebase load failed:', e);
+  }
+  return null;
+}
+async function fbSaveAccounts(accounts) {
+  if (!fbRef) return;
+  try {
+    await fbRef.set(accounts);
+  } catch (e) {
+    console.warn('Firebase save failed:', e);
+  }
+}
+const MODEL_IMAGE = 'gemini-3.1-flash-image-preview';
+const MODEL_TEXT = 'gemini-2.5-flash';
+const MODEL_TEXT_LITE = 'gemini-3.1-flash-lite-preview';
+const ICON_IMG = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const ICON_SKT = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const GAS_BASE = ''; /* Azure: 同一サイト内の相対パス */
+const MODEL_GEN_URL = '/modelgen.html';
+const MASK_PAINT_URL = '/maskpaint.html';
+const CLOTHES_ARRANGER_URL = '/clothesarranger.html';
+const ICON_ARRANGER = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const COLOR_CHANGER_URL = '/colorchanger.html';
+const ICON_COLOR = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const ICON_MODEL = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const ICON_MASK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const ICON_TRY = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const inp = {
+  width: '100%',
+  border: '1px solid #E0E0E0',
+  borderRadius: 2,
+  padding: '10px 14px',
+  fontSize: 14,
+  outline: 'none',
+  color: '#111',
+  background: '#FAFAFA'
+};
+const btnP = {
+  background: '#111',
+  color: '#FFF',
+  border: 'none',
+  borderRadius: 2,
+  padding: '11px 20px',
+  fontSize: 13,
+  fontWeight: 600,
+  letterSpacing: '0.08em',
+  cursor: 'pointer'
+};
+const btnS = {
+  background: '#F5F5F5',
+  color: '#444',
+  border: '1px solid #E0E0E0',
+  borderRadius: 2,
+  padding: '8px 15px',
+  fontSize: 12,
+  fontWeight: 600,
+  cursor: 'pointer'
+};
+const sec = {
+  background: '#FFF',
+  border: '1px solid #EBEBEB',
+  borderRadius: 2,
+  padding: '26px 28px',
+  marginBottom: 14
+};
+const secT = {
+  fontSize: 10,
+  fontWeight: 700,
+  letterSpacing: '0.15em',
+  color: '#888',
+  textTransform: 'uppercase',
+  marginBottom: 18,
+  display: 'flex',
+  alignItems: 'center',
+  gap: 8
+};
+const stepN = {
+  width: 20,
+  height: 20,
+  background: '#111',
+  color: '#FFF',
+  borderRadius: '50%',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  fontSize: 10,
+  fontWeight: 700,
+  flexShrink: 0
+};
+const chip = a => ({
+  padding: '7px 14px',
+  borderRadius: 100,
+  fontSize: 12,
+  fontWeight: 500,
+  cursor: 'pointer',
+  border: `1.5px solid ${a ? '#111' : '#E0E0E0'}`,
+  background: a ? '#111' : '#FAFAFA',
+  color: a ? '#FFF' : '#555',
+  transition: 'all 0.15s',
+  whiteSpace: 'nowrap'
+});
+const dz = {
+  border: '1.5px dashed #D0D0D0',
+  borderRadius: 2,
+  textAlign: 'center',
+  cursor: 'pointer',
+  transition: 'all 0.2s',
+  background: '#FAFAFA'
+};
+const MATERIALS = [{
+  id: 'cotton',
+  name: 'Cotton',
+  ja: 'コットン',
+  desc: 'breathable woven cotton fabric'
+}, {
+  id: 'linen',
+  name: 'Linen',
+  ja: 'リネン',
+  desc: 'natural linen fabric with slightly rough surface'
+}, {
+  id: 'silk',
+  name: 'Silk',
+  ja: 'シルク',
+  desc: 'lustrous smooth silk with gentle sheen'
+}, {
+  id: 'denim',
+  name: 'Denim',
+  ja: 'デニム',
+  desc: 'sturdy indigo denim with visible twill weave'
+}, {
+  id: 'wool',
+  name: 'Wool',
+  ja: 'ウール',
+  desc: 'warm soft wool fabric'
+}, {
+  id: 'polyester',
+  name: 'Polyester',
+  ja: 'ポリエステル',
+  desc: 'smooth synthetic polyester'
+}, {
+  id: 'nylon-glossy',
+  name: 'Nylon (Glossy)',
+  ja: 'ナイロン（光沢あり）',
+  desc: 'glossy shiny nylon fabric with reflective smooth surface and visible sheen'
+}, {
+  id: 'nylon-matte',
+  name: 'Nylon (Matte)',
+  ja: 'ナイロン（光沢なし）',
+  desc: 'matte nylon fabric with flat non-reflective smooth surface, no sheen'
+}, {
+  id: 'leather',
+  name: 'Leather',
+  ja: 'レザー',
+  desc: 'genuine leather with natural grain'
+}, {
+  id: 'velvet',
+  name: 'Velvet',
+  ja: 'ベルベット',
+  desc: 'luxurious velvet with deep pile'
+}, {
+  id: 'tweed',
+  name: 'Tweed',
+  ja: 'ツイード',
+  desc: 'classic tweed with woven multicolor thread'
+}, {
+  id: 'chiffon',
+  name: 'Chiffon',
+  ja: 'シフォン',
+  desc: 'sheer lightweight chiffon'
+}, {
+  id: 'knit',
+  name: 'Knit',
+  ja: 'ニット',
+  desc: 'stretchy knitted fabric'
+}, {
+  id: 'fleece',
+  name: 'Fleece',
+  ja: 'フリース',
+  desc: 'soft fluffy fleece'
+}];
+const PRESET_COLORS = [{
+  name: 'White',
+  hex: '#FFFFFF'
+}, {
+  name: 'Ivory',
+  hex: '#FFFFF0'
+}, {
+  name: 'Light Gray',
+  hex: '#C8C8C8'
+}, {
+  name: 'Charcoal',
+  hex: '#36454F'
+}, {
+  name: 'Black',
+  hex: '#1A1A1A'
+}, {
+  name: 'Beige',
+  hex: '#F0E4D0'
+}, {
+  name: 'Camel',
+  hex: '#C19A6B'
+}, {
+  name: 'Brown',
+  hex: '#6B3A2A'
+}, {
+  name: 'Blush',
+  hex: '#D4A0A0'
+}, {
+  name: 'Coral',
+  hex: '#E8725A'
+}, {
+  name: 'Red',
+  hex: '#CC2233'
+}, {
+  name: 'Burgundy',
+  hex: '#800020'
+}, {
+  name: 'Orange',
+  hex: '#E87830'
+}, {
+  name: 'Mustard',
+  hex: '#D4A017'
+}, {
+  name: 'Olive',
+  hex: '#6B7A2E'
+}, {
+  name: 'Forest',
+  hex: '#2D5A27'
+}, {
+  name: 'Sky',
+  hex: '#6EB5D4'
+}, {
+  name: 'Navy',
+  hex: '#1B2A4A'
+}, {
+  name: 'Lavender',
+  hex: '#9E8EC0'
+}, {
+  name: 'Purple',
+  hex: '#5B2C6F'
+}];
+const RATIOS = [{
+  v: '1:1',
+  l: '1:1'
+}, {
+  v: '3:2',
+  l: '3:2 横'
+}, {
+  v: '4:3',
+  l: '4:3 横'
+}, {
+  v: '3:4',
+  l: '3:4 縦'
+}, {
+  v: '2:3',
+  l: '2:3 縦'
+}];
+function hexToHsv(hex) {
+  const r = parseInt(hex.slice(1, 3), 16) / 255,
+    g = parseInt(hex.slice(3, 5), 16) / 255,
+    b = parseInt(hex.slice(5, 7), 16) / 255;
+  const max = Math.max(r, g, b),
+    min = Math.min(r, g, b),
+    d = max - min;
+  let h = 0;
+  if (d !== 0) {
+    if (max === r) h = ((g - b) / d + 6) % 6;else if (max === g) h = (b - r) / d + 2;else h = (r - g) / d + 4;
+    h /= 6;
+  }
+  return {
+    h: h * 360,
+    s: max === 0 ? 0 : d / max * 100,
+    v: max * 100
+  };
+}
+function hsvToHex(h, s, v) {
+  h /= 360;
+  s /= 100;
+  v /= 100;
+  const i = Math.floor(h * 6),
+    f = h * 6 - i,
+    p = v * (1 - s),
+    q = v * (1 - f * s),
+    t = v * (1 - (1 - f) * s);
+  let r, g, b;
+  switch (i % 6) {
+    case 0:
+      r = v;
+      g = t;
+      b = p;
+      break;
+    case 1:
+      r = q;
+      g = v;
+      b = p;
+      break;
+    case 2:
+      r = p;
+      g = v;
+      b = t;
+      break;
+    case 3:
+      r = p;
+      g = q;
+      b = v;
+      break;
+    case 4:
+      r = t;
+      g = p;
+      b = v;
+      break;
+    default:
+      r = v;
+      g = p;
+      b = q;
+  }
+  return '#' + [r, g, b].map(x => Math.round(x * 255).toString(16).padStart(2, '0')).join('');
+}
+const fileToBase64 = f => new Promise((res, rej) => {
+  const r = new FileReader();
+  r.onload = () => res(r.result.split(',')[1]);
+  r.onerror = rej;
+  r.readAsDataURL(f);
+});
+const fileToDataURL = f => new Promise((res, rej) => {
+  const r = new FileReader();
+  r.onload = () => res(r.result);
+  r.onerror = rej;
+  r.readAsDataURL(f);
+});
+const getMime = f => f.type || 'image/jpeg';
+
+/* ─── Logo ─── */
+function HeaderLogo({
+  onClick
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      cursor: onClick ? 'pointer' : 'default',
+      display: 'flex',
+      alignItems: 'baseline',
+      gap: 0
+    },
+    onClick: onClick
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 9,
+      fontWeight: 700,
+      letterSpacing: '0.3em',
+      color: '#111'
+    }
+  }, "DIGITAL"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 9,
+      fontWeight: 300,
+      letterSpacing: '0.3em',
+      color: '#999'
+    }
+  }, "CLOTHING"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 14,
+      fontWeight: 700,
+      letterSpacing: '0.15em',
+      color: '#111',
+      marginLeft: 12
+    }
+  }, "AI STUDIO"));
+}
+
+/* ─── ColorPicker ─── */
+function ColorPicker({
+  color,
+  onChange
+}) {
+  const canvasRef = useRef();
+  const [hsv, setHsv] = useState(() => hexToHsv(color || '#FF0000'));
+  const dragging = useRef(false);
+  const W = 260,
+    H = 170;
+  useEffect(() => {
+    setHsv(hexToHsv(color || '#FF0000'));
+  }, [color]);
+  const drawCanvas = useCallback(() => {
+    const c = canvasRef.current;
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    const hH = hsvToHex(hsv.h, 100, 100);
+    const gH = ctx.createLinearGradient(0, 0, W, 0);
+    gH.addColorStop(0, '#FFF');
+    gH.addColorStop(1, hH);
+    ctx.fillStyle = gH;
+    ctx.fillRect(0, 0, W, H);
+    const gV = ctx.createLinearGradient(0, 0, 0, H);
+    gV.addColorStop(0, 'rgba(0,0,0,0)');
+    gV.addColorStop(1, '#000');
+    ctx.fillStyle = gV;
+    ctx.fillRect(0, 0, W, H);
+  }, [hsv.h]);
+  useEffect(() => {
+    drawCanvas();
+  }, [drawCanvas]);
+  const pick = useCallback(e => {
+    const c = canvasRef.current;
+    if (!c) return;
+    const rect = c.getBoundingClientRect();
+    const cx = e.touches ? e.touches[0].clientX : e.clientX;
+    const cy = e.touches ? e.touches[0].clientY : e.clientY;
+    const x = Math.max(0, Math.min(1, (cx - rect.left) / rect.width));
+    const y = Math.max(0, Math.min(1, (cy - rect.top) / rect.height));
+    const n = {
+      ...hsv,
+      s: x * 100,
+      v: (1 - y) * 100
+    };
+    setHsv(n);
+    onChange(hsvToHex(n.h, n.s, n.v));
+  }, [hsv, onChange]);
+  useEffect(() => {
+    const mv = e => {
+      if (dragging.current) {
+        e.preventDefault();
+        pick(e);
+      }
+    };
+    const up = () => {
+      dragging.current = false;
+    };
+    window.addEventListener('mousemove', mv);
+    window.addEventListener('mouseup', up);
+    window.addEventListener('touchmove', mv, {
+      passive: false
+    });
+    window.addEventListener('touchend', up);
+    return () => {
+      window.removeEventListener('mousemove', mv);
+      window.removeEventListener('mouseup', up);
+      window.removeEventListener('touchmove', mv);
+      window.removeEventListener('touchend', up);
+    };
+  }, [pick]);
+  const uH = h => {
+    const n = {
+      ...hsv,
+      h
+    };
+    setHsv(n);
+    onChange(hsvToHex(n.h, n.s, n.v));
+  };
+  const uN = (k, v, mn, mx) => {
+    const val = Math.max(mn, Math.min(mx, +v));
+    const n = {
+      ...hsv,
+      [k]: val
+    };
+    setHsv(n);
+    onChange(hsvToHex(n.h, n.s, n.v));
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      userSelect: 'none'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'relative',
+      borderRadius: 4,
+      overflow: 'hidden',
+      border: '1px solid #DDD',
+      marginBottom: 12,
+      cursor: 'crosshair'
+    },
+    onMouseDown: e => {
+      dragging.current = true;
+      pick(e);
+    },
+    onTouchStart: e => {
+      e.preventDefault();
+      dragging.current = true;
+      pick(e);
+    }
+  }, /*#__PURE__*/React.createElement("canvas", {
+    ref: canvasRef,
+    width: W,
+    height: H,
+    style: {
+      display: 'block',
+      width: '100%',
+      height: H
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'absolute',
+      left: `${hsv.s}%`,
+      top: `${100 - hsv.v}%`,
+      transform: 'translate(-50%,-50%)',
+      width: 14,
+      height: 14,
+      borderRadius: '50%',
+      border: '2px solid #FFF',
+      boxShadow: '0 0 0 1px rgba(0,0,0,0.3)',
+      pointerEvents: 'none'
+    }
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 12
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 10,
+      color: '#999',
+      fontWeight: 600,
+      marginBottom: 6
+    }
+  }, "HUE"), /*#__PURE__*/React.createElement("input", {
+    type: "range",
+    className: "hue-slider",
+    min: 0,
+    max: 360,
+    step: 1,
+    value: Math.round(hsv.h),
+    onChange: e => uH(+e.target.value)
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '1fr 1fr 1fr',
+      gap: 8
+    }
+  }, [['H', hsv.h, 0, 360, 'h'], ['S', hsv.s, 0, 100, 's'], ['V', hsv.v, 0, 100, 'v']].map(([l, v, mn, mx, k]) => /*#__PURE__*/React.createElement("div", {
+    key: k
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 10,
+      color: '#AAA',
+      fontWeight: 600,
+      marginBottom: 4
+    }
+  }, l), /*#__PURE__*/React.createElement("input", {
+    type: "number",
+    min: mn,
+    max: mx,
+    value: Math.round(v),
+    style: {
+      width: '100%',
+      border: '1px solid #E0E0E0',
+      borderRadius: 2,
+      padding: '6px 8px',
+      fontSize: 12,
+      textAlign: 'center',
+      outline: 'none',
+      background: '#FFF'
+    },
+    onChange: e => uN(k, e.target.value, mn, mx)
+  })))));
+}
+
+/* ─── Dropzone ─── */
+function Dropzone({
+  label,
+  preview,
+  onFile,
+  onDelete,
+  compact = false
+}) {
+  const ref = useRef();
+  const [drag, setDrag] = useState(false);
+  const h = f => {
+    if (f && f.type.startsWith('image/')) onFile(f);
+  };
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...dz,
+      borderColor: drag ? '#111' : '#D0D0D0',
+      background: drag ? '#F0F0F0' : '#FAFAFA',
+      padding: compact ? '16px 14px' : '30px 20px'
+    },
+    onClick: () => !preview && ref.current.click(),
+    onDragOver: e => {
+      e.preventDefault();
+      setDrag(true);
+    },
+    onDragLeave: () => setDrag(false),
+    onDrop: e => {
+      e.preventDefault();
+      setDrag(false);
+      h(e.dataTransfer.files[0]);
+    }
+  }, /*#__PURE__*/React.createElement("input", {
+    ref: ref,
+    type: "file",
+    accept: "image/*",
+    style: {
+      display: 'none'
+    },
+    onChange: e => h(e.target.files[0])
+  }), preview ? /*#__PURE__*/React.createElement("img", {
+    src: preview,
+    style: {
+      maxWidth: '100%',
+      maxHeight: compact ? 110 : 190,
+      borderRadius: 2,
+      objectFit: 'contain'
+    }
+  }) : /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 28,
+      marginBottom: 8,
+      opacity: 0.2
+    }
+  }, "🖼"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 12,
+      fontWeight: 600,
+      color: '#888',
+      marginBottom: 3
+    }
+  }, label), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 11,
+      color: '#BBB'
+    }
+  }, "クリックまたはドラッグ＆ドロップ"))), preview && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 8,
+      marginTop: 8
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    style: btnS,
+    onClick: () => ref.current.click()
+  }, "変更"), /*#__PURE__*/React.createElement("button", {
+    style: {
+      ...btnS,
+      color: '#CC2222',
+      borderColor: '#FFCCCC',
+      background: '#FFF8F8'
+    },
+    onClick: onDelete
+  }, "🗑 削除")));
+}
+
+/* ─── MultiDropzone ─── */
+function MultiDropzone({
+  images,
+  onAdd,
+  onRemove
+}) {
+  const ref = useRef();
+  const [drag, setDrag] = useState(false);
+  const hf = files => {
+    Array.from(files).filter(f => f.type.startsWith('image/')).forEach(f => {
+      const r = new FileReader();
+      r.onload = ev => onAdd({
+        file: f,
+        dataUrl: ev.target.result,
+        name: f.name
+      });
+      r.readAsDataURL(f);
+    });
+  };
+  return /*#__PURE__*/React.createElement("div", null, images.length === 0 ? /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...dz,
+      padding: '36px 20px',
+      borderColor: drag ? '#111' : '#D0D0D0',
+      background: drag ? '#F0F0F0' : '#FAFAFA'
+    },
+    onClick: () => ref.current.click(),
+    onDragOver: e => {
+      e.preventDefault();
+      setDrag(true);
+    },
+    onDragLeave: () => setDrag(false),
+    onDrop: e => {
+      e.preventDefault();
+      setDrag(false);
+      hf(e.dataTransfer.files);
+    }
+  }, /*#__PURE__*/React.createElement("input", {
+    ref: ref,
+    type: "file",
+    accept: "image/*",
+    multiple: true,
+    style: {
+      display: 'none'
+    },
+    onChange: e => {
+      hf(e.target.files);
+      e.target.value = '';
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: 44,
+      height: 44,
+      border: '1px solid #DDD',
+      borderRadius: '50%',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      margin: '0 auto 12px',
+      color: '#CCC'
+    }
+  }, /*#__PURE__*/React.createElement("svg", {
+    width: "20",
+    height: "20",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "1.5"
+  }, /*#__PURE__*/React.createElement("rect", {
+    x: "3",
+    y: "3",
+    width: "18",
+    height: "18",
+    rx: "1"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "8.5",
+    cy: "8.5",
+    r: "1.5"
+  }), /*#__PURE__*/React.createElement("polyline", {
+    points: "21 15 16 10 5 21"
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 12,
+      fontWeight: 600,
+      color: '#888',
+      marginBottom: 3
+    }
+  }, "クリックまたはドラッグ＆ドロップ"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 11,
+      color: '#BBB'
+    }
+  }, "衣服の画像をアップロード（複数可）"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 10,
+      color: '#CCC',
+      marginTop: 4
+    }
+  }, "JPEG / PNG / WEBP · 最大20MB/枚")) : /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexWrap: 'wrap',
+      gap: 10,
+      padding: drag ? '14px' : '14px 0',
+      border: drag ? '1.5px dashed #111' : '1.5px dashed transparent',
+      borderRadius: 2,
+      background: drag ? '#F0F0F0' : 'transparent',
+      transition: 'all 0.15s'
+    },
+    onDragOver: e => {
+      e.preventDefault();
+      setDrag(true);
+    },
+    onDragLeave: e => {
+      e.preventDefault();
+      setDrag(false);
+    },
+    onDrop: e => {
+      e.preventDefault();
+      setDrag(false);
+      hf(e.dataTransfer.files);
+    }
+  }, images.map((img, i) => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    style: {
+      position: 'relative',
+      width: 96,
+      height: 96,
+      border: '1px solid #E0E0E0',
+      borderRadius: 2,
+      overflow: 'hidden',
+      background: '#F5F5F5',
+      flexShrink: 0
+    }
+  }, /*#__PURE__*/React.createElement("img", {
+    src: img.dataUrl,
+    style: {
+      width: '100%',
+      height: '100%',
+      objectFit: 'cover'
+    }
+  }), /*#__PURE__*/React.createElement("button", {
+    onClick: () => onRemove(i),
+    style: {
+      position: 'absolute',
+      top: 4,
+      right: 4,
+      width: 18,
+      height: 18,
+      background: 'rgba(0,0,0,0.65)',
+      color: '#FFF',
+      border: 'none',
+      cursor: 'pointer',
+      borderRadius: '50%',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      fontSize: 10
+    }
+  }, "×"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'absolute',
+      bottom: 0,
+      left: 0,
+      right: 0,
+      background: 'rgba(0,0,0,0.55)',
+      color: '#FFF',
+      fontSize: 9,
+      padding: '3px 5px',
+      whiteSpace: 'nowrap',
+      overflow: 'hidden',
+      textOverflow: 'ellipsis'
+    }
+  }, img.name))), /*#__PURE__*/React.createElement("div", {
+    onClick: () => ref.current.click(),
+    style: {
+      width: 96,
+      height: 96,
+      border: '1.5px dashed #D0D0D0',
+      borderRadius: 2,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      cursor: 'pointer',
+      color: '#CCC',
+      flexShrink: 0
+    }
+  }, /*#__PURE__*/React.createElement("svg", {
+    width: "20",
+    height: "20",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "1.5"
+  }, /*#__PURE__*/React.createElement("line", {
+    x1: "12",
+    y1: "5",
+    x2: "12",
+    y2: "19"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "5",
+    y1: "12",
+    x2: "19",
+    y2: "12"
+  }))), /*#__PURE__*/React.createElement("input", {
+    ref: ref,
+    type: "file",
+    accept: "image/*",
+    multiple: true,
+    style: {
+      display: 'none'
+    },
+    onChange: e => {
+      hf(e.target.files);
+      e.target.value = '';
+    }
+  })));
+}
+
+/* ─── LoadingOverlay ─── */
+function LoadingOverlay({
+  show,
+  text,
+  sub
+}) {
+  if (!show) return null;
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'fixed',
+      inset: 0,
+      background: 'rgba(255,255,255,0.92)',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 16,
+      zIndex: 1000
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: 32,
+      height: 32,
+      border: '2px solid #EEE',
+      borderTopColor: '#111',
+      borderRadius: '50%',
+      animation: 'spin .7s linear infinite'
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 12,
+      color: '#555',
+      letterSpacing: '0.12em',
+      fontWeight: 500
+    }
+  }, text), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 11,
+      color: '#AAA',
+      textAlign: 'center',
+      lineHeight: 1.7
+    },
+    dangerouslySetInnerHTML: {
+      __html: sub || ''
+    }
+  }));
+}
+
+/* ─── Login ─── */
+function LoginScreen({
+  onLogin
+}) {
+  const [id, setId] = useState(''),
+    [pw, setPw] = useState(''),
+    [err, setErr] = useState(''),
+    [show, setShow] = useState(false);
+  const go = async () => {
+    const tid = id.trim(),
+      tpw = pw.trim();
+    let allAccounts = [...INITIAL_ACCOUNTS];
+    try {
+      const cloud = await fbLoadAccounts();
+      if (cloud && cloud.length) {
+        allAccounts = cloud;
+      } else {
+        const saved = JSON.parse(localStorage.getItem('dc_accounts'));
+        if (saved && Array.isArray(saved) && saved.length) allAccounts = saved;
+      }
+    } catch (e) {
+      try {
+        const saved = JSON.parse(localStorage.getItem('dc_accounts'));
+        if (saved && Array.isArray(saved) && saved.length) allAccounts = saved;
+      } catch (e2) {}
+    }
+    const ids = new Set(allAccounts.map(a => a.id));
+    INITIAL_ACCOUNTS.forEach(a => {
+      if (!ids.has(a.id)) allAccounts.push(a);
+    });
+    const found = allAccounts.find(a => a.id === tid && a.pw === tpw);
+    if (found) onLogin(found);else setErr('IDまたはパスワードが正しくありません');
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      minHeight: '100vh',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      background: '#F2F2F2'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: '#FFF',
+      border: '1px solid #E8E8E8',
+      borderRadius: 2,
+      padding: '48px 52px',
+      width: 420,
+      boxShadow: '0 4px 32px rgba(0,0,0,0.07)',
+      animation: 'fadeIn 0.5s ease'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      textAlign: 'center',
+      marginBottom: 40
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'baseline',
+      justifyContent: 'center',
+      gap: 0,
+      marginBottom: 5
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 10,
+      fontWeight: 700,
+      letterSpacing: '0.35em',
+      color: '#111'
+    }
+  }, "D I G I T A L"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 10,
+      fontWeight: 300,
+      letterSpacing: '0.35em',
+      color: '#999'
+    }
+  }, "C L O T H I N G")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 21,
+      fontWeight: 700,
+      letterSpacing: '0.2em',
+      color: '#111'
+    }
+  }, "AI STUDIO"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: 36,
+      height: 1,
+      background: '#DDD',
+      margin: '14px auto 0'
+    }
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 16
+    }
+  }, /*#__PURE__*/React.createElement("label", {
+    style: {
+      display: 'block',
+      fontSize: 11,
+      fontWeight: 600,
+      letterSpacing: '0.1em',
+      color: '#888',
+      marginBottom: 6
+    }
+  }, "LOGIN ID"), /*#__PURE__*/React.createElement("input", {
+    style: inp,
+    value: id,
+    onChange: e => setId(e.target.value),
+    onKeyDown: e => e.key === 'Enter' && go()
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 24
+    }
+  }, /*#__PURE__*/React.createElement("label", {
+    style: {
+      display: 'block',
+      fontSize: 11,
+      fontWeight: 600,
+      letterSpacing: '0.1em',
+      color: '#888',
+      marginBottom: 6
+    }
+  }, "PASSWORD"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'relative'
+    }
+  }, /*#__PURE__*/React.createElement("input", {
+    style: inp,
+    type: show ? 'text' : 'password',
+    value: pw,
+    onChange: e => setPw(e.target.value),
+    onKeyDown: e => e.key === 'Enter' && go()
+  }), /*#__PURE__*/React.createElement("button", {
+    onClick: () => setShow(!show),
+    style: {
+      position: 'absolute',
+      right: 10,
+      top: '50%',
+      transform: 'translateY(-50%)',
+      background: 'none',
+      border: 'none',
+      cursor: 'pointer',
+      color: '#AAA',
+      fontSize: 10
+    }
+  }, show ? 'HIDE' : 'SHOW'))), err && /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: '#FFF0F0',
+      border: '1px solid #FFCCCC',
+      borderRadius: 2,
+      padding: '10px 14px',
+      fontSize: 12,
+      color: '#CC3333',
+      marginBottom: 16
+    }
+  }, err), /*#__PURE__*/React.createElement("button", {
+    style: {
+      ...btnP,
+      width: '100%',
+      padding: '13px'
+    },
+    onClick: go
+  }, "LOGIN"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      textAlign: 'center',
+      marginTop: 20,
+      fontSize: 10,
+      color: '#CCC',
+      letterSpacing: '0.1em'
+    }
+  }, "DIGITALCLOTHING © 2025")));
+}
+
+/* ═══ Clothes Image Generator ═══ */
+function ClothesImageGenerator({
+  apiKey,
+  showError
+}) {
+  const [sp, setSp] = useState(null),
+    [sf, setSf] = useState(null);
+  const [mat, setMat] = useState(null);
+  const [mp, setMp] = useState(null),
+    [mf, setMf] = useState(null);
+  const [color, setColor] = useState('#FFFFFF'),
+    [hi, setHi] = useState('#FFFFFF');
+  const [showP, setShowP] = useState(false);
+  const [rp, setRp] = useState(null),
+    [rf, setRf] = useState(null);
+  const [prompt, setPrompt] = useState('');
+  const [translated, setTranslated] = useState(''),
+    [tling, setTling] = useState(false),
+    [copied, setCopied] = useState(false);
+  const [ratio, setRatio] = useState('1:1');
+  const [gen, setGen] = useState(false),
+    [result, setResult] = useState(null),
+    [gm, setGm] = useState('');
+  const rRef = useRef();
+  const ac = hex => {
+    setColor(hex);
+    setHi(hex);
+  };
+  const hhi = v => {
+    setHi(v);
+    if (/^#[0-9A-Fa-f]{6}$/.test(v)) setColor(v);
+  };
+  const ht = async () => {
+    if (!apiKey) {
+      showError('APIキーを設定してください');
+      return;
+    }
+    setTling(true);
+    setTranslated('');
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL_TEXT_LITE}:generateContent?key=${apiKey}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          contents: [{
+            parts: [{
+              text: `Expert fashion prompt engineer. Build complete English prompt:\n- Material: ${mat ? mat.ja : '未選択'}\n- Color: ${color}\n- Ratio: ${ratio}\n${prompt ? `- Additional: ${prompt}` : ''}\nOutput ONLY the prompt.`
+            }]
+          }],
+          generationConfig: {
+            temperature: 0.3,
+            maxOutputTokens: 900
+          }
+        })
+      });
+      const d = await r.json();
+      if (d.error) throw new Error(d.error.message);
+      const t = (d.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+      setTranslated(t);
+    } catch (e) {
+      showError('エラー: ' + e.message);
+    }
+    setTling(false);
+  };
+  const hg = async () => {
+    if (!apiKey) {
+      showError('APIキーを設定してください');
+      return;
+    }
+    if (!sf) {
+      showError('スケッチ画像をアップロードしてください');
+      return;
+    }
+    setGen(true);
+    setResult(null);
+    setGm('スケッチを解析中...');
+    try {
+      const sb = await fileToBase64(sf);
+      const md = mat ? `${mat.name} (${mat.desc})` : 'fabric';
+      const bg = prompt.includes('background') || prompt.includes('背景') ? '' : 'Pure white background. ';
+      const fp = `Professional fashion product photographer.\nTransform sketch into ultra-photorealistic flat-lay product image.\n- Preserve EXACTLY every detail\n- Flat lay, top-down, NO people\n- Material: ${md}\n- Color: ${color}\n- ${bg}Soft studio lighting\n${prompt ? `Additional: ${prompt}` : ''}\nAspect: ${ratio}`;
+      const parts = [{
+        text: fp
+      }, {
+        inline_data: {
+          mime_type: getMime(sf),
+          data: sb
+        }
+      }];
+      if (mf) {
+        setGm('素材処理中...');
+        const b = await fileToBase64(mf);
+        parts.push({
+          inline_data: {
+            mime_type: getMime(mf),
+            data: b
+          }
+        });
+      }
+      if (rf) {
+        setGm('参考画像処理中...');
+        const b = await fileToBase64(rf);
+        parts.push({
+          inline_data: {
+            mime_type: getMime(rf),
+            data: b
+          }
+        });
+      }
+      setGm('AI生成中…');
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL_IMAGE}:generateContent?key=${apiKey}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          contents: [{
+            parts
+          }],
+          generationConfig: {
+            responseModalities: ['TEXT', 'IMAGE']
+          }
+        })
+      });
+      const d = await r.json();
+      if (d.error) throw new Error(d.error.message);
+      const ap = d.candidates?.[0]?.content?.parts || [];
+      const ip = ap.find(p => p.inlineData?.data || p.inline_data?.data);
+      if (!ip) throw new Error('画像が生成されませんでした');
+      const id = ip.inlineData || ip.inline_data;
+      setResult({
+        data: id.data,
+        mime: id.mimeType || id.mime_type || 'image/png'
+      });
+      setTimeout(() => rRef.current?.scrollIntoView({
+        behavior: 'smooth'
+      }), 150);
+    } catch (e) {
+      showError('生成エラー: ' + e.message);
+    }
+    setGen(false);
+    setGm('');
+  };
+  const dl = () => {
+    if (!result) return;
+    const a = document.createElement('a');
+    a.href = `data:${result.mime};base64,${result.data}`;
+    const _igExt = result.mime.split('/')[1]?.replace('jpeg', 'jpg') || 'jpg';
+    const _igBase = sf ? sf.name.replace(/\.[^.]+$/, '') : `clothing_${Date.now()}`;
+    a.download = `${_igBase}_generated.${_igExt}`;
+    a.click();
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flex: 1,
+      overflow: 'hidden',
+      width: '100%'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: '0 0 48%',
+      overflowY: 'auto',
+      background: '#F8F8F8',
+      borderRight: '1px solid #E0E0E0',
+      padding: '20px 28px 40px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: sec
+  }, /*#__PURE__*/React.createElement("div", {
+    style: secT
+  }, /*#__PURE__*/React.createElement("span", {
+    style: stepN
+  }, "1"), "スケッチ画像"), /*#__PURE__*/React.createElement(Dropzone, {
+    label: "衣服スケッチをアップロード",
+    preview: sp,
+    onFile: async f => {
+      setSf(f);
+      setSp(await fileToDataURL(f));
+    },
+    onDelete: () => {
+      setSp(null);
+      setSf(null);
+    }
+  })), /*#__PURE__*/React.createElement("div", {
+    style: sec
+  }, /*#__PURE__*/React.createElement("div", {
+    style: secT
+  }, /*#__PURE__*/React.createElement("span", {
+    style: stepN
+  }, "2"), "素材"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexWrap: 'wrap',
+      gap: 6,
+      marginBottom: 14
+    }
+  }, MATERIALS.map(m => /*#__PURE__*/React.createElement("button", {
+    key: m.id,
+    style: chip(mat?.id === m.id),
+    onClick: () => setMat(mat?.id === m.id ? null : m)
+  }, m.ja, /*#__PURE__*/React.createElement("span", {
+    style: {
+      opacity: 0.4,
+      fontSize: 10,
+      marginLeft: 3
+    }
+  }, m.name)))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      borderTop: '1px solid #F0F0F0',
+      paddingTop: 12
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 10,
+      color: '#AAA',
+      fontWeight: 600,
+      marginBottom: 8
+    }
+  }, "テクスチャ画像 ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontWeight: 400,
+      color: '#CCC'
+    }
+  }, "任意")), /*#__PURE__*/React.createElement(Dropzone, {
+    label: "テクスチャ画像",
+    preview: mp,
+    onFile: async f => {
+      setMf(f);
+      setMp(await fileToDataURL(f));
+    },
+    onDelete: () => {
+      setMp(null);
+      setMf(null);
+    },
+    compact: true
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: sec
+  }, /*#__PURE__*/React.createElement("div", {
+    style: secT
+  }, /*#__PURE__*/React.createElement("span", {
+    style: stepN
+  }, "3"), "カラー"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexWrap: 'wrap',
+      gap: 7,
+      marginBottom: 14
+    }
+  }, PRESET_COLORS.map(c => /*#__PURE__*/React.createElement("div", {
+    key: c.hex,
+    title: c.name,
+    onClick: () => {
+      ac(c.hex);
+      setShowP(false);
+    },
+    style: {
+      width: 30,
+      height: 30,
+      borderRadius: '50%',
+      background: c.hex,
+      cursor: 'pointer',
+      border: color === c.hex ? '2.5px solid #111' : '1.5px solid #D0D0D0',
+      boxShadow: color === c.hex ? '0 0 0 2px #FFF, 0 0 0 4px #111' : 'none',
+      transition: 'all 0.15s',
+      flexShrink: 0
+    }
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 10,
+      alignItems: 'flex-end',
+      marginBottom: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      gap: 4
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    onClick: () => setShowP(!showP),
+    style: {
+      width: 44,
+      height: 44,
+      borderRadius: 2,
+      background: color,
+      border: '1.5px solid #DDD',
+      cursor: 'pointer',
+      boxShadow: '0 2px 6px rgba(0,0,0,0.1)'
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 9,
+      color: '#AAA'
+    }
+  }, "チャート")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 10,
+      color: '#AAA',
+      fontWeight: 600,
+      marginBottom: 5
+    }
+  }, "HEX"), /*#__PURE__*/React.createElement("input", {
+    style: {
+      ...inp,
+      fontFamily: 'monospace',
+      fontSize: 13
+    },
+    value: hi,
+    onChange: e => hhi(e.target.value),
+    maxLength: 7
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 10,
+      color: '#AAA',
+      fontWeight: 600,
+      marginBottom: 5
+    }
+  }, "ピッカー"), /*#__PURE__*/React.createElement("input", {
+    type: "color",
+    value: color,
+    onChange: e => ac(e.target.value),
+    style: {
+      width: 44,
+      height: 38,
+      border: '1.5px solid #DDD',
+      borderRadius: 2,
+      cursor: 'pointer',
+      padding: 2,
+      background: '#FFF',
+      display: 'block'
+    }
+  }))), showP && /*#__PURE__*/React.createElement("div", {
+    style: {
+      border: '1px solid #E0E0E0',
+      borderRadius: 2,
+      padding: 14,
+      background: '#FAFAFA'
+    },
+    className: "fade-in"
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      marginBottom: 12
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 10,
+      fontWeight: 700,
+      color: '#888'
+    }
+  }, "カラーチャート"), /*#__PURE__*/React.createElement("button", {
+    style: {
+      ...btnS,
+      fontSize: 10,
+      padding: '3px 10px'
+    },
+    onClick: () => setShowP(false)
+  }, "✕")), /*#__PURE__*/React.createElement(ColorPicker, {
+    color: color,
+    onChange: hex => {
+      setColor(hex);
+      setHi(hex);
+    }
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: sec
+  }, /*#__PURE__*/React.createElement("div", {
+    style: secT
+  }, /*#__PURE__*/React.createElement("span", {
+    style: stepN
+  }, "4"), "参考画像 ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      padding: '2px 7px',
+      borderRadius: 100,
+      fontSize: 10,
+      background: '#EEE',
+      color: '#888',
+      fontWeight: 600
+    }
+  }, "任意")), /*#__PURE__*/React.createElement(Dropzone, {
+    label: "参考画像をアップロード",
+    preview: rp,
+    onFile: async f => {
+      setRf(f);
+      setRp(await fileToDataURL(f));
+    },
+    onDelete: () => {
+      setRp(null);
+      setRf(null);
+    },
+    compact: true
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1,
+      overflowY: 'auto',
+      padding: '20px 28px 40px',
+      minWidth: 0
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: sec
+  }, /*#__PURE__*/React.createElement("div", {
+    style: secT
+  }, /*#__PURE__*/React.createElement("span", {
+    style: stepN
+  }, "5"), "プロンプト入力"), /*#__PURE__*/React.createElement("textarea", {
+    style: {
+      ...inp,
+      minHeight: 130,
+      resize: 'vertical',
+      lineHeight: 1.75,
+      fontSize: 13
+    },
+    value: prompt,
+    onChange: e => setPrompt(e.target.value),
+    placeholder: "ボタンの素材・色、装飾、ステッチ、背景色など..."
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 10
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    style: {
+      ...btnS,
+      opacity: tling ? 0.65 : 1
+    },
+    onClick: ht,
+    disabled: tling
+  }, tling ? '⟳ 生成中...' : '🌐 他AIサービス用プロンプトを生成')), translated && /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 12,
+      background: '#F7F8FF',
+      border: '1px solid #D0D8FF',
+      borderRadius: 2,
+      padding: 14
+    },
+    className: "fade-in"
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 10,
+      fontWeight: 700,
+      letterSpacing: '0.12em',
+      color: '#6070CC',
+      marginBottom: 4
+    }
+  }, "GENERATED PROMPT"), /*#__PURE__*/React.createElement("textarea", {
+    readOnly: true,
+    value: translated,
+    onClick: e => e.target.select(),
+    style: {
+      ...inp,
+      minHeight: 90,
+      resize: 'vertical',
+      fontSize: 12,
+      background: '#FFF',
+      marginBottom: 10,
+      color: '#333',
+      border: '1px solid #C8D4FF'
+    }
+  }), /*#__PURE__*/React.createElement("button", {
+    style: {
+      ...btnS,
+      background: copied ? '#111' : '#FFF',
+      color: copied ? '#FFF' : '#555'
+    },
+    onClick: () => {
+      navigator.clipboard.writeText(translated);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    }
+  }, copied ? '✓ コピー済' : '📋 コピー'))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 14,
+      marginBottom: 14
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...sec,
+      flex: '0 0 auto',
+      marginBottom: 0
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: secT
+  }, /*#__PURE__*/React.createElement("span", {
+    style: stepN
+  }, "6"), "アスペクト比"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 7,
+      flexWrap: 'wrap'
+    }
+  }, RATIOS.map(r => /*#__PURE__*/React.createElement("button", {
+    key: r.v,
+    style: chip(ratio === r.v),
+    onClick: () => setRatio(r.v)
+  }, r.l)))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1,
+      display: 'flex',
+      alignItems: 'stretch'
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    style: {
+      ...btnP,
+      width: '100%',
+      fontSize: 15,
+      letterSpacing: '0.12em',
+      opacity: gen ? 0.65 : 1,
+      cursor: gen ? 'not-allowed' : 'pointer',
+      minHeight: 80,
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 6
+    },
+    onClick: hg,
+    disabled: gen
+  }, gen ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 20,
+      animation: 'spin 1s linear infinite',
+      display: 'inline-block'
+    }
+  }, "⟳"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 12,
+      opacity: 0.8
+    }
+  }, gm)) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 18
+    }
+  }, "▶"), /*#__PURE__*/React.createElement("span", null, "画像を生成する"))))), result && /*#__PURE__*/React.createElement("div", {
+    ref: rRef,
+    style: sec,
+    className: "fade-in"
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...secT,
+      marginBottom: 14
+    }
+  }, "✦ 生成結果"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      textAlign: 'center',
+      marginBottom: 16,
+      background: '#F5F5F5',
+      borderRadius: 2,
+      padding: 16,
+      border: '1px solid #EBEBEB'
+    }
+  }, /*#__PURE__*/React.createElement("img", {
+    src: `data:${result.mime};base64,${result.data}`,
+    style: {
+      maxWidth: '100%',
+      maxHeight: '60vh',
+      borderRadius: 2,
+      objectFit: 'contain',
+      boxShadow: '0 4px 24px rgba(0,0,0,0.1)'
+    }
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    style: {
+      ...btnP,
+      padding: '11px 28px'
+    },
+    onClick: dl
+  }, "⬇ ダウンロード"), /*#__PURE__*/React.createElement("button", {
+    style: btnS,
+    onClick: () => setResult(null)
+  }, "✕ 閉じる"))), !result && !gen && /*#__PURE__*/React.createElement("div", {
+    style: {
+      border: '1.5px dashed #DDD',
+      borderRadius: 2,
+      padding: '80px 24px',
+      textAlign: 'center',
+      background: '#FAFAFA'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 36,
+      opacity: 0.12,
+      marginBottom: 12
+    }
+  }, "✦"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 12,
+      color: '#CCC',
+      letterSpacing: '0.1em',
+      fontWeight: 600
+    }
+  }, "設定を入力して「画像を生成する」を押してください"))));
+}
+
+/* ─── DimInput (outside component to prevent re-mount) ─── */
+function DimInput({
+  label,
+  sub,
+  value,
+  onChange
+}) {
+  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 10,
+      fontWeight: 700,
+      letterSpacing: '0.1em',
+      color: '#888',
+      marginBottom: 6,
+      display: 'flex',
+      alignItems: 'center',
+      gap: 5
+    }
+  }, label, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 9,
+      color: '#BBB',
+      fontWeight: 400,
+      letterSpacing: 0
+    }
+  }, sub)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'relative'
+    }
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    inputMode: "decimal",
+    value: value,
+    onChange: e => {
+      const v = e.target.value;
+      if (v === '' || /^\d*\.?\d*$/.test(v)) onChange(v);
+    },
+    placeholder: "—",
+    style: {
+      width: '100%',
+      border: '1px solid #E0E0E0',
+      borderRadius: 2,
+      padding: '9px 36px 9px 12px',
+      fontSize: 14,
+      outline: 'none',
+      color: '#111',
+      background: '#FAFAFA'
+    }
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      position: 'absolute',
+      right: 10,
+      top: '50%',
+      transform: 'translateY(-50%)',
+      fontSize: 11,
+      color: '#BBB',
+      pointerEvents: 'none'
+    }
+  }, "cm")));
+}
+
+/* ═══ Clothes Sketch Generator (full from digitalclothing_sketch_generater.html) ═══ */
+function ClothesSketchGenerator({
+  apiKey,
+  showError
+}) {
+  const [images, setImages] = useState([]);
+  const [refDims, setRefDims] = useState({
+    shoulder: '',
+    bodyWidth: '',
+    bodyLength: '',
+    sleeve: ''
+  });
+  const [dims, setDims] = useState({
+    shoulder: '',
+    bodyWidth: '',
+    bodyLength: '',
+    sleeve: ''
+  });
+  const [prompt, setPrompt] = useState('');
+  const [translated, setTranslated] = useState('');
+  const [tling, setTling] = useState(false);
+  const [specMode, setSpecMode] = useState(false);
+  const [gen, setGen] = useState(false);
+  const [lt, setLt] = useState('');
+  const [ls, setLs] = useState('');
+  const [rf, setRf] = useState(null);
+  const [rb, setRb] = useState(null);
+  const addImg = img => setImages(p => [...p, img]);
+  const rmImg = i => setImages(p => p.filter((_, j) => j !== i));
+  const uRef = (k, v) => setRefDims(p => ({
+    ...p,
+    [k]: v
+  }));
+  const uDim = (k, v) => setDims(p => ({
+    ...p,
+    [k]: v
+  }));
+  const hasRef = !!(refDims.shoulder || refDims.bodyWidth || refDims.bodyLength || refDims.sleeve);
+  // Effective dims: use target dims if set, otherwise fall back to ref dims
+  const eDims = {
+    shoulder: dims.shoulder || refDims.shoulder,
+    bodyWidth: dims.bodyWidth || refDims.bodyWidth,
+    bodyLength: dims.bodyLength || refDims.bodyLength,
+    sleeve: dims.sleeve || refDims.sleeve
+  };
+  const hasDims = !!(eDims.shoulder || eDims.bodyWidth || eDims.bodyLength || eDims.sleeve);
+  const dimEntries = [eDims.shoulder && `肩幅 ${eDims.shoulder}cm`, eDims.bodyWidth && `身幅 ${eDims.bodyWidth}cm`, eDims.bodyLength && `着丈 ${eDims.bodyLength}cm`, eDims.sleeve && `袖丈 ${eDims.sleeve}cm`].filter(Boolean);
+
+  // Copy ref to target as starting point
+  const copyRefToTarget = () => setDims({
+    ...refDims
+  });
+  const getDimProp = () => {
+    const sh = parseFloat(eDims.shoulder) || 0,
+      bw = parseFloat(eDims.bodyWidth) || 0,
+      bl = parseFloat(eDims.bodyLength) || 0,
+      sl = parseFloat(eDims.sleeve) || 0;
+    const rSh = parseFloat(refDims.shoulder) || 0,
+      rBw = parseFloat(refDims.bodyWidth) || 0,
+      rBl = parseFloat(refDims.bodyLength) || 0,
+      rSl = parseFloat(refDims.sleeve) || 0;
+    if (!sh && !bw && !bl && !sl) return '';
+    const lines = [];
+    lines.push('═══════════════════════════════════════════════════');
+    lines.push('★ MANDATORY PROPORTION CHANGES ★');
+    lines.push('═══════════════════════════════════════════════════');
+    lines.push('DO NOT add any parts, straps, loops, or details not in the reference image.');
+    lines.push('');
+    if (rBl || rSh || rBw || rSl) {
+      // We have reference dims — use percentage change approach
+      lines.push('The reference image has these ORIGINAL measurements:');
+      if (rBl) lines.push(`  参照画像の着丈 = ${rBl}cm`);
+      if (rSh) lines.push(`  参照画像の肩幅 = ${rSh}cm`);
+      if (rBw) lines.push(`  参照画像の身幅 = ${rBw}cm`);
+      if (rSl) lines.push(`  参照画像の袖丈 = ${rSl}cm`);
+      lines.push('');
+      lines.push('You MUST change the garment to these NEW measurements:');
+      if (bl) lines.push(`  新しい着丈 = ${bl}cm`);
+      if (sh) lines.push(`  新しい肩幅 = ${sh}cm`);
+      if (bw) lines.push(`  新しい身幅 = ${bw}cm`);
+      if (sl) lines.push(`  新しい袖丈 = ${sl}cm`);
+      lines.push('');
+      lines.push('SPECIFIC VISUAL CHANGES to make:');
+      if (bl && rBl) {
+        const pct = ((bl - rBl) / rBl * 100).toFixed(0);
+        const diff = bl - rBl;
+        if (Math.abs(diff) >= 3) {
+          if (diff > 0) lines.push(`→ 着丈: Make the body ${Math.abs(pct)}% LONGER (${diff.toFixed(0)}cm longer). Stretch the torso vertically — the hem must be visibly lower than the reference.`);else lines.push(`→ 着丈: Make the body ${Math.abs(pct)}% SHORTER (${Math.abs(diff).toFixed(0)}cm shorter). Shrink the torso vertically — the hem must be visibly higher than the reference.`);
+        } else {
+          lines.push(`→ 着丈: Keep similar to reference (${diff >= 0 ? '+' : ''}${diff.toFixed(0)}cm).`);
+        }
+      }
+      if (sh && rSh) {
+        const pct = ((sh - rSh) / rSh * 100).toFixed(0);
+        const diff = sh - rSh;
+        if (Math.abs(diff) >= 2) {
+          if (diff > 0) lines.push(`→ 肩幅: Make shoulders ${Math.abs(pct)}% WIDER.`);else lines.push(`→ 肩幅: Make shoulders ${Math.abs(pct)}% NARROWER.`);
+        } else {
+          lines.push(`→ 肩幅: Keep similar to reference.`);
+        }
+      }
+      if (bw && rBw) {
+        const diff = bw - rBw;
+        if (Math.abs(diff) >= 2) {
+          if (diff > 0) lines.push(`→ 身幅: Make torso ${Math.abs(diff).toFixed(0)}cm WIDER.`);else lines.push(`→ 身幅: Make torso ${Math.abs(diff).toFixed(0)}cm NARROWER.`);
+        } else {
+          lines.push(`→ 身幅: Keep similar to reference.`);
+        }
+      }
+      if (sl && rSl) {
+        const pct = ((sl - rSl) / rSl * 100).toFixed(0);
+        const diff = sl - rSl;
+        if (Math.abs(diff) >= 3) {
+          if (diff > 0) lines.push(`→ 袖丈: Make sleeves ${Math.abs(pct)}% LONGER (${diff.toFixed(0)}cm longer). The cuffs must reach visibly further down.`);else lines.push(`→ 袖丈: Make sleeves ${Math.abs(pct)}% SHORTER (${Math.abs(diff).toFixed(0)}cm shorter). The cuffs must end visibly higher up.`);
+        } else {
+          lines.push(`→ 袖丈: Keep similar to reference.`);
+        }
+      }
+    } else {
+      // No reference dims — use absolute + relationship approach
+      lines.push('Target measurements for the garment:');
+      if (bl) lines.push(`着丈 = ${bl}cm`);
+      if (sh) lines.push(`肩幅 = ${sh}cm`);
+      if (bw) lines.push(`身幅 = ${bw}cm`);
+      if (sl) lines.push(`袖丈 = ${sl}cm`);
+      lines.push('');
+      lines.push('KEY RELATIONSHIPS to reflect visually:');
+    }
+
+    // Always add relationship checks
+    lines.push('');
+    if (bl && sl) {
+      const diff = sl - bl;
+      if (diff > 3) lines.push(`VISUAL CHECK: 袖丈(${sl}cm) > 着丈(${bl}cm) by ${diff.toFixed(0)}cm → sleeve cuffs hang BELOW the hem.`);else if (diff < -3) lines.push(`VISUAL CHECK: 袖丈(${sl}cm) < 着丈(${bl}cm) by ${Math.abs(diff).toFixed(0)}cm → sleeve cuffs end ABOVE the hem.`);else lines.push(`VISUAL CHECK: 袖丈 ≈ 着丈 → cuffs near hem line.`);
+    }
+    if (sh && bw) {
+      if (bw > sh + 3) lines.push(`VISUAL CHECK: 身幅(${bw}cm) > 肩幅(${sh}cm) → torso wider than shoulders.`);else if (bw < sh - 3) lines.push(`VISUAL CHECK: 身幅(${bw}cm) < 肩幅(${sh}cm) → torso narrower than shoulders.`);
+    }
+    lines.push('');
+    lines.push('No invented parts. Only change proportions.');
+    lines.push('═══════════════════════════════════════════════════');
+    return lines.join('\n');
+  };
+  const getDimLabel = iv => {
+    const d = eDims;
+    return [`着丈${iv && d.bodyLength ? ' ' + d.bodyLength + 'cm' : ''}: single vertical double-headed arrow on the RIGHT side only, from shoulder top to hem.`, `身幅${iv && d.bodyWidth ? ' ' + d.bodyWidth + 'cm' : ''}: single horizontal double-headed arrow at chest level, spanning torso width.`, `肩幅${iv && d.shoulder ? ' ' + d.shoulder + 'cm' : ''}: single horizontal double-headed arrow at shoulder line, left to right shoulder seam.`, `袖丈${iv && d.sleeve ? ' ' + d.sleeve + 'cm' : ''}: single double-headed arrow along LEFT sleeve only, from shoulder seam to cuff.`].join('\n');
+  };
+  const dimLabelRule = hasDims ? 'Each label text: Japanese name + space + number + "cm" (e.g. "着丈 75cm"). Nothing else.' : 'Each label text: Japanese measurement name ONLY (着丈, 身幅, 肩幅, 袖丈). Do NOT write any numbers or "cm". Leave the values blank — show ONLY the name.';
+  const callAPI = async (iparts, pt, extra = []) => {
+    const ep = extra.map(u => {
+      const [m, b] = u.split(',');
+      return {
+        inline_data: {
+          mime_type: m.match(/:(.*?);/)?.[1] || 'image/png',
+          data: b
+        }
+      };
+    });
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL_IMAGE}:generateContent?key=${apiKey}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        contents: [{
+          role: 'user',
+          parts: [...iparts, ...ep, {
+            text: pt
+          }]
+        }],
+        generationConfig: {
+          responseModalities: ['TEXT', 'IMAGE'],
+          imageConfig: {
+            aspectRatio: '1:1',
+            imageSize: '1K'
+          }
+        }
+      })
+    });
+    const d = await r.json();
+    if (d.error) throw new Error(d.error.message);
+    const rp = d.candidates?.[0]?.content?.parts || [];
+    const ip = rp.find(p => p.inline_data?.data || p.inlineData?.data);
+    if (!ip) throw new Error('画像が生成されませんでした');
+    const bl = ip.inline_data || ip.inlineData;
+    return `data:${bl.mime_type || bl.mimeType || 'image/png'};base64,${bl.data}`;
+  };
+  const doTr = async () => {
+    if (!apiKey) {
+      showError('APIキーを設定してください');
+      return;
+    }
+    setTling(true);
+    setTranslated('');
+    try {
+      // Build prompt directly in JS like VirtualTryOn
+      const dimInfo = [];
+      if (eDims.shoulder) dimInfo.push(`Shoulder width (肩幅): ${eDims.shoulder}cm`);
+      if (eDims.bodyWidth) dimInfo.push(`Body width (身幅): ${eDims.bodyWidth}cm`);
+      if (eDims.bodyLength) dimInfo.push(`Body length (着丈): ${eDims.bodyLength}cm`);
+      if (eDims.sleeve) dimInfo.push(`Sleeve length (袖丈): ${eDims.sleeve}cm`);
+      let additionalEn = '';
+      if (prompt) {
+        const hasJa = /[\u3040-\u9fff\uff00-\uffef]/.test(prompt);
+        if (hasJa) {
+          const tr = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL_TEXT}:generateContent?key=${apiKey}`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              contents: [{
+                parts: [{
+                  text: `Translate this Japanese garment specification to English. Output ONLY the translation:\n${prompt}`
+                }]
+              }],
+              generationConfig: {
+                temperature: 0.2,
+                maxOutputTokens: 300
+              }
+            })
+          });
+          const td = await tr.json();
+          if (!td.error) {
+            additionalEn = (td.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+          }
+        } else {
+          additionalEn = prompt;
+        }
+      }
+      let fullPrompt;
+      if (specMode) {
+        fullPrompt = `Generate a professional fashion technical flat sketch (平絵 / technical illustration) for a sewing specification sheet.
+
+GARMENT ILLUSTRATION:
+- Clean black line art on a pure white background.
+- Front view, flat lay, overhead perspective.
+- No color, no shading, no shadows, no gradients, no background elements.
+- Reproduce all design details exactly from the reference image: seams, pockets, collars, cuffs, hems, buttons, zippers, panels, stitching.
+- Do NOT add any parts or details that do not exist in the reference image.
+${hasDims ? `\nSILHOUETTE PROPORTIONS — The garment must be drawn to match these measurements:\n${dimInfo.join('\n')}\nIf these proportions differ from the reference image, redraw the silhouette to match the numbers. The reference is for design details only.` : ''}
+
+TEXT IN IMAGE:
+- Print "Front View" in small text at the top-left corner of the image.
+- This is the ONLY text allowed besides the 4 dimension labels below.
+- Do NOT write any garment names, brand names, or other text.
+
+DIMENSION ANNOTATION LINES — Draw exactly 4 measurement arrows:
+- 着丈${eDims.bodyLength ? ' ' + eDims.bodyLength + 'cm' : ''}: vertical double-headed arrow on the RIGHT side, from shoulder top to hem bottom.
+- 身幅${eDims.bodyWidth ? ' ' + eDims.bodyWidth + 'cm' : ''}: horizontal double-headed arrow at chest level, spanning the full torso width.
+- 肩幅${eDims.shoulder ? ' ' + eDims.shoulder + 'cm' : ''}: horizontal double-headed arrow at the shoulder line, left to right shoulder seam.
+- 袖丈${eDims.sleeve ? ' ' + eDims.sleeve + 'cm' : ''}: double-headed arrow along the LEFT sleeve, from shoulder seam to cuff edge.
+
+${hasDims ? 'Each label: Japanese name + space + number + "cm" (e.g. "着丈 72cm").' : 'Each label: Japanese name only (着丈, 身幅, 肩幅, 袖丈). No numbers.'}
+No numbering, no English translations, no extra arrows. Place arrows cleanly outside the garment outline.${additionalEn ? `\n\nADDITIONAL INSTRUCTIONS: ${additionalEn}` : ''}`;
+      } else {
+        fullPrompt = `Generate a professional fashion technical flat sketch (平絵) for a sewing specification sheet.
+
+STRICT RULES:
+- Output the garment illustration ONLY. Absolutely NO text, NO labels, NO annotations, NO arrows, NO dimension lines, NO titles, NO numbers anywhere in the image.
+- Clean black line art on a pure white background.
+- Front view, flat lay, overhead perspective.
+- No color, no shading, no shadows, no gradients, no background elements.
+- Preserve all design details exactly as in the reference image: seams, pockets, collars, cuffs, hems, buttons, zippers, panels, stitching.
+- Do NOT add any parts or details that do not exist in the reference image.
+- The final image must contain ONLY the garment outline and construction lines — nothing else.
+${hasDims ? `\nSILHOUETTE PROPORTIONS — Match these measurements:\n${dimInfo.join('\n')}\nRedraw the silhouette to match. Reference is for design details only.` : ''}${additionalEn ? `\n\nADDITIONAL: ${additionalEn}` : ''}`;
+      }
+      setTranslated(fullPrompt);
+    } catch (e) {
+      showError('エラー: ' + e.message);
+    }
+    setTling(false);
+  };
+  const doGen = async () => {
+    if (!apiKey) {
+      showError('APIキーを設定してください');
+      return;
+    }
+    if (!images.length) {
+      showError('画像をアップロードしてください');
+      return;
+    }
+    setGen(true);
+    setRf(null);
+    setRb(null);
+    try {
+      const iparts = await Promise.all(images.map(async img => {
+        const b = img.dataUrl.split(',')[1];
+        return {
+          inline_data: {
+            mime_type: img.file.type || 'image/jpeg',
+            data: b
+          }
+        };
+      }));
+      const fo = images.length === 1;
+      const nb = specMode && fo;
+      const dp = getDimProp();
+      const base = [dp ? dp + '\n' : '', 'Generate a professional fashion technical flat sketch (平絵).', '', 'RULES:', '- Use the reference image ONLY for design details (seams, pockets, buttons, collar, zipper, etc.).', hasDims ? '- DO NOT copy the silhouette proportions from the reference image. Instead, REDRAW the garment silhouette to exactly match the dimension ratios specified above. This is the MOST IMPORTANT instruction.' : '', '- Garment illustration ONLY. No text, no labels, no arrows, no dimension lines.', '- DO NOT add any parts, straps, loops, tabs, or accessories that do not exist in the reference image.', '- Clean black line art on pure white background.', '- Front view, flat lay, overhead perspective.', '- No color, no shading, no shadows.', hasDims ? '- VERIFY: Does the drawing match the specified proportions? Are there any invented parts not in the reference? If so, remove them and redraw.' : '', prompt ? `\nAdditional: ${prompt}` : ''].filter(Boolean).join('\n');
+      const specF = [dp ? dp + '\n' : '', 'Generate fashion technical flat sketch for specification sheet.', '', 'GARMENT DRAWING:', '- Use reference image ONLY for design details.', hasDims ? '- CRITICAL: REDRAW the silhouette to match the exact dimension proportions above. DO NOT copy reference image shape.' : '', '- DO NOT add any parts, straps, loops, tabs, or accessories that do not exist in the reference.', '- Clean black line art on white. Front view, flat lay.', '', 'TEXT ALLOWED IN IMAGE — ONLY the following:', '- "Front View" at TOP-LEFT corner', hasDims ? '- Exactly 4 dimension labels in Japanese (see below)' : '- Exactly 4 dimension labels with name only, NO numbers (see below)', '', 'STRICTLY FORBIDDEN in image:', '- NO numbering (1. 2. 3. etc.)', '- NO English translations (no "Body Length", "Shoulder Width", etc.)', '- NO extra arrows beyond the 4 specified below', '- NO pixel values, NO garment names, NO brand names', !hasDims ? '- NO invented dimension values — if no numbers are specified below, write ONLY the Japanese name without any number' : '', '', 'DIMENSION LINES — draw exactly 4 annotations, each with ONE double-headed arrow (←→):', getDimLabel(hasDims), '', dimLabelRule, 'Place each arrow cleanly outside the garment outline with a thin leader line.', prompt ? `\nAdditional: ${prompt}` : ''].filter(Boolean).join('\n');
+      const specB = [dp ? dp + '\n' : '', 'Generate fashion flat sketch — BACK VIEW ONLY.', '', 'REFERENCE IMAGES: Image 1 = original garment, Image 2 = generated Front sketch.', 'SIZE: Back MUST have IDENTICAL dimensions to the Front sketch (Image 2).', '', 'GARMENT: BACK (裏面) view. Clean black line art on white.', hasDims ? 'Match proportions exactly as in Front.' : '', 'Show back construction details (yoke, seams, panels, back pockets, vents).', '', 'TEXT ALLOWED: "Back View" at TOP-LEFT + 4 dimension labels in Japanese only.', 'FORBIDDEN: No numbering, no English translations, no extra arrows, no invented numbers.', '', 'DIMENSION LINES (4 arrows only):', getDimLabel(hasDims), prompt ? `\nAdditional: ${prompt}` : ''].filter(Boolean).join('\n');
+      setLt(specMode ? 'GENERATING FRONT SKETCH...' : 'GENERATING SKETCH...');
+      setLs('Gemini APIにて平絵を生成中です。<br>30〜60秒かかる場合があります。');
+      const front = await callAPI(iparts, specMode ? specF : base);
+      setRf(front);
+      if (nb) {
+        setLt('GENERATING BACK SKETCH...');
+        setLs('Backビューを生成中（Front参照でサイズ統一）。');
+        const back = await callAPI(iparts, specB, [front]);
+        setRb(back);
+      }
+    } catch (e) {
+      showError('生成エラー: ' + e.message);
+    }
+    setGen(false);
+  };
+  const dlS = (url, side) => {
+    if (!url) return;
+    const a = document.createElement('a');
+    a.href = url;
+    const _sgBase = images.length > 0 ? images[0].name.replace(/\.[^.]+$/, '') : `sketch_${Date.now()}`;
+    a.download = `${_sgBase}_sketch_${side}.png`;
+    a.click();
+  };
+  const dlAll = () => {
+    if (rf) dlS(rf, 'front');
+    if (rb) setTimeout(() => dlS(rb, 'back'), 400);
+  };
+  const hasR = !!rf;
+  const isDual = !!(rf && rb);
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flex: 1,
+      overflow: 'hidden',
+      width: '100%'
+    }
+  }, /*#__PURE__*/React.createElement(LoadingOverlay, {
+    show: gen,
+    text: lt,
+    sub: ls
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: '0 0 48%',
+      overflowY: 'auto',
+      background: '#F8F8F8',
+      borderRight: '1px solid #E0E0E0',
+      padding: '20px 28px 40px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: sec
+  }, /*#__PURE__*/React.createElement("div", {
+    style: secT
+  }, /*#__PURE__*/React.createElement("span", {
+    style: stepN
+  }, "1"), "衣服画像アップロード"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 11,
+      color: '#BBB',
+      marginBottom: 12,
+      lineHeight: 1.6
+    }
+  }, "前身頃の画像をアップロード。後身頃がある場合は追加でアップロードしてください（複数可）。"), /*#__PURE__*/React.createElement(MultiDropzone, {
+    images: images,
+    onAdd: addImg,
+    onRemove: rmImg
+  })), /*#__PURE__*/React.createElement("div", {
+    style: sec
+  }, /*#__PURE__*/React.createElement("div", {
+    style: secT
+  }, /*#__PURE__*/React.createElement("span", {
+    style: stepN
+  }, "2"), "参照画像の元寸法 ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      padding: '2px 7px',
+      borderRadius: 100,
+      fontSize: 10,
+      background: '#EEE',
+      color: '#888',
+      fontWeight: 600,
+      textTransform: 'none',
+      letterSpacing: 0
+    }
+  }, "任意")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 11,
+      color: '#BBB',
+      marginBottom: 14,
+      lineHeight: 1.6
+    }
+  }, "アップロードした衣服画像の実寸法を入力してください。生成時の比率計算の基準になります。"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '1fr 1fr',
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement(DimInput, {
+    label: "肩幅",
+    sub: "元",
+    value: refDims.shoulder,
+    onChange: v => uRef('shoulder', v)
+  }), /*#__PURE__*/React.createElement(DimInput, {
+    label: "身幅",
+    sub: "元",
+    value: refDims.bodyWidth,
+    onChange: v => uRef('bodyWidth', v)
+  }), /*#__PURE__*/React.createElement(DimInput, {
+    label: "着丈",
+    sub: "元",
+    value: refDims.bodyLength,
+    onChange: v => uRef('bodyLength', v)
+  }), /*#__PURE__*/React.createElement(DimInput, {
+    label: "袖丈",
+    sub: "元",
+    value: refDims.sleeve,
+    onChange: v => uRef('sleeve', v)
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: sec
+  }, /*#__PURE__*/React.createElement("div", {
+    style: secT
+  }, /*#__PURE__*/React.createElement("span", {
+    style: stepN
+  }, "3"), "生成したい寸法 ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      padding: '2px 7px',
+      borderRadius: 100,
+      fontSize: 10,
+      background: '#EEE',
+      color: '#888',
+      fontWeight: 600,
+      textTransform: 'none',
+      letterSpacing: 0
+    }
+  }, "任意")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 11,
+      color: '#BBB',
+      marginBottom: 10,
+      lineHeight: 1.6
+    }
+  }, "変更したい寸法を入力。元寸法との差分がAIに反映されます。"), hasRef && /*#__PURE__*/React.createElement("button", {
+    style: {
+      ...btnS,
+      marginBottom: 12,
+      fontSize: 11
+    },
+    onClick: copyRefToTarget
+  }, "📋 元寸法をコピーして編集"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '1fr 1fr',
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement(DimInput, {
+    label: "肩幅",
+    sub: "Shoulder Width",
+    value: dims.shoulder,
+    onChange: v => uDim('shoulder', v)
+  }), /*#__PURE__*/React.createElement(DimInput, {
+    label: "身幅",
+    sub: "Body Width",
+    value: dims.bodyWidth,
+    onChange: v => uDim('bodyWidth', v)
+  }), /*#__PURE__*/React.createElement(DimInput, {
+    label: "着丈",
+    sub: "Body Length",
+    value: dims.bodyLength,
+    onChange: v => uDim('bodyLength', v)
+  }), /*#__PURE__*/React.createElement(DimInput, {
+    label: "袖丈",
+    sub: "Sleeve Length",
+    value: dims.sleeve,
+    onChange: v => uDim('sleeve', v)
+  })), dimEntries.length > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 12,
+      padding: '8px 12px',
+      background: '#F5F5F5',
+      border: '1px solid #E8E8E8',
+      borderRadius: 2,
+      fontSize: 11,
+      color: '#666',
+      lineHeight: 1.8
+    }
+  }, "📐 ", dimEntries.join('　／　')), hasDims && hasRef && (() => {
+    const changes = [];
+    const ck = (n, rk, dk) => {
+      const r = parseFloat(refDims[rk]) || 0;
+      const d = parseFloat(dims[dk]) || 0;
+      if (r && d && Math.abs(d - r) >= 1) {
+        const pct = ((d - r) / r * 100).toFixed(0);
+        changes.push(`${n}: ${r}→${d}cm (${d > r ? '+' : ''}${pct}%)`);
+      }
+    };
+    ck('肩幅', 'shoulder', 'shoulder');
+    ck('身幅', 'bodyWidth', 'bodyWidth');
+    ck('着丈', 'bodyLength', 'bodyLength');
+    ck('袖丈', 'sleeve', 'sleeve');
+    return changes.length > 0 ? /*#__PURE__*/React.createElement("div", {
+      style: {
+        marginTop: 8,
+        padding: '8px 12px',
+        background: '#F0F4FF',
+        border: '1px solid #C7D7F7',
+        borderRadius: 2,
+        fontSize: 11,
+        color: '#2a4480',
+        lineHeight: 1.8
+      }
+    }, "🔄 変化: ", changes.join('　／　')) : null;
+  })()), /*#__PURE__*/React.createElement("div", {
+    style: sec
+  }, /*#__PURE__*/React.createElement("div", {
+    style: secT
+  }, /*#__PURE__*/React.createElement("span", {
+    style: stepN
+  }, "4"), "プロンプト入力 ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      padding: '2px 7px',
+      borderRadius: 100,
+      fontSize: 10,
+      background: '#EEE',
+      color: '#888',
+      fontWeight: 600,
+      textTransform: 'none',
+      letterSpacing: 0
+    }
+  }, "任意")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 11,
+      color: '#BBB',
+      marginBottom: 8,
+      lineHeight: 1.65
+    }
+  }, "例：前開きファスナー仕様、フード付き、ポケット2箇所…"), /*#__PURE__*/React.createElement("textarea", {
+    style: {
+      ...inp,
+      minHeight: 120,
+      resize: 'vertical',
+      lineHeight: 1.75,
+      fontSize: 13
+    },
+    value: prompt,
+    onChange: e => setPrompt(e.target.value),
+    placeholder: "仕様・附属・形状について日本語で入力"
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 10
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    style: {
+      ...btnS,
+      opacity: tling ? 0.65 : 1
+    },
+    onClick: doTr,
+    disabled: tling
+  }, tling ? '⟳ 生成中...' : '🌐 他AIサービス用プロンプトを生成')), translated && /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 12,
+      background: '#F7F8FF',
+      border: '1px solid #D0D8FF',
+      borderRadius: 2,
+      padding: 14
+    },
+    className: "fade-in"
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 10,
+      fontWeight: 700,
+      letterSpacing: '0.12em',
+      color: '#6070CC',
+      marginBottom: 4
+    }
+  }, "GENERATED PROMPT"), /*#__PURE__*/React.createElement("textarea", {
+    readOnly: true,
+    value: translated,
+    onClick: e => e.target.select(),
+    style: {
+      ...inp,
+      minHeight: 90,
+      resize: 'vertical',
+      fontSize: 12,
+      background: '#FFF',
+      marginBottom: 10,
+      color: '#333',
+      border: '1px solid #C8D4FF'
+    }
+  }), /*#__PURE__*/React.createElement("button", {
+    style: btnS,
+    onClick: () => navigator.clipboard.writeText(translated)
+  }, "📋 コピー")))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1,
+      overflowY: 'auto',
+      padding: '20px 28px 40px',
+      minWidth: 0
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: '#FFF',
+      border: '1px solid #EBEBEB',
+      borderRadius: 2,
+      padding: '18px 24px',
+      marginBottom: 14
+    }
+  }, /*#__PURE__*/React.createElement("label", {
+    style: {
+      display: 'flex',
+      alignItems: 'flex-start',
+      gap: 14,
+      cursor: 'pointer',
+      userSelect: 'none'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'relative',
+      flexShrink: 0,
+      marginTop: 1
+    },
+    onClick: e => {
+      e.preventDefault();
+      setSpecMode(!specMode);
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: 38,
+      height: 22,
+      borderRadius: 11,
+      background: specMode ? '#111' : '#E0E0E0',
+      transition: 'background .2s',
+      cursor: 'pointer'
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'absolute',
+      top: 3,
+      left: 3,
+      width: 16,
+      height: 16,
+      borderRadius: '50%',
+      background: '#FFF',
+      boxShadow: '0 1px 4px rgba(0,0,0,0.25)',
+      transition: 'transform .2s',
+      transform: specMode ? 'translateX(16px)' : 'translateX(0)',
+      pointerEvents: 'none'
+    }
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 13,
+      fontWeight: 600,
+      color: '#111',
+      marginBottom: 4,
+      display: 'flex',
+      alignItems: 'center',
+      gap: 8
+    }
+  }, "仕様書用スケッチ生成", specMode && /*#__PURE__*/React.createElement("span", {
+    style: {
+      padding: '2px 8px',
+      borderRadius: 100,
+      fontSize: 10,
+      background: '#111',
+      color: '#FFF',
+      fontWeight: 600
+    }
+  }, "ON")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 11,
+      color: '#999',
+      lineHeight: 1.65
+    }
+  }, specMode ? /*#__PURE__*/React.createElement(React.Fragment, null, "寸法線（着丈・身幅・肩幅・袖丈）付きの仕様書スケッチを生成。", /*#__PURE__*/React.createElement("br", null), "Frontのみの場合はBackビューも自動生成。") : /*#__PURE__*/React.createElement(React.Fragment, null, "チェックすると以下が追加：", /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: '#BBB'
+    }
+  }, "・仕上がり寸法線の矢印と数値ラベル"), /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: '#BBB'
+    }
+  }, "・Frontのみの場合、Backの平絵も追加生成")))))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 14,
+      marginBottom: 14,
+      alignItems: 'stretch'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: '#FFF',
+      border: '1px solid #EBEBEB',
+      borderRadius: 2,
+      padding: '20px 24px',
+      flex: 1
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 13,
+      fontWeight: 600,
+      color: '#111',
+      marginBottom: 4
+    }
+  }, "スケッチ生成"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 11,
+      color: '#999',
+      lineHeight: 1.6
+    }
+  }, specMode ? '寸法線付き仕様書スケッチを生成します。' : '白地・黒線・陰影なし・テキスト・矢印なし。')), /*#__PURE__*/React.createElement("button", {
+    onClick: doGen,
+    disabled: gen || !images.length,
+    style: {
+      ...btnP,
+      padding: '0 32px',
+      fontSize: 14,
+      letterSpacing: '0.1em',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 6,
+      minWidth: 140,
+      flexShrink: 0,
+      opacity: gen || !images.length ? 0.4 : 1,
+      cursor: gen || !images.length ? 'not-allowed' : 'pointer'
+    }
+  }, "▶ スケッチ生成")), hasR && /*#__PURE__*/React.createElement("div", {
+    style: sec,
+    className: "fade-in"
+  }, /*#__PURE__*/React.createElement("div", {
+    style: secT
+  }, /*#__PURE__*/React.createElement("span", {
+    style: stepN
+  }, "✓"), isDual ? '生成結果 · Front & Back Sketch' : '生成結果 · Flat Sketch'), isDual ? /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '1fr 1fr',
+      gap: 12,
+      marginBottom: 16
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 10,
+      fontWeight: 700,
+      letterSpacing: '0.12em',
+      color: '#AAA',
+      marginBottom: 8
+    }
+  }, "FRONT · 表"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: '#F5F5F5',
+      border: '1px solid #EBEBEB',
+      borderRadius: 2,
+      overflow: 'hidden',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      minHeight: 260
+    }
+  }, /*#__PURE__*/React.createElement("img", {
+    src: rf,
+    style: {
+      maxWidth: '100%',
+      maxHeight: 400,
+      objectFit: 'contain'
+    }
+  })), /*#__PURE__*/React.createElement("button", {
+    onClick: () => dlS(rf, 'front'),
+    style: {
+      ...btnS,
+      width: '100%',
+      marginTop: 8,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 5
+    }
+  }, "⬇ Front DL")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 10,
+      fontWeight: 700,
+      letterSpacing: '0.12em',
+      color: '#AAA',
+      marginBottom: 8
+    }
+  }, "BACK · 裏"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: '#F5F5F5',
+      border: '1px solid #EBEBEB',
+      borderRadius: 2,
+      overflow: 'hidden',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      minHeight: 260
+    }
+  }, /*#__PURE__*/React.createElement("img", {
+    src: rb,
+    style: {
+      maxWidth: '100%',
+      maxHeight: 400,
+      objectFit: 'contain'
+    }
+  })), /*#__PURE__*/React.createElement("button", {
+    onClick: () => dlS(rb, 'back'),
+    style: {
+      ...btnS,
+      width: '100%',
+      marginTop: 8,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 5
+    }
+  }, "⬇ Back DL"))) : /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: '#F5F5F5',
+      border: '1px solid #EBEBEB',
+      borderRadius: 2,
+      overflow: 'hidden',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      minHeight: 320,
+      marginBottom: 16
+    }
+  }, /*#__PURE__*/React.createElement("img", {
+    src: rf,
+    style: {
+      maxWidth: '100%',
+      maxHeight: 520,
+      objectFit: 'contain'
+    }
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 10,
+      justifyContent: 'flex-end',
+      alignItems: 'center',
+      borderTop: '1px solid #F0F0F0',
+      paddingTop: 14
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 10,
+      color: '#AAA',
+      flex: 1
+    }
+  }, new Date().toLocaleTimeString('ja-JP'), " · ", MODEL_IMAGE, specMode ? ' · 仕様書モード' : ''), /*#__PURE__*/React.createElement("button", {
+    style: btnS,
+    onClick: () => {
+      setRf(null);
+      setRb(null);
+    }
+  }, "再生成"), /*#__PURE__*/React.createElement("button", {
+    style: {
+      ...btnP,
+      padding: '9px 22px',
+      fontSize: 12,
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: 6
+    },
+    onClick: dlAll
+  }, "⬇ ", isDual ? 'DOWNLOAD ALL' : 'DOWNLOAD'))), !hasR && !gen && /*#__PURE__*/React.createElement("div", {
+    style: {
+      border: '1.5px dashed #DDD',
+      borderRadius: 2,
+      padding: '80px 24px',
+      textAlign: 'center',
+      background: '#FAFAFA'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 32,
+      opacity: 0.1,
+      marginBottom: 12
+    }
+  }, "✦"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 12,
+      color: '#CCC',
+      letterSpacing: '0.1em',
+      fontWeight: 600
+    }
+  }, "画像をアップロードして「スケッチ生成」を押してください"))));
+}
+
+/* ═══ Virtual Try-on ═══ */
+function VirtualTryOn({
+  apiKey,
+  showError
+}) {
+  const [pp, setPp] = useState(null),
+    [pf, setPf] = useState(null);
+  const [op, setOp] = useState(null),
+    [of2, setOf2] = useState(null);
+  const [op2, setOp2] = useState(null),
+    [of2b, setOf2b] = useState(null);
+  const [ip, setIp] = useState(null),
+    [if2, setIf2] = useState(null);
+  const [ip2, setIp2] = useState(null),
+    [if2b, setIf2b] = useState(null);
+  const [bp, setBp] = useState(null),
+    [bf, setBf] = useState(null);
+  const [bp2, setBp2] = useState(null),
+    [bf2, setBf2] = useState(null);
+  const [tuck, setTuck] = useState('tuck-in');
+  const [shoe, setShoe] = useState('');
+  const [pose, setPose] = useState('');
+  const [bg, setBg] = useState('');
+  const [bgC, setBgC] = useState(false);
+  const [bgP, setBgP] = useState(null),
+    [bgF, setBgF] = useState(null);
+  const [aspect, setAspect] = useState('3:4');
+  const [res, setRes] = useState('2K');
+  const [cp, setCp] = useState('');
+  const [gen, setGen] = useState(false);
+  const [result, setResult] = useState(null);
+  const [translated, setTranslated] = useState('');
+  const [tling, setTling] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const shoes = [{
+    v: 'black sneakers',
+    n: '黒スニーカー',
+    svg: '<svg viewBox="0 0 40 20" width="36" height="18"><path d="M4 14Q6 8 14 8L30 9Q36 9 36 13L36 15Q36 17 34 17L6 17Q4 17 4 15Z" fill="#222" stroke="#111" stroke-width=".5"/><path d="M14 8L10 5Q14 3 18 7" fill="#333"/><rect x="20" y="15" width="16" height="1.5" rx=".5" fill="#444"/></svg>'
+  }, {
+    v: 'white sneakers',
+    n: '白スニーカー',
+    svg: '<svg viewBox="0 0 40 20" width="36" height="18"><path d="M4 14Q6 8 14 8L30 9Q36 9 36 13L36 15Q36 17 34 17L6 17Q4 17 4 15Z" fill="#f5f5f5" stroke="#ccc" stroke-width=".5"/><path d="M14 8L10 5Q14 3 18 7" fill="#eee"/><rect x="20" y="15" width="16" height="1.5" rx=".5" fill="#ddd"/></svg>'
+  }, {
+    v: 'brown loafers',
+    n: '茶ローファー',
+    svg: '<svg viewBox="0 0 40 20" width="36" height="18"><path d="M3 14Q5 9 14 9L32 10Q38 10 38 14L38 16Q38 18 34 18L6 18Q2 18 3 14Z" fill="#8B5E3C" stroke="#6B4423" stroke-width=".5"/><ellipse cx="16" cy="12" rx="3" ry="2" fill="#7A5232"/></svg>'
+  }, {
+    v: 'black dress shoes',
+    n: '黒い革靴',
+    svg: '<svg viewBox="0 0 40 20" width="36" height="18"><path d="M3 13Q4 9 12 9L32 10Q38 10 38 14L38 16Q38 18 34 18L6 18Q2 18 3 13Z" fill="#111" stroke="#000" stroke-width=".5"/><path d="M12 9Q16 5 22 8" stroke="#222" fill="none" stroke-width=".8"/></svg>'
+  }, {
+    v: 'brown work boots',
+    n: 'ワークブーツ',
+    svg: '<svg viewBox="0 0 40 22" width="36" height="20"><path d="M5 15Q6 8 14 6L20 6L20 10L32 10Q38 10 38 14L38 17Q38 19 34 19L8 19Q3 19 5 15Z" fill="#7B4F2E" stroke="#5C3A1E" stroke-width=".5"/><rect x="12" y="6" width="8" height="4" rx="1" fill="#6B3F1E"/><rect x="5" y="17" width="33" height="1.5" rx=".5" fill="#4A2E12"/></svg>'
+  }, {
+    v: 'black pumps',
+    n: '黒パンプス',
+    svg: '<svg viewBox="0 0 40 22" width="36" height="20"><path d="M6 14Q10 7 20 7L34 9Q38 10 38 13L38 15L36 15L36 13Q36 11 32 11L16 9Q12 9 10 14Z" fill="#111" stroke="#000" stroke-width=".5"/><rect x="36" y="13" width="2" height="7" rx=".5" fill="#222"/></svg>'
+  }];
+  const poses = [{
+    v: 'standing upright, straight posture',
+    n: '直立',
+    svg: '<svg viewBox="0 0 24 48" width="20" height="40"><circle cx="12" cy="5" r="3.5" stroke="#333" stroke-width="1.2" fill="none"/><line x1="12" y1="8.5" x2="12" y2="26" stroke="#333" stroke-width="1.2"/><line x1="12" y1="14" x2="5" y2="22" stroke="#333" stroke-width="1.2"/><line x1="12" y1="14" x2="19" y2="22" stroke="#333" stroke-width="1.2"/><line x1="12" y1="26" x2="8" y2="40" stroke="#333" stroke-width="1.2"/><line x1="12" y1="26" x2="16" y2="40" stroke="#333" stroke-width="1.2"/></svg>'
+  }, {
+    v: 'model standing pose with right foot forward',
+    n: '右足前',
+    svg: '<svg viewBox="0 0 24 48" width="20" height="40"><circle cx="12" cy="5" r="3.5" stroke="#333" stroke-width="1.2" fill="none"/><line x1="12" y1="8.5" x2="12" y2="26" stroke="#333" stroke-width="1.2"/><line x1="12" y1="14" x2="5" y2="21" stroke="#333" stroke-width="1.2"/><line x1="12" y1="14" x2="19" y2="23" stroke="#333" stroke-width="1.2"/><line x1="12" y1="26" x2="16" y2="38" stroke="#333" stroke-width="1.2"/><line x1="12" y1="26" x2="9" y2="40" stroke="#333" stroke-width="1.2"/><line x1="16" y1="38" x2="20" y2="39" stroke="#333" stroke-width="1.2"/></svg>'
+  }, {
+    v: 'model standing pose with left foot forward',
+    n: '左足前',
+    svg: '<svg viewBox="0 0 24 48" width="20" height="40"><circle cx="12" cy="5" r="3.5" stroke="#333" stroke-width="1.2" fill="none"/><line x1="12" y1="8.5" x2="12" y2="26" stroke="#333" stroke-width="1.2"/><line x1="12" y1="14" x2="5" y2="23" stroke="#333" stroke-width="1.2"/><line x1="12" y1="14" x2="19" y2="21" stroke="#333" stroke-width="1.2"/><line x1="12" y1="26" x2="8" y2="38" stroke="#333" stroke-width="1.2"/><line x1="12" y1="26" x2="15" y2="40" stroke="#333" stroke-width="1.2"/><line x1="8" y1="38" x2="4" y2="39" stroke="#333" stroke-width="1.2"/></svg>'
+  }];
+  const bgs = [{
+    v: 'seamless white cyclorama studio backdrop',
+    n: '白ホリ',
+    i: '⬜'
+  }, {
+    v: 'concrete wall and floor background',
+    n: 'コンクリート',
+    i: '🏙️'
+  }, {
+    v: 'red brick wall background',
+    n: 'レンガ',
+    i: '🧱'
+  }, {
+    v: 'busy city street background',
+    n: '街中',
+    i: '🏬'
+  }, {
+    v: 'mountain trail path background',
+    n: '山道',
+    i: '⛰️'
+  }];
+  const OB = ({
+    sel,
+    onClick,
+    children,
+    style: s
+  }) => /*#__PURE__*/React.createElement("button", {
+    onClick: onClick,
+    style: {
+      padding: '8px 18px',
+      fontSize: 13,
+      cursor: 'pointer',
+      border: `1.5px solid ${sel ? '#111' : '#E0E0E0'}`,
+      borderRadius: 8,
+      background: sel ? '#111' : '#FFF',
+      color: sel ? '#FFF' : '#555',
+      transition: 'all 0.15s',
+      fontFamily: 'inherit',
+      ...s
+    }
+  }, children);
+  const doGen = async () => {
+    if (!apiKey) {
+      showError('APIキーを設定してください');
+      return;
+    }
+    if (!pf) {
+      showError('人物画像をアップロードしてください');
+      return;
+    }
+    if (!of2 && !if2) {
+      showError('衣服画像をアップロードしてください');
+      return;
+    }
+    setGen(true);
+    setResult(null);
+    try {
+      const tuckDesc = tuck === 'tuck-in' ? 'TUCK IN: The shirt/top is fully tucked inside the waistband. No fabric hanging outside. Waistband clearly visible.' : 'TUCK OUT: The shirt/top is completely untucked, hanging loosely over the bottoms. Hem falls below waistband. Waistband NOT visible.';
+      const clothingParts = [];
+      if (of2) clothingParts.push('outer garment/dress (from uploaded image — preserve ALL design details)');
+      if (if2) clothingParts.push('inner top/shirt (from uploaded image — preserve ALL details)');
+      if (bf) clothingParts.push('bottoms/pants/skirt (from uploaded image — preserve ALL details)');
+      const pr = `You are a world-class fashion photography AI. Create an ultra-photorealistic, magazine-quality image of the person wearing the specified clothing.
+
+━━ CRITICAL PRESERVATION RULES ━━
+• PERSON: Preserve EXACTLY the person's face, facial features, skin tone, eye color, hairstyle, hair color, body shape, height, and proportions. The person must look identical to the uploaded photo.
+• CLOTHING: Preserve EXACTLY every detail of the clothing — fabric texture, weave pattern, print/pattern, colors, buttons, zippers, pockets, seams, collar shape, sleeve style, hem, and all visible design elements.
+• OPEN-FRONT GARMENTS: Unless explicitly instructed otherwise, all buttons and zippers must be fully closed/fastened.
+• TUCK STYLING — MANDATORY: ${tuckDesc}
+
+━━ CLOTHING TO WEAR ━━
+${clothingParts.join('\n')}
+Shoes: ${shoe || 'appropriate footwear matching the outfit style'}
+
+━━ COMPOSITION & SETTING ━━
+Pose: ${pose || 'standing upright, straight posture, facing forward'}
+Background: ${bg || 'seamless white cyclorama studio backdrop, soft diffused lighting'}
+Lighting: Match the background environment's natural lighting; consistent light direction, color temperature, and shadows on both person and clothing.
+
+━━ GROUND & FEET — CRITICAL ━━
+The person MUST be standing firmly on a visible ground surface. Both feet must touch the ground plane.
+Show a realistic ground shadow/reflection directly beneath the feet.
+The ground surface must be appropriate for the background (e.g. brick wall → concrete/stone pavement, city street → asphalt sidewalk, studio → clean floor).
+Do NOT float the person in the air. Do NOT crop feet off. Full body from head to toe must be visible.
+
+━━ TECHNICAL QUALITY ━━
+Style: Ultra-photorealistic fashion photography
+Quality: Ultra-high resolution, razor-sharp detail, professional color grading
+Aspect ratio: ${aspect}
+Resolution: ${res}
+Camera: Full-body fashion editorial shot, professional DSLR quality
+${cp ? `\n━━ ADDITIONAL INSTRUCTIONS ━━\n${cp}` : ''}`;
+      const parts = [];
+      const pb = await fileToBase64(pf);
+      parts.push({
+        inlineData: {
+          mimeType: getMime(pf),
+          data: pb
+        }
+      });
+      parts.push({
+        text: "PERSON IMAGE (preserve this person's face, hair, and body exactly):"
+      });
+      if (of2) {
+        const b = await fileToBase64(of2);
+        parts.push({
+          text: "OUTER CLOTHING IMAGE — FRONT (preserve ALL design details exactly):"
+        });
+        parts.push({
+          inlineData: {
+            mimeType: getMime(of2),
+            data: b
+          }
+        });
+      }
+      if (of2b) {
+        const b = await fileToBase64(of2b);
+        parts.push({
+          text: "OUTER CLOTHING IMAGE — SIDE/ANGLE VIEW (additional reference for shape and construction):"
+        });
+        parts.push({
+          inlineData: {
+            mimeType: getMime(of2b),
+            data: b
+          }
+        });
+      }
+      if (if2) {
+        const b = await fileToBase64(if2);
+        parts.push({
+          text: "INNER CLOTHING IMAGE — FRONT (preserve ALL design details exactly):"
+        });
+        parts.push({
+          inlineData: {
+            mimeType: getMime(if2),
+            data: b
+          }
+        });
+      }
+      if (if2b) {
+        const b = await fileToBase64(if2b);
+        parts.push({
+          text: "INNER CLOTHING IMAGE — SIDE/ANGLE VIEW (additional reference):"
+        });
+        parts.push({
+          inlineData: {
+            mimeType: getMime(if2b),
+            data: b
+          }
+        });
+      }
+      if (bf) {
+        const b = await fileToBase64(bf);
+        parts.push({
+          text: "BOTTOMS IMAGE — FRONT (preserve ALL design details exactly):"
+        });
+        parts.push({
+          inlineData: {
+            mimeType: getMime(bf),
+            data: b
+          }
+        });
+      }
+      if (bf2) {
+        const b = await fileToBase64(bf2);
+        parts.push({
+          text: "BOTTOMS IMAGE — SIDE/ANGLE VIEW (additional reference):"
+        });
+        parts.push({
+          inlineData: {
+            mimeType: getMime(bf2),
+            data: b
+          }
+        });
+      }
+      if (bgF && bgC) {
+        const b = await fileToBase64(bgF);
+        parts.push({
+          text: "BACKGROUND REFERENCE IMAGE (use as background setting and lighting reference):"
+        });
+        parts.push({
+          inlineData: {
+            mimeType: getMime(bgF),
+            data: b
+          }
+        });
+      }
+      parts.push({
+        text: pr
+      });
+      const models = [{
+        id: 'gemini-3.1-flash-image-preview',
+        api: 'v1alpha'
+      }, {
+        id: 'gemini-2.5-flash-image',
+        api: 'v1beta'
+      }];
+      let imgP = null;
+      for (const m of models) {
+        const r = await fetch(`https://generativelanguage.googleapis.com/${m.api}/models/${m.id}:generateContent?key=${apiKey}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            contents: [{
+              role: 'user',
+              parts
+            }],
+            generationConfig: {
+              responseModalities: ['IMAGE', 'TEXT'],
+              temperature: 1.0
+            }
+          })
+        });
+        const d = await r.json();
+        if (!r.ok) continue;
+        for (const c of d.candidates || []) {
+          for (const p of c.content?.parts || []) {
+            if (p.inlineData?.mimeType?.startsWith('image/')) {
+              imgP = p.inlineData;
+              break;
+            }
+          }
+          if (imgP) break;
+        }
+        if (imgP) break;
+      }
+      if (!imgP) throw new Error('画像が生成されませんでした');
+      setResult({
+        data: imgP.data,
+        mime: imgP.mimeType || 'image/png'
+      });
+    } catch (e) {
+      showError('生成エラー: ' + e.message);
+    }
+    setGen(false);
+  };
+  const dl = () => {
+    if (!result) return;
+    const a = document.createElement('a');
+    a.href = `data:${result.mime};base64,${result.data}`;
+    const _vtExt = result.mime.split('/')[1]?.replace('jpeg', 'jpg') || 'jpg';
+    const _vtBase = pf ? pf.name.replace(/\.[^.]+$/, '') : `tryon_${Date.now()}`;
+    a.download = `${_vtBase}_tryon.${_vtExt}`;
+    a.click();
+  };
+  const doTranslate = async () => {
+    setTling(true);
+    setTranslated('');
+    try {
+      const tuckEn = tuck === 'tuck-in' ? 'The shirt/top is fully tucked inside the waistband of the bottoms. No fabric hanging outside the waistband. The waistband of the bottoms is clearly visible.' : 'The shirt/top is completely untucked and hangs loosely outside and over the bottoms. The hem of the top falls below the waistband. The waistband of the bottoms is NOT visible.';
+      const clothEn = [];
+      if (of2) clothEn.push('Outer garment / one-piece dress from the uploaded clothing image — preserve EXACTLY every detail: fabric texture, weave pattern, print/pattern, all colors, buttons, zippers, pockets, seams, collar shape, sleeve style, cuffs, and hem design.');
+      if (if2) clothEn.push('Inner top/shirt from the uploaded clothing image — preserve ALL design details exactly as shown.');
+      if (bf) clothEn.push('Bottoms/pants/skirt from the uploaded clothing image — preserve ALL design details, fabric pattern, and construction exactly.');
+      const shoeEn = shoe ? `Footwear: ${shoe}. Show the shoes clearly and completely.` : 'Footwear: appropriate shoes matching the outfit style.';
+      const poseEn = pose ? `Pose: ${pose}. Full body visible from head to toe.` : 'Pose: standing upright with straight posture, feet together, facing forward. Full body visible from head to toe.';
+      const bgEn = bg ? `Background setting: ${bg}. Match lighting to this environment — consistent light direction, color temperature, and shadows on both the person and the clothing.` : 'Background: seamless white cyclorama studio backdrop with soft diffused professional lighting.';
+
+      // Translate additional user prompt if present
+      let additionalEn = '';
+      if (cp && apiKey) {
+        const hasJa = /[\u3040-\u9fff\uff00-\uffef]/.test(cp);
+        if (hasJa) {
+          const tr = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL_TEXT}:generateContent?key=${apiKey}`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              contents: [{
+                parts: [{
+                  text: `Translate this Japanese fashion instruction to English. Output ONLY the English translation, nothing else:\n${cp}`
+                }]
+              }],
+              generationConfig: {
+                temperature: 0.2,
+                maxOutputTokens: 300
+              }
+            })
+          });
+          const td = await tr.json();
+          if (!td.error) {
+            additionalEn = (td.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+          }
+        } else {
+          additionalEn = cp;
+        }
+      }
+      const fullPrompt = `Create an ultra-photorealistic, magazine-quality fashion photography image of the person wearing the specified clothing. The result must be indistinguishable from a real professional fashion photo shoot.
+
+PERSON PRESERVATION (CRITICAL): Preserve EXACTLY the person's face, all facial features, skin tone, eye color, hairstyle, hair color, body shape, height, and proportions. The person in the output must look identical to the uploaded person photo — no changes whatsoever.
+
+CLOTHING PRESERVATION (CRITICAL): ${clothEn.length > 0 ? clothEn.join(' ') : 'Preserve every detail of all uploaded clothing images — fabric texture, weave pattern, print/pattern, colors, buttons, zippers, pockets, seams, collar shape, sleeve style, hem, and all visible design elements. The clothing must look identical to the uploaded images.'}
+
+OPEN-FRONT GARMENTS: If the garment is a jacket, coat, cardigan, or blazer, all buttons and zippers must be fully closed and fastened from top to bottom unless otherwise instructed.
+
+TUCK STYLING (MANDATORY): ${tuckEn}
+
+${shoeEn}
+
+${poseEn}
+
+${bgEn}
+
+GROUND & FEET (CRITICAL): The person MUST be standing firmly on a visible, realistic ground surface appropriate to the background setting (e.g., brick wall background → concrete or stone pavement ground; city street → asphalt sidewalk; studio → clean floor; mountain → dirt path). Both feet must be touching the ground plane. Render a realistic cast shadow directly beneath the person's feet. Do NOT float the person in the air. Do NOT crop or hide the feet.
+
+TECHNICAL SPECIFICATIONS: Ultra-high resolution with razor-sharp detail on both fabric textures and facial features. Professional DSLR camera quality with slight background bokeh. Fashion editorial color grading with accurate white balance and rich natural saturation. Professional soft-box key light with natural fill light and subtle rim light for depth separation. Natural skin rendering with visible pores and realistic subsurface scattering. Photorealistic fabric rendering with accurate material texture, natural wrinkles, folds, and drape. Aspect ratio: ${aspect}. Resolution: ${res}.${additionalEn ? `\n\nADDITIONAL INSTRUCTIONS: ${additionalEn}` : ''}`;
+      setTranslated(fullPrompt);
+    } catch (e) {
+      showError('エラー: ' + e.message);
+    }
+    setTling(false);
+  };
+  const tryonAspects = [{
+    v: '1:1',
+    l: '1:1'
+  }, {
+    v: '3:4',
+    l: '3:4 縦'
+  }, {
+    v: '4:5',
+    l: '4:5 縦'
+  }, {
+    v: '9:16',
+    l: '9:16 縦'
+  }];
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flex: 1,
+      overflow: 'hidden',
+      width: '100%'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: '0 0 48%',
+      overflowY: 'auto',
+      background: '#FFF',
+      borderRight: '1px solid #E0E0E0',
+      padding: '28px 36px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 28,
+      paddingBottom: 26,
+      borderBottom: '1px solid #E0E0E0'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: secT
+  }, /*#__PURE__*/React.createElement("span", {
+    style: stepN
+  }, "1"), "人物画像"), /*#__PURE__*/React.createElement(Dropzone, {
+    label: "人物画像",
+    preview: pp,
+    onFile: async f => {
+      setPf(f);
+      setPp(await fileToDataURL(f));
+    },
+    onDelete: () => {
+      setPp(null);
+      setPf(null);
+    }
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 28,
+      paddingBottom: 26,
+      borderBottom: '1px solid #E0E0E0'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: secT
+  }, /*#__PURE__*/React.createElement("span", {
+    style: stepN
+  }, "2"), "衣服アップロード"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 14
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 11,
+      color: '#888',
+      fontWeight: 600,
+      marginBottom: 6
+    }
+  }, "アウター / ワンピース ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: '#c62828',
+      fontSize: 9
+    }
+  }, "必須")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '1fr 1fr',
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 10,
+      color: '#AAA',
+      marginBottom: 4
+    }
+  }, "正面"), /*#__PURE__*/React.createElement(Dropzone, {
+    label: "正面画像",
+    preview: op,
+    compact: true,
+    onFile: async f => {
+      setOf2(f);
+      setOp(await fileToDataURL(f));
+    },
+    onDelete: () => {
+      setOp(null);
+      setOf2(null);
+    }
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 10,
+      color: '#AAA',
+      marginBottom: 4
+    }
+  }, "別角度 ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: '#CCC'
+    }
+  }, "任意")), /*#__PURE__*/React.createElement(Dropzone, {
+    label: "横・斜め等",
+    preview: op2,
+    compact: true,
+    onFile: async f => {
+      setOf2b(f);
+      setOp2(await fileToDataURL(f));
+    },
+    onDelete: () => {
+      setOp2(null);
+      setOf2b(null);
+    }
+  })))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: '1fr 1fr',
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 11,
+      color: '#888',
+      fontWeight: 600,
+      marginBottom: 6
+    }
+  }, "インナー ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 10,
+      color: '#BBB'
+    }
+  }, "任意")), /*#__PURE__*/React.createElement(Dropzone, {
+    label: "正面",
+    preview: ip,
+    compact: true,
+    onFile: async f => {
+      setIf2(f);
+      setIp(await fileToDataURL(f));
+    },
+    onDelete: () => {
+      setIp(null);
+      setIf2(null);
+    }
+  }), if2 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 6
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 10,
+      color: '#AAA',
+      marginBottom: 4
+    }
+  }, "別角度 ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: '#CCC'
+    }
+  }, "任意")), /*#__PURE__*/React.createElement(Dropzone, {
+    label: "横・斜め等",
+    preview: ip2,
+    compact: true,
+    onFile: async f => {
+      setIf2b(f);
+      setIp2(await fileToDataURL(f));
+    },
+    onDelete: () => {
+      setIp2(null);
+      setIf2b(null);
+    }
+  }))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 11,
+      color: '#888',
+      fontWeight: 600,
+      marginBottom: 6
+    }
+  }, "ボトムス ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 10,
+      color: '#BBB'
+    }
+  }, "任意")), /*#__PURE__*/React.createElement(Dropzone, {
+    label: "正面",
+    preview: bp,
+    compact: true,
+    onFile: async f => {
+      setBf(f);
+      setBp(await fileToDataURL(f));
+    },
+    onDelete: () => {
+      setBp(null);
+      setBf(null);
+    }
+  }), bf && /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 6
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 10,
+      color: '#AAA',
+      marginBottom: 4
+    }
+  }, "別角度 ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: '#CCC'
+    }
+  }, "任意")), /*#__PURE__*/React.createElement(Dropzone, {
+    label: "横・斜め等",
+    preview: bp2,
+    compact: true,
+    onFile: async f => {
+      setBf2(f);
+      setBp2(await fileToDataURL(f));
+    },
+    onDelete: () => {
+      setBp2(null);
+      setBf2(null);
+    }
+  }))))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 28,
+      paddingBottom: 26,
+      borderBottom: '1px solid #E0E0E0'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: secT
+  }, /*#__PURE__*/React.createElement("span", {
+    style: stepN
+  }, "3"), "タックイン / アウト"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement(OB, {
+    sel: tuck === 'tuck-in',
+    onClick: () => setTuck('tuck-in')
+  }, "タックイン"), /*#__PURE__*/React.createElement(OB, {
+    sel: tuck === 'tuck-out',
+    onClick: () => setTuck('tuck-out')
+  }, "タックアウト"))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 28,
+      paddingBottom: 26,
+      borderBottom: '1px solid #E0E0E0'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: secT
+  }, /*#__PURE__*/React.createElement("span", {
+    style: stepN
+  }, "4"), "靴の選択"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: 'repeat(3,1fr)',
+      rowGap: 20,
+      gap: 10
+    }
+  }, shoes.map(s => /*#__PURE__*/React.createElement(OB, {
+    key: s.v,
+    sel: shoe === s.v,
+    onClick: () => setShoe(s.v),
+    style: {
+      padding: '8px 6px',
+      fontSize: 10,
+      textAlign: 'center',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      gap: 4
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    dangerouslySetInnerHTML: {
+      __html: s.svg
+    }
+  }), s.n)))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 28,
+      paddingBottom: 26,
+      borderBottom: '1px solid #E0E0E0'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: secT
+  }, /*#__PURE__*/React.createElement("span", {
+    style: stepN
+  }, "5"), "ポーズ"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: 'repeat(3,1fr)',
+      gap: 10
+    }
+  }, poses.map(p => /*#__PURE__*/React.createElement(OB, {
+    key: p.v,
+    sel: pose === p.v,
+    onClick: () => setPose(p.v),
+    style: {
+      padding: '10px 8px',
+      fontSize: 10,
+      textAlign: 'center',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      gap: 6
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    dangerouslySetInnerHTML: {
+      __html: p.svg
+    }
+  }), p.n)))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 28,
+      paddingBottom: 26,
+      borderBottom: '1px solid #E0E0E0'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: secT
+  }, /*#__PURE__*/React.createElement("span", {
+    style: stepN
+  }, "6"), "背景"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: 'repeat(3,1fr)',
+      gap: 10
+    }
+  }, bgs.map(b => /*#__PURE__*/React.createElement(OB, {
+    key: b.v,
+    sel: bg === b.v && !bgC,
+    onClick: () => {
+      setBg(b.v);
+      setBgC(false);
+    },
+    style: {
+      padding: '12px 8px',
+      fontSize: 11,
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 22,
+      marginBottom: 4
+    }
+  }, b.i), b.n)), /*#__PURE__*/React.createElement(OB, {
+    sel: bgC,
+    onClick: () => setBgC(true),
+    style: {
+      padding: '12px 8px',
+      fontSize: 11,
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 22,
+      marginBottom: 4
+    }
+  }, "🖼️"), "画像アップ")), bgC && /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 10
+    }
+  }, /*#__PURE__*/React.createElement(Dropzone, {
+    label: "背景画像",
+    preview: bgP,
+    compact: true,
+    onFile: async f => {
+      setBgF(f);
+      setBgP(await fileToDataURL(f));
+      setBg('uploaded bg');
+    },
+    onDelete: () => {
+      setBgP(null);
+      setBgF(null);
+    }
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 28,
+      paddingBottom: 26,
+      borderBottom: '1px solid #E0E0E0'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: secT
+  }, /*#__PURE__*/React.createElement("span", {
+    style: stepN
+  }, "7"), "アスペクト比 / 解像度"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 8,
+      marginBottom: 12
+    }
+  }, tryonAspects.map(a => /*#__PURE__*/React.createElement(OB, {
+    key: a.v,
+    sel: aspect === a.v,
+    onClick: () => setAspect(a.v),
+    style: {
+      flex: 1,
+      textAlign: 'center',
+      padding: '10px 4px',
+      fontSize: 12
+    }
+  }, a.l))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 8
+    }
+  }, ['1K', '2K', '4K'].map(r => /*#__PURE__*/React.createElement(OB, {
+    key: r,
+    sel: res === r,
+    onClick: () => setRes(r),
+    style: {
+      flex: 1,
+      textAlign: 'center',
+      padding: '10px 4px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 14,
+      fontWeight: 600
+    }
+  }, r))))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: secT
+  }, /*#__PURE__*/React.createElement("span", {
+    style: stepN
+  }, "8"), "追加プロンプト ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      padding: '2px 7px',
+      borderRadius: 100,
+      fontSize: 10,
+      background: '#EEE',
+      color: '#888',
+      fontWeight: 600,
+      textTransform: 'none',
+      letterSpacing: 0
+    }
+  }, "任意")), /*#__PURE__*/React.createElement("textarea", {
+    style: {
+      ...inp,
+      minHeight: 70,
+      resize: 'vertical',
+      fontSize: 13
+    },
+    value: cp,
+    onChange: e => setCp(e.target.value),
+    placeholder: "例：ジャケットの前をあけて、カジュアルに着こなして"
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 10
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    style: {
+      ...btnS,
+      opacity: tling ? 0.65 : 1
+    },
+    onClick: doTranslate,
+    disabled: tling
+  }, tling ? '⟳ 生成中...' : '🌐 他AIサービス用プロンプトを生成')), translated && /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 12,
+      background: '#F7F8FF',
+      border: '1px solid #D0D8FF',
+      borderRadius: 2,
+      padding: 14
+    },
+    className: "fade-in"
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 10,
+      fontWeight: 700,
+      letterSpacing: '0.12em',
+      color: '#6070CC',
+      marginBottom: 4
+    }
+  }, "GENERATED PROMPT FOR OTHER AI SERVICES"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 11,
+      color: '#8890CC',
+      marginBottom: 10,
+      lineHeight: 1.55
+    }
+  }, "選択した全設定を含む英語プロンプトです。人物画像・衣服画像と一緒に他のAIサービスへ貼り付けてください。"), /*#__PURE__*/React.createElement("textarea", {
+    readOnly: true,
+    value: translated,
+    onClick: e => e.target.select(),
+    style: {
+      ...inp,
+      minHeight: 90,
+      resize: 'vertical',
+      fontSize: 12,
+      background: '#FFF',
+      marginBottom: 10,
+      color: '#333',
+      border: '1px solid #C8D4FF'
+    }
+  }), /*#__PURE__*/React.createElement("button", {
+    style: {
+      ...btnS,
+      background: copied ? '#111' : '#FFF',
+      color: copied ? '#FFF' : '#555',
+      borderColor: copied ? '#111' : '#DDD',
+      transition: 'all 0.25s'
+    },
+    onClick: () => {
+      navigator.clipboard.writeText(translated);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    }
+  }, copied ? '✓ コピーしました！' : '📋 クリップボードにコピー')))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1,
+      overflowY: 'auto',
+      padding: '32px 40px',
+      minWidth: 0
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: '#F0F4FF',
+      border: '1px solid #C7D7F7',
+      borderRadius: 6,
+      padding: '12px 16px',
+      fontSize: 12,
+      color: '#2a4480',
+      lineHeight: 1.7,
+      marginBottom: 18
+    }
+  }, "💡 ", /*#__PURE__*/React.createElement("b", null, "使い方："), " 人物画像・衣服画像をアップロードし設定後「生成する」を押してください。"), /*#__PURE__*/React.createElement("button", {
+    onClick: doGen,
+    disabled: gen,
+    style: {
+      ...btnP,
+      width: '100%',
+      padding: '16px',
+      fontSize: 15,
+      letterSpacing: '0.12em',
+      borderRadius: 8,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 10,
+      opacity: gen ? 0.6 : 1,
+      marginBottom: 24
+    }
+  }, gen ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
+    style: {
+      animation: 'spin 1s linear infinite',
+      display: 'inline-block'
+    }
+  }, "⟳"), " 生成中...") : /*#__PURE__*/React.createElement(React.Fragment, null, "▶ 生成する")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: '#FFF',
+      borderRadius: 8,
+      border: '1px solid #E0E0E0',
+      minHeight: 400,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      flexDirection: 'column',
+      position: 'relative',
+      overflow: 'hidden'
+    }
+  }, gen && /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'absolute',
+      inset: 0,
+      background: 'rgba(255,255,255,0.92)',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      flexDirection: 'column',
+      gap: 16,
+      zIndex: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: 44,
+      height: 44,
+      border: '3px solid #EEE',
+      borderTopColor: '#111',
+      borderRadius: '50%',
+      animation: 'spin .8s linear infinite'
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 13,
+      color: '#555',
+      textAlign: 'center'
+    }
+  }, "超フォトリアル画像を生成中...")), result ? /*#__PURE__*/React.createElement("img", {
+    src: `data:${result.mime};base64,${result.data}`,
+    style: {
+      maxWidth: '100%',
+      maxHeight: '72vh',
+      borderRadius: 6
+    }
+  }) : !gen ? /*#__PURE__*/React.createElement("div", {
+    style: {
+      textAlign: 'center',
+      color: '#999'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 48,
+      opacity: 0.15,
+      marginBottom: 14
+    }
+  }, "✦"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 13,
+      lineHeight: 2
+    }
+  }, "「生成する」を押すと表示されます")) : null), result && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 12,
+      marginTop: 16
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    style: {
+      ...btnP,
+      flex: 1,
+      padding: '12px',
+      fontSize: 13
+    },
+    onClick: dl
+  }, "⬇ ダウンロード（", res, "）"))));
+}
+
+/* ─── Iframe Feature Wrapper ─── */
+function IframeFeature({
+  blobUrl,
+  apiKey
+}) {
+  const ref = useRef();
+  useEffect(() => {
+    if (ref.current && apiKey) {
+      const t = setTimeout(() => {
+        try {
+          ref.current.contentWindow.postMessage({
+            type: 'setApiKey',
+            key: apiKey
+          }, '*');
+        } catch (e) {}
+      }, 1200);
+      return () => clearTimeout(t);
+    }
+    ;
+  }, [apiKey, blobUrl]);
+  useEffect(() => {
+    const h = e => {
+      if (e.data?.type === 'requestApiKey' && ref.current && apiKey) {
+        ref.current.contentWindow.postMessage({
+          type: 'setApiKey',
+          key: apiKey
+        }, '*');
+      }
+    };
+    window.addEventListener('message', h);
+    return () => window.removeEventListener('message', h);
+  }, [apiKey]);
+  return /*#__PURE__*/React.createElement("iframe", {
+    ref: ref,
+    src: blobUrl,
+    style: {
+      width: '100%',
+      height: '100%',
+      border: 'none',
+      flex: 1
+    },
+    title: "feature"
+  });
+}
+function AIModelGenerator({
+  apiKey
+}) {
+  return /*#__PURE__*/React.createElement(IframeFeature, {
+    blobUrl: MODEL_GEN_URL,
+    apiKey: apiKey
+  });
+}
+function AIMaskPaint({
+  apiKey
+}) {
+  return /*#__PURE__*/React.createElement(IframeFeature, {
+    blobUrl: MASK_PAINT_URL,
+    apiKey: apiKey
+  });
+}
+function AIColorChanger({
+  apiKey
+}) {
+  return /*#__PURE__*/React.createElement(IframeFeature, {
+    blobUrl: COLOR_CHANGER_URL,
+    apiKey: apiKey
+  });
+}
+function AIClothesArranger({
+  apiKey
+}) {
+  return /*#__PURE__*/React.createElement(IframeFeature, {
+    blobUrl: CLOTHES_ARRANGER_URL,
+    apiKey: apiKey
+  });
+}
+
+/* ─── Password Toggle Field ─── */
+function PwField({
+  pw
+}) {
+  const [show, setShow] = useState(false);
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 4
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 10,
+      color: '#AAA',
+      fontWeight: 600,
+      letterSpacing: '0.06em'
+    }
+  }, "PW: "), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 11,
+      color: '#555',
+      fontFamily: 'monospace',
+      background: '#F0F0F0',
+      padding: '1px 6px',
+      borderRadius: 2
+    }
+  }, show ? pw : '●'.repeat(Math.min(pw.length, 8))), /*#__PURE__*/React.createElement("button", {
+    onClick: () => setShow(!show),
+    style: {
+      background: 'none',
+      border: 'none',
+      cursor: 'pointer',
+      fontSize: 13,
+      color: '#AAA',
+      padding: '0 2px',
+      lineHeight: 1
+    },
+    title: show ? '非表示' : '表示'
+  }, show ? '🙈' : '👁'));
+}
+
+/* ═══ Settings ═══ */
+function SettingsPage({
+  currentUser,
+  accounts,
+  onAddAccount,
+  onDeleteAccount,
+  apiKey,
+  apiKeyInput,
+  setApiKeyInput,
+  onSaveKey,
+  onDeleteKey,
+  apiKeySaved
+}) {
+  const isAdmin = currentUser?.role === 'admin';
+  const [newId, setNewId] = useState('');
+  const [newPw, setNewPw] = useState('');
+  const [newName, setNewName] = useState('');
+  const [addErr, setAddErr] = useState('');
+  const [addOk, setAddOk] = useState('');
+  const handleAdd = () => {
+    const tid = newId.trim(),
+      tpw = newPw.trim();
+    if (!tid || !tpw) {
+      setAddErr('IDとパスワードを入力してください');
+      return;
+    }
+    if (accounts.find(a => a.id === tid)) {
+      setAddErr('このIDは既に登録されています');
+      return;
+    }
+    onAddAccount({
+      id: tid,
+      pw: tpw,
+      role: 'user',
+      name: newName.trim() || tid
+    });
+    setNewId('');
+    setNewPw('');
+    setNewName('');
+    setAddErr('');
+    setAddOk('アカウントを登録しました');
+    setTimeout(() => setAddOk(''), 3000);
+  };
+  const secBox = {
+    background: '#FFF',
+    border: '1px solid #EBEBEB',
+    borderRadius: 2,
+    padding: '32px 36px',
+    marginBottom: 24
+  };
+  const secHd = (n, t) => /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 10,
+      fontWeight: 700,
+      letterSpacing: '0.15em',
+      color: '#888',
+      textTransform: 'uppercase',
+      marginBottom: 20,
+      display: 'flex',
+      alignItems: 'center',
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      width: 20,
+      height: 20,
+      background: '#111',
+      color: '#FFF',
+      borderRadius: '50%',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      fontSize: 10,
+      fontWeight: 700,
+      flexShrink: 0
+    }
+  }, n), t);
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1,
+      overflowY: 'auto',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      background: '#F5F5F5',
+      padding: '60px 40px 80px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: 700,
+      width: '100%',
+      animation: 'fadeIn 0.4s ease'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 36
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 10,
+      fontWeight: 700,
+      letterSpacing: '0.2em',
+      color: '#888',
+      textTransform: 'uppercase',
+      marginBottom: 6
+    }
+  }, "SETTINGS"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 24,
+      fontWeight: 700,
+      letterSpacing: '0.1em',
+      color: '#111'
+    }
+  }, "設定")), /*#__PURE__*/React.createElement("div", {
+    style: secBox
+  }, secHd('1', 'API設定（Google AI Studio）'), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 11,
+      color: '#BBB',
+      marginBottom: 16,
+      lineHeight: 1.7
+    }
+  }, "Gemini APIキーを入力してください。保存したキーは全機能で共有されます。"), apiKeySaved ? /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 10,
+      marginBottom: 12
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1,
+      fontFamily: 'monospace',
+      fontSize: 13,
+      color: '#888',
+      background: '#F5F5F5',
+      border: '1px solid #E8E8E8',
+      borderRadius: 2,
+      padding: '12px 16px'
+    }
+  }, '●'.repeat(20))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: '#F0FFF0',
+      border: '1px solid #C8E8C8',
+      borderRadius: 2,
+      padding: '8px 16px',
+      fontSize: 12,
+      color: '#2a7a2a',
+      fontWeight: 600
+    }
+  }, "✓ APIキーが保存されています"), /*#__PURE__*/React.createElement("button", {
+    style: {
+      background: '#FFF8F8',
+      color: '#CC2222',
+      border: '1px solid #FFCCCC',
+      borderRadius: 2,
+      padding: '8px 16px',
+      fontSize: 12,
+      fontWeight: 600,
+      cursor: 'pointer'
+    },
+    onClick: onDeleteKey
+  }, "🗑 削除"))) : /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement("input", {
+    style: {
+      ...inp,
+      flex: 1,
+      fontFamily: 'monospace'
+    },
+    type: "password",
+    placeholder: "AIzaSy...",
+    value: apiKeyInput,
+    onChange: e => setApiKeyInput(e.target.value),
+    onKeyDown: e => e.key === 'Enter' && onSaveKey()
+  }), /*#__PURE__*/React.createElement("button", {
+    style: {
+      ...btnP,
+      padding: '12px 28px'
+    },
+    onClick: onSaveKey
+  }, "保存")))), /*#__PURE__*/React.createElement("div", {
+    style: secBox
+  }, secHd('2', 'マイアカウント'), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between'
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 13,
+      fontWeight: 600,
+      color: '#111',
+      marginBottom: 2
+    }
+  }, "ログインID"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 12,
+      color: '#999',
+      fontFamily: 'monospace'
+    }
+  }, currentUser?.id)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 8
+    }
+  }, isAdmin && /*#__PURE__*/React.createElement("span", {
+    style: {
+      padding: '4px 10px',
+      borderRadius: 100,
+      fontSize: 10,
+      background: '#111',
+      color: '#FFF',
+      fontWeight: 600
+    }
+  }, "ADMIN"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 11,
+      color: '#BBB',
+      background: '#F5F5F5',
+      border: '1px solid #E8E8E8',
+      borderRadius: 2,
+      padding: '6px 14px'
+    }
+  }, "Active")))), isAdmin && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    style: secBox
+  }, secHd('3', 'アカウント登録'), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 11,
+      color: '#BBB',
+      marginBottom: 16,
+      lineHeight: 1.7
+    }
+  }, "新しい利用者アカウントを作成します。"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gap: 12
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 11,
+      color: '#888',
+      fontWeight: 600,
+      marginBottom: 4
+    }
+  }, "ログインID"), /*#__PURE__*/React.createElement("input", {
+    style: inp,
+    value: newId,
+    onChange: e => setNewId(e.target.value),
+    placeholder: "例: user@example.com"
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 11,
+      color: '#888',
+      fontWeight: 600,
+      marginBottom: 4
+    }
+  }, "パスワード"), /*#__PURE__*/React.createElement("input", {
+    style: inp,
+    value: newPw,
+    onChange: e => setNewPw(e.target.value),
+    placeholder: "パスワードを設定"
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 11,
+      color: '#888',
+      fontWeight: 600,
+      marginBottom: 4
+    }
+  }, "表示名 ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontWeight: 400,
+      color: '#CCC'
+    }
+  }, "任意")), /*#__PURE__*/React.createElement("input", {
+    style: inp,
+    value: newName,
+    onChange: e => setNewName(e.target.value),
+    placeholder: "例: 田中太郎"
+  }))), addErr && /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 12,
+      background: '#FFF0F0',
+      border: '1px solid #FFCCCC',
+      borderRadius: 2,
+      padding: '10px 14px',
+      fontSize: 12,
+      color: '#CC3333'
+    }
+  }, addErr), addOk && /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 12,
+      background: '#F0FFF0',
+      border: '1px solid #C8E8C8',
+      borderRadius: 2,
+      padding: '10px 14px',
+      fontSize: 12,
+      color: '#2a7a2a'
+    }
+  }, addOk), /*#__PURE__*/React.createElement("button", {
+    style: {
+      ...btnP,
+      marginTop: 16,
+      padding: '12px 28px'
+    },
+    onClick: handleAdd
+  }, "＋ アカウントを登録")), /*#__PURE__*/React.createElement("div", {
+    style: secBox
+  }, secHd('4', '登録アカウント一覧'), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 11,
+      color: '#BBB',
+      marginBottom: 16
+    }
+  }, "登録済みの全アカウント（", accounts.length, "件）"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gap: 8
+    }
+  }, accounts.map((a, i) => /*#__PURE__*/React.createElement("div", {
+    key: a.id,
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 12,
+      padding: '14px 16px',
+      background: '#FAFAFA',
+      border: '1px solid #EBEBEB',
+      borderRadius: 2
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1,
+      minWidth: 0
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 12,
+      fontWeight: 600,
+      color: '#111',
+      marginBottom: 6,
+      display: 'flex',
+      alignItems: 'center',
+      gap: 8
+    }
+  }, a.name || a.id, a.role === 'admin' && /*#__PURE__*/React.createElement("span", {
+    style: {
+      padding: '2px 8px',
+      borderRadius: 100,
+      fontSize: 9,
+      background: '#111',
+      color: '#FFF',
+      fontWeight: 600
+    }
+  }, "ADMIN")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 16,
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 10,
+      color: '#AAA',
+      fontWeight: 600,
+      letterSpacing: '0.06em'
+    }
+  }, "ID: "), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 11,
+      color: '#555',
+      fontFamily: 'monospace'
+    }
+  }, a.id)), /*#__PURE__*/React.createElement(PwField, {
+    pw: a.pw
+  }))), a.role !== 'admin' && /*#__PURE__*/React.createElement("button", {
+    onClick: () => onDeleteAccount(a.id),
+    style: {
+      background: '#FFF8F8',
+      color: '#CC2222',
+      border: '1px solid #FFCCCC',
+      borderRadius: 2,
+      padding: '6px 12px',
+      fontSize: 11,
+      fontWeight: 600,
+      cursor: 'pointer',
+      flexShrink: 0
+    }
+  }, "削除"))))))));
+}
+
+/* ═══ Dashboard ═══ */
+function Dashboard({
+  onSelectTab
+}) {
+  const fts = [{
+    id: 'image',
+    name: 'Clothes Image Generator',
+    desc: 'スケッチから超フォトリアルな\n衣服画像を生成',
+    icon: ICON_IMG
+  }, {
+    id: 'sketch',
+    name: 'Clothes Sketch Generator',
+    desc: '衣服写真から仕様書用の\n平絵スケッチを生成',
+    icon: ICON_SKT
+  }, {
+    id: 'tryon',
+    name: 'Virtual Try-on',
+    desc: '人物に衣服を仮想的に着用させる\nバーチャル試着',
+    icon: ICON_TRY
+  }, {
+    id: 'model',
+    name: 'AI-Model Generator',
+    desc: 'AIによる\nバーチャルモデルの生成',
+    icon: ICON_MODEL
+  }, {
+    id: 'mask',
+    name: 'AI-Mask Paint',
+    desc: '画像の一部をマスクして\n再生成・編集',
+    icon: ICON_MASK
+  }, {
+    id: 'color',
+    name: 'AI-COLOR CHANGER',
+    desc: 'マスクまたはプロンプトで\n衣服の色を自在に変更',
+    icon: ICON_COLOR
+  }, {
+    id: 'arranger',
+    name: 'AI-CLOTHES ARRANGER',
+    desc: '衣服画像をAIでアレンジ\nスタイル・素材・配色を変更',
+    icon: ICON_ARRANGER
+  }];
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1,
+      overflowY: 'auto',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      background: '#F5F5F5',
+      padding: '60px 40px 80px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: 880,
+      width: '100%',
+      animation: 'fadeIn 0.6s ease'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      textAlign: 'center',
+      marginBottom: 56
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'baseline',
+      justifyContent: 'center',
+      gap: 0,
+      marginBottom: 6
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 12,
+      fontWeight: 700,
+      letterSpacing: '0.35em',
+      color: '#111'
+    }
+  }, "D I G I T A L"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 12,
+      fontWeight: 300,
+      letterSpacing: '0.35em',
+      color: '#999'
+    }
+  }, "C L O T H I N G")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 32,
+      fontWeight: 700,
+      letterSpacing: '0.2em',
+      color: '#111',
+      marginBottom: 8
+    }
+  }, "AI STUDIO"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: 48,
+      height: 1,
+      background: '#DDD',
+      margin: '0 auto 20px'
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 13,
+      color: '#999',
+      lineHeight: 1.8,
+      maxWidth: 480,
+      margin: '0 auto'
+    }
+  }, "AIによる衣服デザインワークフローを支援する統合プラットフォーム。", /*#__PURE__*/React.createElement("br", null), "衣服デザインを支援する7つの機能をご利用いただけます。")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: 'repeat(3,1fr)',
+      gap: 20
+    }
+  }, fts.map((f, i) => /*#__PURE__*/React.createElement("div", {
+    key: f.id,
+    onClick: () => onSelectTab(f.id),
+    className: "fade-in-scale",
+    style: {
+      background: '#FFF',
+      border: '1px solid #EBEBEB',
+      borderRadius: 2,
+      padding: '36px 28px',
+      cursor: 'pointer',
+      transition: 'all 0.2s',
+      textAlign: 'center',
+      animationDelay: `${i * 0.1}s`,
+      animationFillMode: 'both'
+    },
+    onMouseOver: e => {
+      e.currentTarget.style.boxShadow = '0 8px 32px rgba(0,0,0,0.08)';
+      e.currentTarget.style.transform = 'translateY(-2px)';
+    },
+    onMouseOut: e => {
+      e.currentTarget.style.boxShadow = 'none';
+      e.currentTarget.style.transform = 'translateY(0)';
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 16
+    }
+  }, /*#__PURE__*/React.createElement("img", {
+    src: f.icon,
+    style: {
+      width: 80,
+      height: 80,
+      borderRadius: '50%',
+      objectFit: 'cover'
+    },
+    alt: f.name
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 12,
+      fontWeight: 700,
+      letterSpacing: '0.12em',
+      color: '#111',
+      marginBottom: 8
+    }
+  }, f.name), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 11,
+      color: '#999',
+      lineHeight: 1.7,
+      whiteSpace: 'pre-line'
+    }
+  }, f.desc))))));
+}
+
+/* ═══ Main App ═══ */
+function MainApp({
+  currentUser,
+  accounts,
+  onAddAccount,
+  onDeleteAccount,
+  onLogout
+}) {
+  const [tab, setTab] = useState('home');
+  const [apiKey, setApiKey] = useState('');
+  const [aki, setAki] = useState('');
+  const [aks, setAks] = useState(false);
+  const [err, setErr] = useState('');
+  const se = msg => {
+    setErr(msg);
+    setTimeout(() => setErr(''), 8000);
+  };
+  const sk = () => {
+    if (aki) {
+      setApiKey(aki);
+      setAks(true);
+    }
+  };
+  const dk = () => {
+    setApiKey('');
+    setAki('');
+    setAks(false);
+  };
+  const tabs = [{
+    id: 'home',
+    label: 'HOME',
+    icon: '⬟'
+  }, {
+    id: 'image',
+    label: 'Image Generator',
+    icon: '✦'
+  }, {
+    id: 'sketch',
+    label: 'Sketch Generator',
+    icon: '✏'
+  }, {
+    id: 'tryon',
+    label: 'Virtual Try-on',
+    icon: '👤'
+  }, {
+    id: 'model',
+    label: 'AI-Model Gen',
+    icon: '🧬'
+  }, {
+    id: 'mask',
+    label: 'AI-Mask Paint',
+    icon: '🖌'
+  }, {
+    id: 'color',
+    label: 'AI-Color Changer',
+    icon: '🎨'
+  }, {
+    id: 'arranger',
+    label: 'AI-Clothes Arranger',
+    icon: '🪡'
+  }, {
+    id: 'setting',
+    label: 'SETTING',
+    icon: '⚙'
+  }];
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      height: '100vh',
+      display: 'flex',
+      flexDirection: 'column',
+      background: '#F0F0F0'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: '#FFF',
+      borderBottom: '1px solid #E0E0E0',
+      padding: '0 24px',
+      height: 52,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      flexShrink: 0,
+      zIndex: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 16
+    }
+  }, /*#__PURE__*/React.createElement(HeaderLogo, {
+    onClick: () => setTab('home')
+  }), aks && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 6,
+      paddingLeft: 16,
+      borderLeft: '1px solid #EEE'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: 6,
+      height: 6,
+      borderRadius: '50%',
+      background: '#4ade80'
+    }
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 10,
+      fontWeight: 600,
+      letterSpacing: '0.08em',
+      color: '#888'
+    }
+  }, "API KEY SAVED"))), /*#__PURE__*/React.createElement("button", {
+    style: {
+      ...btnS,
+      fontSize: 11,
+      padding: '6px 14px'
+    },
+    onClick: onLogout
+  }, "LOGOUT")), err && /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: '#FFF5F5',
+      borderBottom: '1px solid #FFCCCC',
+      padding: '10px 32px',
+      fontSize: 13,
+      color: '#CC2222',
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      flexShrink: 0
+    }
+  }, /*#__PURE__*/React.createElement("span", null, err), /*#__PURE__*/React.createElement("button", {
+    onClick: () => setErr(''),
+    style: {
+      background: 'none',
+      border: 'none',
+      cursor: 'pointer',
+      color: '#CC2222',
+      fontSize: 20
+    }
+  }, "×")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flex: 1,
+      overflow: 'hidden'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: 180,
+      background: '#FAFAFA',
+      borderRight: '1px solid #E8E8E8',
+      flexShrink: 0,
+      display: 'flex',
+      flexDirection: 'column',
+      paddingTop: 12
+    }
+  }, tabs.map(t => /*#__PURE__*/React.createElement("div", {
+    key: t.id,
+    onClick: () => setTab(t.id),
+    style: {
+      padding: '14px 20px',
+      cursor: 'pointer',
+      display: 'flex',
+      alignItems: 'center',
+      gap: 10,
+      background: tab === t.id ? '#FFF' : 'transparent',
+      borderRight: tab === t.id ? '2px solid #111' : '2px solid transparent',
+      transition: 'all 0.15s'
+    },
+    onMouseOver: e => {
+      if (tab !== t.id) e.currentTarget.style.background = '#F0F0F0';
+    },
+    onMouseOut: e => {
+      if (tab !== t.id) e.currentTarget.style.background = 'transparent';
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 14,
+      opacity: tab === t.id ? 1 : 0.35
+    }
+  }, t.icon), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 11,
+      fontWeight: tab === t.id ? 700 : 400,
+      color: tab === t.id ? '#111' : '#888'
+    }
+  }, t.label))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: '12px 20px',
+      borderTop: '1px solid #EEE'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 6
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: 5,
+      height: 5,
+      borderRadius: '50%',
+      background: '#4ade80'
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 9,
+      color: '#BBB',
+      letterSpacing: '0.08em'
+    }
+  }, "ONLINE")))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1,
+      display: 'flex',
+      flexDirection: 'column',
+      overflow: 'hidden'
+    }
+  }, tab === 'home' && /*#__PURE__*/React.createElement(Dashboard, {
+    onSelectTab: setTab
+  }), tab === 'image' && /*#__PURE__*/React.createElement(ClothesImageGenerator, {
+    apiKey: apiKey,
+    showError: se
+  }), tab === 'sketch' && /*#__PURE__*/React.createElement(ClothesSketchGenerator, {
+    apiKey: apiKey,
+    showError: se
+  }), tab === 'tryon' && /*#__PURE__*/React.createElement(VirtualTryOn, {
+    apiKey: apiKey,
+    showError: se
+  }), tab === 'model' && /*#__PURE__*/React.createElement(AIModelGenerator, {
+    apiKey: apiKey
+  }), tab === 'mask' && /*#__PURE__*/React.createElement(AIMaskPaint, {
+    apiKey: apiKey
+  }), tab === 'color' && /*#__PURE__*/React.createElement(AIColorChanger, {
+    apiKey: apiKey
+  }), tab === 'arranger' && /*#__PURE__*/React.createElement(AIClothesArranger, {
+    apiKey: apiKey
+  }), tab === 'setting' && /*#__PURE__*/React.createElement(SettingsPage, {
+    currentUser: currentUser,
+    accounts: accounts,
+    onAddAccount: onAddAccount,
+    onDeleteAccount: onDeleteAccount,
+    apiKey: apiKey,
+    apiKeyInput: aki,
+    setApiKeyInput: setAki,
+    onSaveKey: sk,
+    onDeleteKey: dk,
+    apiKeySaved: aks
+  }))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      height: 24,
+      background: '#111',
+      display: 'flex',
+      alignItems: 'center',
+      padding: '0 20px',
+      gap: 16,
+      flexShrink: 0
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 9,
+      color: 'rgba(255,255,255,0.4)',
+      letterSpacing: '0.1em',
+      display: 'flex',
+      alignItems: 'center',
+      gap: 6
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: 5,
+      height: 5,
+      borderRadius: '50%',
+      background: '#4ade80'
+    }
+  }), "DIGITALCLOTHING AI STUDIO"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 9,
+      color: 'rgba(255,255,255,0.3)'
+    }
+  }, "· ", tab === 'home' ? 'DASHBOARD' : tab === 'image' ? 'IMAGE GENERATOR' : tab === 'sketch' ? 'SKETCH GENERATOR' : tab === 'tryon' ? 'VIRTUAL TRY-ON' : tab === 'model' ? 'AI-MODEL GENERATOR' : tab === 'mask' ? 'AI-MASK PAINT' : 'SETTINGS'), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 9,
+      color: 'rgba(255,255,255,0.25)'
+    }
+  }, "· MODEL: ", MODEL_IMAGE)));
+}
+function App() {
+  const [accounts, setAccounts] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('dc_accounts'));
+      if (saved && Array.isArray(saved) && saved.length) {
+        const ids = new Set(saved.map(a => a.id));
+        const merged = [...saved];
+        INITIAL_ACCOUNTS.forEach(a => {
+          if (!ids.has(a.id)) merged.push(a);
+        });
+        return merged;
+      }
+    } catch (e) {}
+    return [...INITIAL_ACCOUNTS];
+  });
+  const [currentUser, setCurrentUser] = useState(null);
+  useEffect(() => {
+    fbLoadAccounts().then(cloud => {
+      if (cloud && cloud.length) {
+        setAccounts(prev => {
+          const ids = new Set(cloud.map(a => a.id));
+          const merged = [...cloud];
+          INITIAL_ACCOUNTS.forEach(a => {
+            if (!ids.has(a.id)) merged.push(a);
+          });
+          try {
+            localStorage.setItem('dc_accounts', JSON.stringify(merged));
+          } catch (e) {}
+          return merged;
+        });
+      }
+    }).catch(() => {});
+  }, []);
+  const saveAccounts = next => {
+    setAccounts(next);
+    try {
+      localStorage.setItem('dc_accounts', JSON.stringify(next));
+    } catch (e) {}
+  };
+  const addAccount = a => {
+    setAccounts(prev => {
+      const next = [...prev, a];
+      try {
+        localStorage.setItem('dc_accounts', JSON.stringify(next));
+      } catch (e) {}
+      fbSaveAccounts(next);
+      return next;
+    });
+  };
+  const deleteAccount = id => {
+    setAccounts(prev => {
+      const next = prev.filter(a => a.id !== id);
+      try {
+        localStorage.setItem('dc_accounts', JSON.stringify(next));
+      } catch (e) {}
+      fbSaveAccounts(next);
+      return next;
+    });
+  };
+  const handleLogin = user => setCurrentUser(user);
+  const handleLogout = () => setCurrentUser(null);
+  return currentUser ? /*#__PURE__*/React.createElement(MainApp, {
+    currentUser: currentUser,
+    accounts: accounts,
+    onAddAccount: addAccount,
+    onDeleteAccount: deleteAccount,
+    onLogout: handleLogout
+  }) : /*#__PURE__*/React.createElement(LoginScreen, {
+    onLogin: handleLogin
+  });
+}
+</script>
+</head>
+<body>
+<div id="__err" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;background:#200;color:#f88;font-family:monospace;font-size:12px;padding:10px;overflow:auto;white-space:pre-wrap"></div>
+<div id="__log" style="position:fixed;bottom:0;left:0;right:0;z-index:9998;background:rgba(0,0,0,0.8);color:#0f0;font-family:monospace;font-size:11px;padding:4px;max-height:80px;overflow:auto"></div>
+<div id="root"></div>
+<script>__log('⑤render call start');try{ReactDOM.createRoot(document.getElementById('root')).render(/*#__PURE__*/React.createElement(App,null));__log('⑥render OK');}catch(e){var b=document.getElementById('__err');if(b){b.style.display='block';b.textContent='❌ render error:\n'+e.message+'\n'+e.stack;}__log('RENDER_ERR:'+e.message);}</script>
+</body>
+</html>

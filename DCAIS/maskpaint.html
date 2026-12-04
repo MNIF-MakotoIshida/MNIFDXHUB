@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-MASK PAINT | DIGITALCLOTHING AI STUDIO</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f4f4;
+  --surface: #ffffff;
+  --surface2: #f0f0f0;
+  --border: #e2e2e2;
+  --border2: #c8c8c8;
+  --text: #0a0a0a;
+  --text2: #555;
+  --text3: #999;
+  --blue: #1a56db;
+  --blue-bg: #e8f0fe;
+  --green: #0f7c3c;
+  --green-bg: #e8f5ee;
+  --red: #c0392b;
+  --red-bg: #fce8e6;
+  --r: 6px;
+  --shadow: 0 1px 4px rgba(0,0,0,0.09);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.13);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: 'Noto Sans JP', 'Meiryo UI', Meiryo, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ══ HEADER ══ */
+#hdr {
+  height: 50px;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 14px;
+  flex-shrink: 0;
+  z-index: 10;
+}
+.hdr-tag {
+  font-size: 9px; font-weight: 700; letter-spacing: .15em; color: var(--text3);
+  text-transform: uppercase; border: 1px solid var(--border2); padding: 2px 7px; border-radius: 3px;
+}
+.hdr-title {
+  font-size: 15px; font-weight: 700; letter-spacing: .06em;
+  display: flex; align-items: center; gap: 7px;
+}
+.hdr-dot { width: 6px; height: 6px; background: var(--blue); border-radius: 50%; }
+.hdr-spacer { flex: 1; }
+.hdr-label { font-size: 11px; color: var(--text3); white-space: nowrap; }
+#apiKey {
+  width: 260px; padding: 5px 10px;
+  border: 1px solid var(--border2); border-radius: var(--r);
+  font-size: 12px; font-family: monospace; background: var(--surface2); outline: none;
+  transition: border-color .15s;
+}
+#apiKey:focus { border-color: var(--blue); background: #fff; }
+#modelSel {
+  padding: 5px 8px; border: 1px solid var(--border2); border-radius: var(--r);
+  font-size: 11px; background: var(--surface2); outline: none; cursor: pointer; max-width: 300px;
+}
+
+/* ══ BODY ══ */
+#body { flex: 1; display: flex; overflow: hidden; }
+
+/* ══ LEFT SIDEBAR ══ */
+#sidebar {
+  width: 420px; flex-shrink: 0;
+  background: #fff; border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+#sb-scroll { flex: 1; overflow-y: auto; padding-bottom: 8px; }
+#sb-scroll::-webkit-scrollbar { width: 4px; }
+#sb-scroll::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+.sec { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+.sec-hd { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.badge {
+  width: 20px; height: 20px; border-radius: 50%; background: var(--text); color: #fff;
+  font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.badge.blue { background: var(--blue); }
+.badge.green { background: var(--green); }
+.sec-title { font-size: 12px; font-weight: 700; letter-spacing: .03em; }
+.sec-opt { margin-left: auto; font-size: 10px; color: var(--text3); }
+
+.upzone {
+  border: 1.5px dashed var(--border2); border-radius: var(--r);
+  padding: 13px 10px; text-align: center; cursor: pointer;
+  transition: all .15s; background: var(--surface2);
+}
+.upzone:hover, .upzone.on { border-color: var(--blue); border-style: solid; background: var(--blue-bg); }
+.upzone-ico { font-size: 20px; margin-bottom: 3px; }
+.upzone-txt { font-size: 12px; color: var(--text2); font-weight: 500; }
+.upzone-sub { font-size: 10px; color: var(--text3); margin-top: 2px; }
+
+.ref-preview {
+  display: none; margin-top: 8px; position: relative;
+  border-radius: var(--r); overflow: hidden; border: 1px solid var(--border2);
+}
+.ref-preview img { width: 100%; height: 80px; object-fit: cover; display: block; }
+.ref-clear {
+  position: absolute; top: 4px; right: 4px; background: rgba(0,0,0,.6); color: #fff;
+  border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 11px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+
+textarea {
+  width: 100%; padding: 8px 10px;
+  border: 1px solid var(--border2); border-radius: var(--r);
+  font-size: 12px; font-family: 'Noto Sans JP', 'Meiryo UI', sans-serif;
+  resize: vertical; outline: none; transition: border-color .15s; background: #fff; line-height: 1.6;
+}
+textarea:focus { border-color: var(--blue); }
+textarea::placeholder { color: var(--text3); font-size: 11px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 14px; border-radius: var(--r); font-size: 12px; font-weight: 600;
+  font-family: 'Noto Sans JP', sans-serif; cursor: pointer; transition: all .15s;
+  border: 1px solid transparent; white-space: nowrap;
+}
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn-ghost { background: #fff; border-color: var(--border2); color: var(--text2); }
+.btn-ghost:hover:not(:disabled) { background: var(--surface2); border-color: #aaa; }
+.btn-dark { background: var(--text); color: #fff; border-color: var(--text); }
+.btn-dark:hover:not(:disabled) { background: #333; }
+.btn-blue { background: var(--blue); color: #fff; }
+.btn-blue:hover:not(:disabled) { background: #1548c0; }
+.btn-green { background: var(--green); color: #fff; }
+.btn-green:hover:not(:disabled) { background: #0a6030; }
+
+.gp-box {
+  display: none; margin-top: 8px; background: var(--blue-bg);
+  border: 1px solid #c7d9f8; border-radius: var(--r); padding: 9px;
+}
+.gp-hd {
+  font-size: 10px; font-weight: 700; color: var(--blue); text-transform: uppercase;
+  letter-spacing: .08em; display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px;
+}
+#gpText { font-size: 11px; font-family: monospace; white-space: pre-wrap; word-break: break-word; line-height: 1.6; color: var(--text); }
+.copy-btn {
+  font-size: 10px; font-weight: 700; background: var(--blue); color: #fff;
+  border: none; border-radius: 3px; padding: 2px 8px; cursor: pointer; transition: background .15s;
+}
+.copy-btn:hover { background: #1548c0; }
+.copy-btn.ok { background: var(--green); }
+
+#exec-foot { padding: 12px 16px 14px; border-top: 2px solid var(--border); background: #fff; flex-shrink: 0; }
+#execBtn { width: 100%; padding: 13px; font-size: 14px; font-weight: 700; letter-spacing: .03em; }
+.exec-note { font-size: 10px; color: var(--text3); text-align: center; margin-top: 6px; }
+
+#errBox {
+  display: none; padding: 9px 11px; background: var(--red-bg);
+  border: 1px solid #f5b7b1; border-radius: var(--r); font-size: 11px; color: var(--red);
+  margin-bottom: 8px; white-space: pre-line; line-height: 1.6;
+}
+#errBox strong { display: block; margin-bottom: 2px; }
+
+/* ══ RIGHT CANVAS AREA ══ */
+#canvas-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
+
+/* Toolbar */
+#ctb {
+  background: #fff; border-bottom: 1px solid var(--border);
+  padding: 7px 14px; display: flex; align-items: center; gap: 10px;
+  flex-wrap: wrap; flex-shrink: 0;
+}
+.tg {
+  display: flex; align-items: center; gap: 6px;
+  padding-right: 10px; border-right: 1px solid var(--border);
+}
+.tg:last-child { border-right: none; margin-left: auto; padding-right: 0; }
+.tg-lbl { font-size: 9px; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: .1em; white-space: nowrap; }
+.tbtn {
+  display: flex; align-items: center; gap: 4px; padding: 4px 9px;
+  border: 1px solid var(--border2); border-radius: var(--r); background: #fff;
+  cursor: pointer; font-size: 11px; font-family: 'Noto Sans JP', sans-serif; color: var(--text2);
+  transition: all .15s; white-space: nowrap;
+}
+.tbtn:hover { background: var(--surface2); border-color: #aaa; }
+.tbtn.on { background: var(--text); color: #fff; border-color: var(--text); }
+.tbtn.del:hover { background: var(--red-bg); border-color: var(--red); color: var(--red); }
+.tbtn[disabled] { opacity: .4; cursor: not-allowed; pointer-events: none; }
+.tbtn svg { width: 13px; height: 13px; flex-shrink: 0; }
+.sl-wrap { display: flex; align-items: center; gap: 7px; }
+.sl-wrap input[type=range] { width: 80px; cursor: pointer; accent-color: var(--blue); }
+.sl-val { font-size: 11px; font-weight: 600; color: var(--text2); min-width: 28px; }
+#brushDot { background: rgba(220,38,38,.75); border-radius: 50%; flex-shrink: 0; transition: width .1s, height .1s; }
+#zoomLbl { font-size: 11px; font-weight: 700; color: var(--text2); min-width: 38px; text-align: center; }
+
+/* Viewport */
+#cvp {
+  flex: 1; overflow: auto; position: relative;
+  background-image: linear-gradient(45deg,#ccc 25%,transparent 25%),
+    linear-gradient(-45deg,#ccc 25%,transparent 25%),
+    linear-gradient(45deg,transparent 75%,#ccc 75%),
+    linear-gradient(-45deg,transparent 75%,#ccc 75%);
+  background-size: 18px 18px;
+  background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+  background-color: #bbb;
+}
+#cvp.drag-hi { outline: 3px dashed var(--blue); outline-offset: -3px; }
+/* Inner wrapper: fills at least 100% of cvp, centers content.
+   When content overflows, expands to fit → all scroll directions accessible */
+#cvp-inner {
+  min-width: 100%; min-height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+#drop-prompt { text-align: center; pointer-events: none; user-select: none; padding: 40px; }
+#drop-prompt .dp-ico { font-size: 52px; opacity: .35; margin-bottom: 14px; }
+#drop-prompt .dp-t { font-size: 16px; color: #777; font-weight: 500; }
+#drop-prompt .dp-s { font-size: 12px; color: #aaa; margin-top: 6px; }
+
+/* Canvas wrapper — shown after image load */
+#cw { display: none; position: relative; box-shadow: 0 6px 32px rgba(0,0,0,.25); }
+/* Display canvas: image + red overlay */
+#dc { display: block; }
+/* Event canvas: invisible on top, captures mouse/touch */
+#ec {
+  position: absolute; top: 0; left: 0;
+  background: transparent; cursor: crosshair;
+  /* opacity:0 makes it invisible while still capturing pointer events */
+  opacity: 0;
+}
+
+/* Result panel at bottom of canvas area */
+#result-panel {
+  background: #fff; border-top: 2px solid var(--border);
+  flex-shrink: 0; display: none; flex-direction: column; max-height: 380px;
+}
+.rp-hd {
+  padding: 9px 14px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+}
+.rp-title { font-size: 12px; font-weight: 700; flex: 1; display: flex; align-items: center; gap: 6px; }
+.badge-ok {
+  background: var(--green-bg); color: var(--green); font-size: 10px; font-weight: 700;
+  padding: 1px 6px; border-radius: 3px; border: 1px solid #bbe3cd;
+}
+.vt { display: flex; gap: 3px; background: var(--surface2); padding: 2px; border-radius: var(--r); }
+.vtbtn {
+  padding: 2px 9px; font-size: 10px; font-weight: 600; border-radius: 3px; cursor: pointer;
+  border: none; background: transparent; color: var(--text3); transition: all .15s;
+}
+.vtbtn.on { background: #fff; color: var(--text); box-shadow: var(--shadow); }
+.rp-body { display: flex; gap: 12px; padding: 10px 14px; flex: 1; overflow: hidden; min-height: 0; }
+#resultImg { max-height: 310px; border-radius: var(--r); border: 1px solid var(--border2); object-fit: contain; }
+.rp-actions { display: flex; flex-direction: column; gap: 6px; justify-content: center; }
+.rp-info { font-size: 10px; color: var(--text3); margin-top: 4px; }
+
+/* Loading overlay */
+#ov { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.38); z-index: 999; align-items: center; justify-content: center; }
+#ov.on { display: flex; }
+.ov-card { background: #fff; border-radius: 10px; padding: 28px 36px; text-align: center; box-shadow: var(--shadow-md); min-width: 240px; }
+.spin { width: 36px; height: 36px; border: 3px solid #e0e0e0; border-top-color: var(--blue); border-radius: 50%; animation: spin .8s linear infinite; margin: 0 auto 14px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.ov-t { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.ov-s { font-size: 11px; color: var(--text3); }
+
+.note {
+  display: flex; gap: 5px; align-items: flex-start;
+  background: var(--surface2); border-radius: var(--r); padding: 7px 9px;
+  font-size: 10px; color: var(--text3); margin-top: 6px;
+}
+.row { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
+.row label { font-size: 11px; color: var(--text2); cursor: pointer; }
+input[type=checkbox] { cursor: pointer; accent-color: var(--blue); }
+
+/* Resolution selector buttons */
+.rsbtn {
+  flex: 1; padding: 4px 0; font-size: 11px; font-weight: 700;
+  border: 1px solid var(--border2); border-radius: var(--r);
+  background: #fff; color: var(--text3); cursor: pointer; transition: all .15s;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+.rsbtn:hover { background: var(--surface2); color: var(--text); border-color: #aaa; }
+.rsbtn.on { background: var(--text); color: #fff; border-color: var(--text); }
+
+/* Edit mode radio buttons */
+.mode-opt {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 8px 10px; border: 1.5px solid var(--border2); border-radius: var(--r);
+  cursor: pointer; transition: all .15s; background: var(--surface2);
+}
+.mode-opt:hover { border-color: #aaa; background: #f8f8f8; }
+.mode-opt input[type=radio] { margin-top: 2px; flex-shrink: 0; accent-color: var(--blue); }
+.mode-opt input[type=radio]:checked ~ .mode-body .mode-title { color: var(--blue); }
+.mode-opt:has(input:checked) { border-color: var(--blue); background: var(--blue-bg); }
+.mode-body { flex: 1; }
+.mode-title { font-size: 12px; font-weight: 700; color: var(--text); }
+.mode-desc { font-size: 10px; color: var(--text3); margin-top: 2px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div id="hdr">
+  <div class="hdr-tag">DIGITALCLOTHING AI STUDIO</div>
+  <div class="hdr-title"><span class="hdr-dot"></span>AI-MASK PAINT</div>
+  <div class="hdr-spacer"></div>
+  <span class="hdr-label">Google AI Studio API Key</span>
+  <input type="password" id="apiKey" style="display:none" placeholder="AIza..." autocomplete="off">
+  <select id="modelSel" style="display:none">
+    <option value="gemini-3.1-flash-image">gemini-3.1-flash-image（Nano Banana 2 GA）</option>
+    <option value="gemini-3-pro-image">gemini-3-pro-image（Nano Banana Pro GA）</option>
+    
+  </select>
+</div>
+
+<div id="body">
+
+  <!-- ══ LEFT SIDEBAR ══ -->
+  <div id="sidebar">
+    <div id="sb-scroll">
+
+      <!-- ① アップロード -->
+      <div class="sec">
+        <div class="sec-hd"><div class="badge">1</div><span class="sec-title">画像のアップロード</span></div>
+        <div class="upzone" id="uz1" onclick="document.getElementById('fi1').click()">
+          <input type="file" id="fi1" accept="image/*" style="display:none" onchange="loadMain(this.files[0])">
+          <div class="upzone-ico">📁</div>
+          <div class="upzone-txt" id="uz1txt">クリックまたはドラッグ＆ドロップ</div>
+          <div class="upzone-sub">PNG / JPG / WEBP · 最大20MB</div>
+        </div>
+        <div class="note"><span>💡</span><span>右側の大きなキャンバスに直接ドロップもできます。</span></div>
+      </div>
+
+      <!-- ② マスキング -->
+      <div class="sec">
+        <div class="sec-hd"><div class="badge">2</div><span class="sec-title">マスキングペイント</span></div>
+        <div class="note" style="margin-top:0;">
+          <span>🖌️</span>
+          <span>右のキャンバスで<strong>ドラッグ</strong>すると赤くペイントされます。その箇所がAIで修正されます。ブラシサイズや消しゴムは上のツールバーで調整できます。</span>
+        </div>
+        <div style="margin-top:9px; font-size:10px; color:var(--text3); margin-bottom:3px;">マスク境界のぼかし（Feather）</div>
+        <div class="sl-wrap">
+          <input type="range" id="feather" min="0" max="30" value="4" style="width:90px;" oninput="document.getElementById('fv').textContent=this.value+'px'">
+          <span id="fv" style="font-size:11px;color:var(--text2);">4px</span>
+        </div>
+        <button class="btn btn-ghost" id="dlMaskBtn" onclick="dlMask()" style="width:100%;margin-top:10px;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          マスク画像をダウンロード
+        </button>
+        <div style="font-size:10px;color:var(--text3);margin-top:4px;">他AIサービスへのアップロード用（白=編集箇所・黒=保持）</div>
+      </div>
+
+      <!-- ③ 参照画像 -->
+      <div class="sec">
+        <div class="sec-hd"><div class="badge">3</div><span class="sec-title">参照画像</span><span class="sec-opt">任意</span></div>
+        <div class="upzone" id="uz2" onclick="document.getElementById('fi2').click()">
+          <input type="file" id="fi2" accept="image/*" style="display:none" onchange="loadRef(this.files[0])">
+          <div class="upzone-ico">🔗</div>
+          <div class="upzone-txt" id="uz2txt">参照画像をアップロード</div>
+          <div class="upzone-sub">修正内容の参考にする画像</div>
+        </div>
+        <div class="ref-preview" id="refPrev">
+          <img id="refThumb" src="" alt="">
+          <button class="ref-clear" onclick="clearRef()">✕</button>
+        </div>
+      </div>
+
+      <!-- ④ 編集モード -->
+      <div class="sec">
+        <div class="sec-hd"><div class="badge">4</div><span class="sec-title">編集モード</span></div>
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <label class="mode-opt" id="modeOpt0">
+            <input type="radio" name="editMode" value="general" checked onchange="onModeChange()">
+            <div class="mode-body">
+              <div class="mode-title">🎨 通常編集</div>
+              <div class="mode-desc">色変更・テクスチャ変更・素材変更など</div>
+            </div>
+          </label>
+          <label class="mode-opt" id="modeOpt3">
+            <input type="radio" name="editMode" value="texture" onchange="onModeChange()">
+            <div class="mode-body">
+              <div class="mode-title">🧶 グラフィック除去・テクスチャ復元</div>
+              <div class="mode-desc">ロゴ・プリント・グラフィックを除去し、周囲の素材感（編目・織り目など）で自然に埋める</div>
+            </div>
+          </label>
+          <label class="mode-opt" id="modeOpt1">
+            <input type="radio" name="editMode" value="face" onchange="onModeChange()">
+            <div class="mode-body">
+              <div class="mode-title">👤 顔・髪の入れ替え</div>
+              <div class="mode-desc">参照画像の顔・髪型を自然に合成する高精度モード</div>
+            </div>
+          </label>
+          <label class="mode-opt" id="modeOpt2">
+            <input type="radio" name="editMode" value="outfit" onchange="onModeChange()">
+            <div class="mode-body">
+              <div class="mode-title">👗 衣装・スタイル変更</div>
+              <div class="mode-desc">服装・アイテム・パターンの高忠実度変更</div>
+            </div>
+          </label>
+        </div>
+        <div id="faceModeNote" style="display:none;margin-top:8px;" class="note">
+          <span>💡</span><span>顔入れ替えモード: マスクは顔・髪全体をしっかり覆うように広めにペイント。フェザーは<strong>8〜15px</strong>推奨。</span>
+        </div>
+        <div id="textureModeNote" style="display:none;margin-top:8px;" class="note">
+          <span>🧶</span><span>テクスチャ復元モード: グラフィック全体を確実にカバーするようにマスク。フェザーは<strong>2〜6px</strong>推奨。周囲の素材テクスチャを自動サンプリングしてAIに渡します。</span>
+        </div>
+      </div>
+
+      <!-- ⑤ プロンプト -->
+      <div class="sec">
+        <div class="sec-hd"><div class="badge">5</div><span class="sec-title">修正プロンプト</span></div>
+        <textarea id="prompt" rows="4" placeholder="修正したい内容を日本語で入力&#10;例：白いドレスを赤いドレスに変える&#10;例：マスクした箇所の服をデニムジャケットに変更&#10;※日本語は自動で英語に翻訳してから画像生成します"></textarea>
+        <div style="margin-top:8px;font-size:10px;color:var(--text3);margin-bottom:3px;">hidden-section" style="display:none（任意）</div>
+        <textarea id="comment" rows="2" placeholder="例：参照画像の青いジャケットのデザインを参考に"></textarea>
+      </div>
+
+      <!-- ⑥ 英語プロンプト生成 -->
+      <div class="sec">
+        <div class="sec-hd"><div class="badge blue">6</div><span class="sec-title">英語プロンプト生成（推奨）</span></div>
+        <div class="note" style="margin-top:0;margin-bottom:8px;">
+          <span>⭐</span><span>実行前にこのボタンで英語プロンプトを生成すると、<strong>参照画像も考慮した高精度プロンプト</strong>が作られ、実行に自動使用されます。精度向上に効果的です。</span>
+        </div>
+        <button class="btn btn-ghost" id="gpBtn" onclick="genPrompt()" style="width:100%;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z"/></svg>
+          英語プロンプトを生成
+        </button>
+        <div class="gp-box" id="gpBox">
+          <div class="gp-hd">
+            <span style="display:flex;align-items:center;gap:5px;">
+              <span style="background:var(--green);color:#fff;font-size:9px;font-weight:700;padding:1px 6px;border-radius:3px;">✓ 実行に使用</span>
+              Generated Prompt
+            </span>
+            <span style="display:flex;gap:4px;align-items:center;">
+              <button onclick="clearGeneratedPrompt()" style="font-size:9px;padding:2px 6px;border:1px solid var(--border2);border-radius:3px;background:var(--surface2);cursor:pointer;color:var(--text3);">クリア</button>
+              <button class="copy-btn" id="cpyBtn" onclick="copyPrompt()">COPY</button>
+            </span>
+          </div>
+          <div id="gpText"></div>
+        </div>
+      </div>
+
+      <!-- ⑦ 実行オプション -->
+      <div class="sec">
+        <div class="sec-hd"><div class="badge green">7</div><span class="sec-title">実行オプション</span></div>
+        <div class="row">
+          <input type="checkbox" id="composite">
+          <label for="composite">マスク外を元画像と合成（AIの出力をそのまま使う場合はOFF推奨）</label>
+        </div>
+        <div id="errBox" style="margin-top:8px;"><strong>❌ エラー</strong><span id="errTxt"></span></div>
+        <!-- Debug panel -->
+        <div id="dbgPanel" style="display:none;margin-top:8px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-size:10px;font-weight:600;color:var(--text2);">🔍 翻訳済みプロンプト / APIデバッグ情報</span>
+            <button onclick="copyDebug()" style="font-size:9px;padding:2px 7px;border:1px solid var(--border2);border-radius:3px;background:var(--surface2);cursor:pointer;color:var(--text2);" id="dbgCopyBtn">コピー</button>
+          </div>
+          <pre id="dbgTxt" style="font-size:9px;color:#444;background:#f5f5f5;border:1px solid var(--border);padding:7px;border-radius:4px;overflow:auto;max-height:200px;white-space:pre-wrap;word-break:break-all;line-height:1.5;"></pre>
+        </div>
+      </div>
+
+    </div><!-- /sb-scroll -->
+
+    <!-- EXECUTE BUTTON (fixed at bottom of sidebar) -->
+    <div id="exec-foot">
+      <button class="btn btn-dark" id="execBtn" onclick="execute()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        実行
+      </button>
+      <div class="exec-note">⑥ 英語プロンプトを生成してから実行すると精度が上がります</div>
+    </div>
+  </div>
+  <!-- /sidebar -->
+
+  <!-- ══ RIGHT: CANVAS AREA ══ -->
+  <div id="canvas-area">
+
+    <!-- Canvas Toolbar -->
+    <div id="ctb">
+      <div class="tg">
+        <span class="tg-lbl">Tool</span>
+        <button class="tbtn on" id="tPaint" onclick="setTool('paint')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l1-1 4 4-1 1a2 2 0 01-2.83 0L3 19.83A2 2 0 013 17z"/><path d="M7 13L17 3l4 4-10 10"/></svg>Paint
+        </button>
+        <button class="tbtn" id="tErase" onclick="setTool('erase')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 20H7L3 16l10-10 7 7-2.5 2.5"/><path d="M6 11l3 3"/></svg>Eraser
+        </button>
+      </div>
+      <div class="tg">
+        <span class="tg-lbl">Brush</span>
+        <div class="sl-wrap">
+          <input type="range" id="bsz" min="4" max="120" value="30" oninput="setBrush(this.value)">
+          <span class="sl-val" id="bszv">30px</span>
+        </div>
+        <div style="width:22px;height:22px;display:flex;align-items:center;justify-content:center;">
+          <div id="brushDot" style="width:12px;height:12px;"></div>
+        </div>
+      </div>
+      <div class="tg">
+        <span class="tg-lbl">Opacity</span>
+        <div class="sl-wrap">
+          <input type="range" id="opa" min="10" max="90" value="55" oninput="setOpa(this.value)">
+        </div>
+      </div>
+      <div class="tg">
+        <span class="tg-lbl">History</span>
+        <button class="tbtn" id="undoBtn" onclick="doUndo()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M3 13A9 9 0 1021 13"/></svg>Undo
+        </button>
+        <button class="tbtn" id="redoBtn" onclick="doRedo()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 7v6h-6"/><path d="M21 13A9 9 0 113 13"/></svg>Redo
+        </button>
+        <button class="tbtn del" onclick="doClear()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>Clear
+        </button>
+      </div>
+      <div class="tg">
+        <span class="tg-lbl">Zoom</span>
+        <button class="tbtn" onclick="doZoom(-0.25)">−</button>
+        <span id="zoomLbl">100%</span>
+        <button class="tbtn" onclick="doZoom(0.25)">＋</button>
+        <button class="tbtn" onclick="fitView()">Fit</button>
+      </div>
+    </div>
+
+    <!-- Viewport: drop zone + canvas -->
+    <div id="cvp">
+      <div id="cvp-inner">
+        <div id="drop-prompt">
+          <div class="dp-ico">🖼️</div>
+          <div class="dp-t">ここに画像をドラッグ＆ドロップ</div>
+          <div class="dp-s">または左パネルの「①画像のアップロード」から選択</div>
+        </div>
+        <div id="cw">
+          <canvas id="dc"></canvas><!-- display: image + red overlay -->
+          <canvas id="ec"></canvas><!-- event capture: invisible on top -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Result panel -->
+    <div id="result-panel">
+      <div class="rp-hd">
+        <div class="rp-title">🎨 修正結果 <span class="badge-ok">完了</span></div>
+        <div class="vt">
+          <button class="vtbtn on" onclick="switchView('result')" id="vr">Result</button>
+          <button class="vtbtn" onclick="switchView('original')" id="vo">Original</button>
+          <button class="vtbtn" onclick="switchView('mask')" id="vm">Mask</button>
+        </div>
+      </div>
+      <div class="rp-body">
+        <img id="resultImg" src="" alt="result">
+        <div class="rp-actions">
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            <div style="font-size:10px;color:var(--text3);font-weight:600;letter-spacing:.05em;">DL解像度</div>
+            <div style="display:flex;gap:4px;">
+              <button class="rsbtn on" id="rs1k" onclick="setDlRes('1k')">1K</button>
+              <button class="rsbtn" id="rs2k" onclick="setDlRes('2k')">2K</button>
+              <button class="rsbtn" id="rs4k" onclick="setDlRes('4k')">4K</button>
+            </div>
+          </div>
+          <button class="btn btn-green" onclick="dlResult()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>結果をDL
+          </button>
+          <button class="btn btn-ghost" onclick="dlMask()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>マスクをDL
+          </button>
+          <button class="btn btn-ghost" onclick="useAsBase()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>元画像として使用
+          </button>
+          <div class="rp-info" id="rInfo"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /canvas-area -->
+</div><!-- /body -->
+
+<!-- Loading Overlay -->
+<div id="ov">
+  <div class="ov-card">
+    <div class="spin"></div>
+    <div class="ov-t" id="ovT">AI編集中...</div>
+    <div class="ov-s" id="ovS">しばらくお待ちください</div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════
+//  STATE
+// ═══════════════════════════
+let origImg = null;
+let origB64 = null;
+let origMime = 'image/png';
+let origName = 'image';
+let refB64 = null;
+let tool = 'paint';
+let brushSize = 30;
+let opacity = 0.55;
+let zoomLv = 1.0;
+let painting = false;
+let lx = 0,
+  ly = 0;
+
+// Offscreen mask canvas (full-res, transparent background)
+let mCvs = null; // mask canvas
+let mCtx = null; // mask context
+let hist = [];
+let fut = [];
+const MAX_H = 40;
+
+// Results
+let resB64 = null;
+let resRaw = null;
+let maskB64Saved = null;
+let dlRes = '1k'; // download resolution: '1k' | '2k' | '4k'
+
+// Canvases in DOM
+const dc = document.getElementById('dc'); // display canvas
+const dctx = dc.getContext('2d');
+const ec = document.getElementById('ec'); // event canvas (invisible)
+
+// Middle mouse pan state
+let isPanning = false;
+let panStartX = 0;
+let panStartY = 0;
+let panScrollX = 0;
+let panScrollY = 0;
+
+// ═══════════════════════════
+//  STARTUP
+// ═══════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  setupDrop();
+  setupPaintEvents();
+  setBrush(30);
+  document.getElementById('undoBtn').setAttribute('disabled', '');
+  document.getElementById('redoBtn').setAttribute('disabled', '');
+
+  // ─ Keyboard shortcuts ─
+  document.addEventListener('keydown', e => {
+    const isMac = navigator.platform.toUpperCase().includes('MAC');
+    const ctrl = isMac ? e.metaKey : e.ctrlKey;
+    if (!ctrl) return;
+    if (e.key === 'z' || e.key === 'Z') {
+      e.preventDefault();
+      if (e.shiftKey) doRedo();else doUndo();
+    } else if (e.key === 'y' || e.key === 'Y') {
+      e.preventDefault();
+      doRedo();
+    }
+  });
+});
+
+// ═══════════════════════════
+//  DRAG & DROP
+// ═══════════════════════════
+function setupDrop() {
+  // Main viewport — both cvp and cvp-inner need drag/drop handlers
+  const cvp = document.getElementById('cvp');
+  const cvpInner = document.getElementById('cvp-inner');
+  const onDragOver = e => {
+    e.preventDefault();
+    cvp.classList.add('drag-hi');
+  };
+  const onDragLeave = e => {
+    // only remove highlight when leaving cvp entirely (not just moving to cvp-inner)
+    if (!cvp.contains(e.relatedTarget)) cvp.classList.remove('drag-hi');
+  };
+  const onDrop = e => {
+    e.preventDefault();
+    cvp.classList.remove('drag-hi');
+    const f = e.dataTransfer.files[0];
+    if (f && f.type.startsWith('image/')) loadMain(f);
+  };
+  cvp.addEventListener('dragover', onDragOver);
+  cvp.addEventListener('dragleave', onDragLeave);
+  cvp.addEventListener('drop', onDrop);
+  if (cvpInner) {
+    cvpInner.addEventListener('dragover', onDragOver);
+    cvpInner.addEventListener('dragleave', onDragLeave);
+    cvpInner.addEventListener('drop', onDrop);
+  }
+  // Sidebar upload zone
+  const uz1 = document.getElementById('uz1');
+  uz1.addEventListener('dragover', e => {
+    e.preventDefault();
+    uz1.classList.add('on');
+  });
+  uz1.addEventListener('dragleave', () => uz1.classList.remove('on'));
+  uz1.addEventListener('drop', e => {
+    e.preventDefault();
+    uz1.classList.remove('on');
+    const f = e.dataTransfer.files[0];
+    if (f) loadMain(f);
+  });
+  // Ref image zone
+  const uz2 = document.getElementById('uz2');
+  uz2.addEventListener('dragover', e => {
+    e.preventDefault();
+    uz2.classList.add('on');
+  });
+  uz2.addEventListener('dragleave', () => uz2.classList.remove('on'));
+  uz2.addEventListener('drop', e => {
+    e.preventDefault();
+    uz2.classList.remove('on');
+    const f = e.dataTransfer.files[0];
+    if (f) loadRef(f);
+  });
+
+  // ─ Mouse wheel zoom on canvas viewport ─
+  const cvpEl = document.getElementById('cvp');
+  cvpEl.addEventListener('wheel', e => {
+    if (!origImg) return;
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.1 : 0.9;
+    const newZoom = Math.max(0.1, Math.min(5.0, zoomLv * factor));
+    const rect = cvpEl.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    // Point in image-space under cursor
+    const cx = (cvpEl.scrollLeft + mx) / zoomLv;
+    const cy = (cvpEl.scrollTop + my) / zoomLv;
+    zoomLv = newZoom;
+    applyZoom();
+    // After applyZoom, re-center scroll so cursor stays over same image point
+    requestAnimationFrame(() => {
+      cvpEl.scrollLeft = cx * zoomLv - mx;
+      cvpEl.scrollTop = cy * zoomLv - my;
+    });
+  }, {
+    passive: false
+  });
+
+  // ─ Middle mouse button pan ─
+  cvpEl.addEventListener('mousedown', e => {
+    if (e.button !== 1) return;
+    e.preventDefault();
+    isPanning = true;
+    panStartX = e.clientX;
+    panStartY = e.clientY;
+    panScrollX = cvpEl.scrollLeft;
+    panScrollY = cvpEl.scrollTop;
+    cvpEl.style.cursor = 'grabbing';
+  });
+  window.addEventListener('mousemove', e => {
+    if (!isPanning) return;
+    e.preventDefault();
+    cvpEl.scrollLeft = panScrollX - (e.clientX - panStartX);
+    cvpEl.scrollTop = panScrollY - (e.clientY - panStartY);
+  });
+  window.addEventListener('mouseup', e => {
+    if (e.button !== 1) return;
+    isPanning = false;
+    cvpEl.style.cursor = '';
+  });
+  // Prevent middle-click scroll popup (browser default)
+  cvpEl.addEventListener('auxclick', e => {
+    if (e.button === 1) e.preventDefault();
+  });
+}
+
+// ═══════════════════════════
+//  LOAD IMAGE
+// ═══════════════════════════
+function loadMain(file) {
+  if (!file) return;
+  origMime = file.type || 'image/png';
+  origName = file.name.replace(/\.[^.]+$/, '');
+  const reader = new FileReader();
+  reader.onload = e => {
+    const src = e.target.result;
+    origB64 = src.split(',')[1];
+    const img = new Image();
+    img.onload = () => {
+      origImg = img;
+      initCanvas();
+      document.getElementById('drop-prompt').style.display = 'none';
+      document.getElementById('cw').style.display = 'block';
+      document.getElementById('uz1').classList.add('on');
+      document.getElementById('uz1txt').textContent = file.name;
+      resetResult();
+      // Small delay so layout is ready before fitting
+      requestAnimationFrame(() => fitView());
+    };
+    img.src = src;
+  };
+  reader.readAsDataURL(file);
+}
+function loadRef(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    refB64 = e.target.result.split(',')[1];
+    document.getElementById('refThumb').src = e.target.result;
+    document.getElementById('refPrev').style.display = 'block';
+    document.getElementById('uz2').classList.add('on');
+    document.getElementById('uz2txt').textContent = file.name;
+  };
+  reader.readAsDataURL(file);
+}
+function clearRef() {
+  refB64 = null;
+  document.getElementById('refPrev').style.display = 'none';
+  document.getElementById('uz2').classList.remove('on');
+  document.getElementById('uz2txt').textContent = '参照画像をアップロード';
+  document.getElementById('fi2').value = '';
+}
+
+// ═══════════════════════════
+//  CANVAS INIT
+// ═══════════════════════════
+function initCanvas() {
+  const W = origImg.naturalWidth;
+  const H = origImg.naturalHeight;
+
+  // Display canvas: set internal resolution = original image size
+  dc.width = W;
+  dc.height = H;
+
+  // Event canvas: same internal resolution, sits on top (invisible)
+  ec.width = W;
+  ec.height = H;
+
+  // Offscreen mask: same resolution, starts transparent
+  mCvs = document.createElement('canvas');
+  mCvs.width = W;
+  mCvs.height = H;
+  mCtx = mCvs.getContext('2d', {
+    willReadFrequently: true
+  });
+  // Start with completely transparent (= no mask)
+  mCtx.clearRect(0, 0, W, H);
+  hist = [];
+  fut = [];
+  saveHist();
+  updateHistBtns();
+  renderDisplay();
+}
+function applyZoom() {
+  if (!origImg) return;
+  const displayW = origImg.naturalWidth * zoomLv;
+  const displayH = origImg.naturalHeight * zoomLv;
+  // CSS size = zoom scale of canvases (internal resolution stays same)
+  const cw = document.getElementById('cw');
+  cw.style.width = displayW + 'px';
+  cw.style.height = displayH + 'px';
+  dc.style.width = displayW + 'px';
+  dc.style.height = displayH + 'px';
+  ec.style.width = displayW + 'px';
+  ec.style.height = displayH + 'px';
+  document.getElementById('zoomLbl').textContent = Math.round(zoomLv * 100) + '%';
+}
+function fitView() {
+  if (!origImg) return;
+  const cvp = document.getElementById('cvp');
+  const pad = 48;
+  const sx = (cvp.clientWidth - pad) / origImg.naturalWidth;
+  const sy = (cvp.clientHeight - pad) / origImg.naturalHeight;
+  zoomLv = Math.min(sx, sy, 2.0); // allow up to 2x if image is tiny
+  applyZoom();
+}
+function doZoom(delta) {
+  zoomLv = Math.max(0.1, Math.min(4.0, zoomLv + delta));
+  applyZoom();
+}
+
+// ═══════════════════════════
+//  RENDER (image + red overlay from mask)
+// ═══════════════════════════
+function renderDisplay() {
+  if (!origImg || !mCvs) return;
+  const W = dc.width,
+    H = dc.height;
+  dctx.clearRect(0, 0, W, H);
+
+  // 1. Draw original image
+  dctx.drawImage(origImg, 0, 0, W, H);
+
+  // 2. Read mask pixels and paint red where mask > 0
+  const md = mCtx.getImageData(0, 0, W, H);
+  const out = new ImageData(W, H);
+  for (let i = 0; i < md.data.length; i += 4) {
+    if (md.data[i + 3] > 16) {
+      out.data[i] = 220; // R
+      out.data[i + 1] = 38; // G
+      out.data[i + 2] = 38; // B
+      out.data[i + 3] = Math.round(opacity * 255);
+    }
+  }
+  const tmp = document.createElement('canvas');
+  tmp.width = W;
+  tmp.height = H;
+  tmp.getContext('2d').putImageData(out, 0, 0);
+  dctx.drawImage(tmp, 0, 0);
+}
+
+// ═══════════════════════════
+//  PAINT EVENTS (on ec — invisible canvas on top)
+// ═══════════════════════════
+function setupPaintEvents() {
+  ec.addEventListener('mousedown', e => {
+    if (!mCtx) return;
+    if (e.button !== 0) return; // left button only
+    painting = true;
+    const p = getPos(e);
+    lx = p.x;
+    ly = p.y;
+    drawStroke(lx, ly, lx, ly);
+  });
+  ec.addEventListener('mousemove', e => {
+    if (!painting) return;
+    const p = getPos(e);
+    drawStroke(lx, ly, p.x, p.y);
+    lx = p.x;
+    ly = p.y;
+  });
+  ec.addEventListener('mouseup', e => {
+    if (e.button === 0) endPaint();
+  });
+  ec.addEventListener('mouseleave', () => endPaint());
+  ec.addEventListener('touchstart', e => {
+    e.preventDefault();
+    if (!mCtx) return;
+    painting = true;
+    const p = getTPos(e);
+    lx = p.x;
+    ly = p.y;
+    drawStroke(lx, ly, lx, ly);
+  }, {
+    passive: false
+  });
+  ec.addEventListener('touchmove', e => {
+    e.preventDefault();
+    if (!painting) return;
+    const p = getTPos(e);
+    drawStroke(lx, ly, p.x, p.y);
+    lx = p.x;
+    ly = p.y;
+  }, {
+    passive: false
+  });
+  ec.addEventListener('touchend', () => endPaint());
+}
+function getPos(e) {
+  const r = ec.getBoundingClientRect();
+  // Map from CSS pixels → canvas internal pixels
+  const sx = ec.width / r.width;
+  const sy = ec.height / r.height;
+  return {
+    x: (e.clientX - r.left) * sx,
+    y: (e.clientY - r.top) * sy
+  };
+}
+function getTPos(e) {
+  const r = ec.getBoundingClientRect();
+  const sx = ec.width / r.width;
+  const sy = ec.height / r.height;
+  const t = e.touches[0];
+  return {
+    x: (t.clientX - r.left) * sx,
+    y: (t.clientY - r.top) * sy
+  };
+}
+function drawStroke(x1, y1, x2, y2) {
+  if (tool === 'erase') {
+    mCtx.globalCompositeOperation = 'destination-out';
+    mCtx.strokeStyle = 'rgba(0,0,0,1)';
+  } else {
+    mCtx.globalCompositeOperation = 'source-over';
+    mCtx.strokeStyle = 'rgba(255,255,255,1)';
+  }
+  mCtx.lineWidth = brushSize;
+  mCtx.lineCap = 'round';
+  mCtx.lineJoin = 'round';
+  mCtx.beginPath();
+  mCtx.moveTo(x1, y1);
+  mCtx.lineTo(x2, y2);
+  mCtx.stroke();
+  renderDisplay();
+}
+function endPaint() {
+  if (!painting) return;
+  painting = false;
+  saveHist();
+}
+
+// ═══════════════════════════
+//  TOOL / BRUSH
+// ═══════════════════════════
+function setTool(t) {
+  tool = t;
+  document.getElementById('tPaint').classList.toggle('on', t === 'paint');
+  document.getElementById('tErase').classList.toggle('on', t === 'erase');
+  ec.style.cursor = t === 'erase' ? 'cell' : 'crosshair';
+}
+function setBrush(v) {
+  brushSize = parseInt(v);
+  document.getElementById('bszv').textContent = v + 'px';
+  const s = Math.min(20, Math.max(5, brushSize * 0.45));
+  const d = document.getElementById('brushDot');
+  d.style.width = s + 'px';
+  d.style.height = s + 'px';
+}
+function setOpa(v) {
+  opacity = parseInt(v) / 100;
+  renderDisplay();
+}
+
+// ═══════════════════════════
+//  HISTORY
+// ═══════════════════════════
+function saveHist() {
+  if (!mCtx) return;
+  hist.push(mCtx.getImageData(0, 0, mCvs.width, mCvs.height));
+  if (hist.length > MAX_H) hist.shift();
+  fut = [];
+  updateHistBtns();
+}
+function doUndo() {
+  if (hist.length <= 1) return;
+  fut.push(hist.pop());
+  mCtx.putImageData(hist[hist.length - 1], 0, 0);
+  renderDisplay();
+  updateHistBtns();
+}
+function doRedo() {
+  if (!fut.length) return;
+  const s = fut.pop();
+  hist.push(s);
+  mCtx.putImageData(s, 0, 0);
+  renderDisplay();
+  updateHistBtns();
+}
+function doClear() {
+  if (!mCtx) return;
+  mCtx.clearRect(0, 0, mCvs.width, mCvs.height);
+  renderDisplay();
+  saveHist();
+}
+function updateHistBtns() {
+  const u = document.getElementById('undoBtn');
+  const r = document.getElementById('redoBtn');
+  if (hist.length <= 1) u.setAttribute('disabled', '');else u.removeAttribute('disabled');
+  if (!fut.length) r.setAttribute('disabled', '');else r.removeAttribute('disabled');
+}
+
+// ═══════════════════════════
+//  BUILD MASK BASE64
+// ═══════════════════════════
+function getMaskB64() {
+  const feather = parseInt(document.getElementById('feather').value);
+  const W = mCvs.width,
+    H = mCvs.height;
+  const raw = mCtx.getImageData(0, 0, W, H);
+
+  // Convert to clean B&W: painted=white, unpainted=black
+  const clean = document.createElement('canvas');
+  clean.width = W;
+  clean.height = H;
+  const cx = clean.getContext('2d');
+  const img = new ImageData(W, H);
+  for (let i = 0; i < raw.data.length; i += 4) {
+    const v = raw.data[i + 3] > 16 ? 255 : 0;
+    img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+    img.data[i + 3] = 255;
+  }
+  cx.putImageData(img, 0, 0);
+  if (feather > 0) {
+    const blr = document.createElement('canvas');
+    blr.width = W;
+    blr.height = H;
+    const bc = blr.getContext('2d');
+    bc.filter = "blur(".concat(feather, "px)");
+    bc.drawImage(clean, 0, 0);
+    return blr.toDataURL('image/png').split(',')[1];
+  }
+  return clean.toDataURL('image/png').split(',')[1];
+}
+function hasMask() {
+  if (!mCtx) return false;
+  const d = mCtx.getImageData(0, 0, mCvs.width, mCvs.height).data;
+  for (let i = 3; i < d.length; i += 4) if (d[i] > 16) return true;
+  return false;
+}
+
+// ═══════════════════════════
+//  GENERATE ENGLISH PROMPT
+// ═══════════════════════════
+async function genPrompt() {
+  const key = document.getElementById('apiKey').value.trim();
+  if (!key) {
+    showErr('APIキーを入力してください。');
+    return;
+  }
+  const p = document.getElementById('prompt').value.trim();
+  if (!p) {
+    showErr('プロンプトを入力してください。');
+    return;
+  }
+  const btn = document.getElementById('gpBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<div style="width:11px;height:11px;border:2px solid #ccc;border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite;display:inline-block;"></div> 生成中...';
+  try {
+    var _data$candidates;
+    const c = document.getElementById('comment').value.trim();
+    let instr = "Convert this Japanese instruction into a detailed English prompt for AI image inpainting. Be specific about materials, textures, colors, style. Output ONLY the English prompt.\n\nJapanese: \"".concat(p, "\"");
+    if (c) instr += "\nRef note: \"".concat(c, "\"");
+    const parts = [{
+      text: instr
+    }];
+    if (refB64) parts.push({
+      inline_data: {
+        mime_type: 'image/jpeg',
+        data: refB64
+      }
+    });
+    const model = document.getElementById('modelSel').value;
+    const res = await fetch("https://generativelanguage.googleapis.com/v1/models/".concat(model, ":generateContent?key=").concat(key), {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        contents: [{
+          parts
+        }]
+      })
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error.message);
+    const txt = ((_data$candidates = data.candidates) === null || _data$candidates === void 0 || (_data$candidates = _data$candidates[0]) === null || _data$candidates === void 0 || (_data$candidates = _data$candidates.content) === null || _data$candidates === void 0 || (_data$candidates = _data$candidates.parts) === null || _data$candidates === void 0 || (_data$candidates = _data$candidates.find(p => p.text)) === null || _data$candidates === void 0 ? void 0 : _data$candidates.text) || '';
+    document.getElementById('gpText').textContent = txt.trim();
+    document.getElementById('gpBox').style.display = 'block';
+  } catch (e) {
+    showErr('プロンプト生成エラー: ' + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = "<svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z\"/></svg> 英語プロンプトを生成";
+  }
+}
+function copyPrompt() {
+  navigator.clipboard.writeText(document.getElementById('gpText').textContent).then(() => {
+    const b = document.getElementById('cpyBtn');
+    b.textContent = '✓ COPIED';
+    b.classList.add('ok');
+    setTimeout(() => {
+      b.textContent = 'COPY';
+      b.classList.remove('ok');
+    }, 2000);
+  });
+}
+function clearGeneratedPrompt() {
+  document.getElementById('gpText').textContent = '';
+  document.getElementById('gpBox').style.display = 'none';
+}
+
+// ═══════════════════════════
+//  TRANSLATE TO ENGLISH (auto, before image gen)
+// ═══════════════════════════
+function containsJapanese(str) {
+  return /[\u3000-\u9FFF\uFF00-\uFFEF]/.test(str);
+}
+function onModeChange() {
+  var _document$querySelect;
+  const mode = ((_document$querySelect = document.querySelector('input[name="editMode"]:checked')) === null || _document$querySelect === void 0 ? void 0 : _document$querySelect.value) || 'general';
+  const faceNote = document.getElementById('faceModeNote');
+  const textureNote = document.getElementById('textureModeNote');
+  if (faceNote) faceNote.style.display = mode === 'face' ? 'flex' : 'none';
+  if (textureNote) textureNote.style.display = mode === 'texture' ? 'flex' : 'none';
+  // 顔モード時はフェザーを推奨値に
+  if (mode === 'face') {
+    const featherEl = document.getElementById('feather');
+    const fvEl = document.getElementById('fv');
+    if (featherEl && parseInt(featherEl.value) < 8) {
+      featherEl.value = 10;
+      if (fvEl) fvEl.textContent = '10px';
+    }
+  }
+  // テクスチャモード時はフェザーを小さめに
+  if (mode === 'texture') {
+    const featherEl = document.getElementById('feather');
+    const fvEl = document.getElementById('fv');
+    if (featherEl && parseInt(featherEl.value) > 6) {
+      featherEl.value = 4;
+      if (fvEl) fvEl.textContent = '4px';
+    }
+  }
+}
+
+// ═══════════════════════════
+//  COLOR-TRANSFER INPAINTING (Canvas-only, AI不使用)
+//  インターシャニット等のグラフィック除去に特化
+//
+//  原理:
+//  ニットのグラフィック（白糸）と周囲（紺糸）は同じテクスチャ構造を持ち
+//  違うのは糸の色だけ。よってテクスチャ（高周波成分）をコピーする必要はなく
+//  「マスク内ピクセルの色を周囲の色に置き換えつつ、各ピクセルの相対的な
+//   明暗差（＝ニットの凹凸・編目の影）だけを保持する」ことが正解。
+// ═══════════════════════════
+function colorTransferInpaint(origB64, origMime, maskB64) {
+  return new Promise(resolve => {
+    const oImg = new Image(),
+      mImg = new Image();
+    let loaded = 0;
+    const onLoad = () => {
+      if (++loaded === 2) go();
+    };
+    oImg.onload = onLoad;
+    oImg.onerror = () => resolve(null);
+    mImg.onload = onLoad;
+    mImg.onerror = () => resolve(null);
+    oImg.src = 'data:' + origMime + ';base64,' + origB64;
+    mImg.src = 'data:image/png;base64,' + maskB64;
+    function go() {
+      const W = oImg.naturalWidth,
+        H = oImg.naturalHeight;
+
+      // ── 元画像 & マスク ──
+      const oc = document.createElement('canvas');
+      oc.width = W;
+      oc.height = H;
+      oc.getContext('2d').drawImage(oImg, 0, 0, W, H);
+      const od = oc.getContext('2d').getImageData(0, 0, W, H);
+      const mc = document.createElement('canvas');
+      mc.width = W;
+      mc.height = H;
+      mc.getContext('2d').drawImage(mImg, 0, 0, W, H);
+      const md = mc.getContext('2d').getImageData(0, 0, W, H);
+      const isMasked = i => md.data[i * 4] > 64;
+
+      // ── STEP 1: マスク境界の外側リング（3〜20px）でターゲット色統計を取得 ──
+      // 境界外周の「本物のネイビー」ピクセルだけをサンプリング
+      const RING_IN = 3; // マスク端から内側は使わない（境界ノイズ回避）
+      const RING_OUT = 24; // 外側24px以内
+
+      // まずマスクの各ピクセルについて「マスク外への最短距離」を計算（簡易版）
+      // → 境界直後3〜24px のピクセルをターゲットサンプルとして使う
+
+      // 外側リングサンプルを収集
+      let tR = 0,
+        tG = 0,
+        tB = 0,
+        tN = 0;
+      // 標準偏差も計算（テクスチャ強度推定用）
+      const borderSamples = [];
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          if (isMasked(y * W + x)) continue; // マスク内はスキップ
+          // 近傍にマスクピクセルがあるかチェック（簡易距離）
+          let nearMask = false;
+          let minDist = RING_OUT + 1;
+          outer: for (let dy = -RING_OUT; dy <= RING_OUT; dy++) {
+            for (let dx = -RING_OUT; dx <= RING_OUT; dx++) {
+              const dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist > RING_OUT) continue;
+              const nx = x + dx,
+                ny = y + dy;
+              if (nx < 0 || nx >= W || ny < 0 || ny >= H) continue;
+              if (isMasked(ny * W + nx)) {
+                if (dist < minDist) minDist = dist;
+                if (dist <= RING_OUT) {
+                  nearMask = true;
+                }
+              }
+            }
+          }
+          if (!nearMask || minDist < RING_IN) continue;
+          const i4 = (y * W + x) * 4;
+          tR += od.data[i4];
+          tG += od.data[i4 + 1];
+          tB += od.data[i4 + 2];
+          tN++;
+          borderSamples.push([od.data[i4], od.data[i4 + 1], od.data[i4 + 2]]);
+        }
+      }
+      if (tN === 0) {
+        resolve(null);
+        return;
+      }
+
+      // ターゲット平均色（＝周囲ネイビーの平均）
+      const tMeanR = tR / tN,
+        tMeanG = tG / tN,
+        tMeanB = tB / tN;
+
+      // ターゲットの標準偏差（テクスチャ強度）
+      let tVarR = 0,
+        tVarG = 0,
+        tVarB = 0;
+      for (const [r, g, b] of borderSamples) {
+        tVarR += (r - tMeanR) ** 2;
+        tVarG += (g - tMeanG) ** 2;
+        tVarB += (b - tMeanB) ** 2;
+      }
+      const tStdR = Math.sqrt(tVarR / tN) || 1;
+      const tStdG = Math.sqrt(tVarG / tN) || 1;
+      const tStdB = Math.sqrt(tVarB / tN) || 1;
+
+      // ── STEP 2: マスク内のソース色統計を取得 ──
+      let sR = 0,
+        sG = 0,
+        sB = 0,
+        sN = 0;
+      const maskPixels = [];
+      for (let i = 0; i < W * H; i++) {
+        if (!isMasked(i)) continue;
+        const i4 = i * 4;
+        sR += od.data[i4];
+        sG += od.data[i4 + 1];
+        sB += od.data[i4 + 2];
+        sN++;
+        maskPixels.push(i);
+      }
+      if (sN === 0) {
+        resolve(null);
+        return;
+      }
+      const sMeanR = sR / sN,
+        sMeanG = sG / sN,
+        sMeanB = sB / sN;
+      let sVarR = 0,
+        sVarG = 0,
+        sVarB = 0;
+      for (const i of maskPixels) {
+        const i4 = i * 4;
+        sVarR += (od.data[i4] - sMeanR) ** 2;
+        sVarG += (od.data[i4 + 1] - sMeanG) ** 2;
+        sVarB += (od.data[i4 + 2] - sMeanB) ** 2;
+      }
+      const sStdR = Math.sqrt(sVarR / sN) || 1;
+      const sStdG = Math.sqrt(sVarG / sN) || 1;
+      const sStdB = Math.sqrt(sVarB / sN) || 1;
+
+      // ── STEP 3: 色転送（Color Transfer）+ テクスチャ保持 ──
+      // 各マスクピクセルについて:
+      //   new_val = tMean + (src_val - sMean) * (tStd / sStd)
+      // これにより: 平均色=ターゲット色、分散(テクスチャ振幅)=ターゲット相当
+      // ニットの凹凸・編目の影は (src_val - sMean) として保持される
+
+      const outData = new Uint8ClampedArray(od.data);
+      for (const i of maskPixels) {
+        const i4 = i * 4;
+        const pr = od.data[i4],
+          pg = od.data[i4 + 1],
+          pb = od.data[i4 + 2];
+        const newR = tMeanR + (pr - sMeanR) * (tStdR / sStdR);
+        const newG = tMeanG + (pg - sMeanG) * (tStdG / sStdG);
+        const newB = tMeanB + (pb - sMeanB) * (tStdB / sStdB);
+        outData[i4] = Math.max(0, Math.min(255, Math.round(newR)));
+        outData[i4 + 1] = Math.max(0, Math.min(255, Math.round(newG)));
+        outData[i4 + 2] = Math.max(0, Math.min(255, Math.round(newB)));
+      }
+
+      // ── STEP 4: マスク境界をフェザーブレンド（滑らかなエッジ） ──
+      // マスク端3〜6px は元画像と線形ブレンド
+      const FEATHER = 6;
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          const i = y * W + x;
+          if (!isMasked(i)) continue;
+          const maskV = md.data[i * 4] / 255;
+          if (maskV >= 0.98) continue; // 完全マスク内はそのまま
+          // エッジ（フェザー領域）: 元画像とブレンド
+          const blend = Math.min(1, maskV * (255 / 200));
+          const i4 = i * 4;
+          outData[i4] = Math.round(od.data[i4] * (1 - blend) + outData[i4] * blend);
+          outData[i4 + 1] = Math.round(od.data[i4 + 1] * (1 - blend) + outData[i4 + 1] * blend);
+          outData[i4 + 2] = Math.round(od.data[i4 + 2] * (1 - blend) + outData[i4 + 2] * blend);
+        }
+      }
+
+      // ── STEP 5: 出力 ──
+      const fc = document.createElement('canvas');
+      fc.width = W;
+      fc.height = H;
+      const out = new ImageData(outData, W, H);
+      fc.getContext('2d').putImageData(out, 0, 0);
+      resolve(fc.toDataURL('image/png').split(',')[1]);
+    }
+  });
+}
+
+// ═══════════════════════════
+//  MASK EROSION
+//  マスクを指定ピクセル数だけ内側に縮小
+//  APIに送るマスクの境界を削って、AIが境界ピクセルを生成しないようにする
+//  境界はcompositeImagesのスムーズブレンドが担当する
+// ═══════════════════════════
+function erodeMask(maskB64, radius) {
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => {
+      const W = img.naturalWidth,
+        H = img.naturalHeight;
+      const cv = document.createElement('canvas');
+      cv.width = W;
+      cv.height = H;
+      const cx = cv.getContext('2d');
+      cx.drawImage(img, 0, 0, W, H);
+      const src = cx.getImageData(0, 0, W, H);
+      const out = new ImageData(W, H);
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          const i = (y * W + x) * 4;
+          if (src.data[i] < 128) {
+            // 元々マスク外 → そのまま黒
+            out.data[i] = out.data[i + 1] = out.data[i + 2] = 0;
+            out.data[i + 3] = 255;
+            continue;
+          }
+          // マスク内ピクセル: radius内に非マスクピクセルがあれば削除
+          let erode = false;
+          outer: for (let dy = -radius; dy <= radius; dy++) {
+            for (let dx = -radius; dx <= radius; dx++) {
+              if (dx * dx + dy * dy > radius * radius) continue;
+              const nx = x + dx,
+                ny = y + dy;
+              if (nx < 0 || nx >= W || ny < 0 || ny >= H) {
+                erode = true;
+                break outer;
+              }
+              if (src.data[(ny * W + nx) * 4] < 128) {
+                erode = true;
+                break outer;
+              }
+            }
+          }
+          const v = erode ? 0 : 255;
+          out.data[i] = out.data[i + 1] = out.data[i + 2] = v;
+          out.data[i + 3] = 255;
+        }
+      }
+      cx.putImageData(out, 0, 0);
+      resolve(cv.toDataURL('image/png').split(',')[1]);
+    };
+    img.onerror = () => resolve(null);
+    img.src = 'data:image/png;base64,' + maskB64;
+  });
+}
+async function translateToEnglish(key, model, jpText, comment) {
+  var _data$candidates2;
+  const instr = "You are an expert prompt engineer for AI image inpainting tools.\n" + "Translate the following Japanese instruction into a precise English inpainting prompt.\n" + "Rules:\n" + "- Describe ONLY what should change inside the masked region\n" + "- Be specific about colors, materials, textures, and style\n" + "- Do NOT add instructions about areas outside the mask\n" + "- Output ONLY the English prompt, no explanation\n\n" + "Japanese instruction: \"".concat(jpText, "\"") + (comment ? "\nAdditional note: \"".concat(comment, "\"") : '');
+  const res = await fetch("https://generativelanguage.googleapis.com/v1/models/".concat(model, ":generateContent?key=").concat(key), {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      contents: [{
+        parts: [{
+          text: instr
+        }]
+      }]
+    })
+  });
+  const data = await res.json();
+  if (data.error) throw new Error('翻訳エラー: ' + data.error.message);
+  return (((_data$candidates2 = data.candidates) === null || _data$candidates2 === void 0 || (_data$candidates2 = _data$candidates2[0]) === null || _data$candidates2 === void 0 || (_data$candidates2 = _data$candidates2.content) === null || _data$candidates2 === void 0 || (_data$candidates2 = _data$candidates2.parts) === null || _data$candidates2 === void 0 || (_data$candidates2 = _data$candidates2.find(p => p.text)) === null || _data$candidates2 === void 0 ? void 0 : _data$candidates2.text) || jpText).trim();
+}
+
+// ═══════════════════════════
+//  EXECUTE
+// ═══════════════════════════
+async function execute() {
+  const key = document.getElementById('apiKey').value.trim();
+  if (!key) {
+    showErr('APIキーを入力してください。');
+    return;
+  }
+  if (!origImg) {
+    showErr('画像をアップロードしてください。');
+    return;
+  }
+  if (!hasMask()) {
+    showErr('修正したい箇所を赤くペイントしてください。');
+    return;
+  }
+  const promptRaw = document.getElementById('prompt').value.trim();
+  if (!promptRaw) {
+    showErr('修正プロンプトを入力してください。');
+    return;
+  }
+  setOv(true, 'AIが画像を編集中...', '通常20〜40秒かかります');
+  hideErr();
+  resetResult();
+  try {
+    var _gpTextEl$textContent, _document$querySelect2, _document$querySelect3, _document$getElementB, _data$candidates3, _cand$content;
+    const mb64 = getMaskB64();
+    maskB64Saved = mb64;
+    const model = document.getElementById('modelSel').value;
+    const cmt = document.getElementById('comment').value.trim();
+
+    // ── Step 1: 高品質プロンプト生成 ──
+    // genPromptと同等の処理を自動実行する。生成済みがあればそれを優先。
+    // 生成プロンプトはテンプレートに埋め込まず「そのまま」最終プロンプトとして使う。
+    // (genPromptの出力 = 完成した指示文。テンプレートに埋めると薄くなり精度が落ちる)
+
+    let finalPrompt = '';
+    let promptNote = '';
+    const gpBox = document.getElementById('gpBox');
+    const gpTextEl = document.getElementById('gpText');
+    const gpTextContent = gpTextEl === null || gpTextEl === void 0 || (_gpTextEl$textContent = gpTextEl.textContent) === null || _gpTextEl$textContent === void 0 ? void 0 : _gpTextEl$textContent.trim();
+    const editMode0 = ((_document$querySelect2 = document.querySelector('input[name="editMode"]:checked')) === null || _document$querySelect2 === void 0 ? void 0 : _document$querySelect2.value) || 'general';
+    if (editMode0 === 'face') {
+      const userNote = document.getElementById('comment').value.trim();
+      finalPrompt = "The first image shows the reference person whose face and hair must be used. " + "The second image shows the target photo where the face/hair in the red-highlighted region must be replaced. " + "".concat(promptRaw ? promptRaw + '. ' : '').concat(userNote ? userNote + '. ' : '') + "Task: Replace the face and hair in the red region of the second image with the face and hair from the first image. " + "Match the first person's exact facial features, eye shape, nose, mouth, skin tone, hair color, hair style, and hair texture. " + "Adapt lighting, shadow, and color temperature to match the second image's studio conditions. " + "Fit the face naturally to the original head position and scale. " + "Blend edges seamlessly — no hard lines, no artifacts. " + "Keep everything outside the red region in the second image completely unchanged — body, clothing, background, pose must be pixel-perfect identical.";
+      promptNote = '【顔モード: 参照画像先頭送信方式】\n' + finalPrompt;
+      if (gpTextEl) gpTextEl.textContent = finalPrompt;
+      if (gpBox) gpBox.style.display = 'block';
+    } else if (gpBox && gpBox.style.display !== 'none' && gpTextContent) {
+      // ① 生成済みプロンプトをそのまま使用
+      finalPrompt = gpTextContent;
+      promptNote = '【生成済みプロンプト使用】\n' + finalPrompt;
+    } else {
+      // ③ テクスチャ・衣装・通常モード: 自動生成
+      setOv(true, '最適なプロンプトを生成中...', '参照画像・素材・テクスチャを分析しています');
+      const c = document.getElementById('comment').value.trim();
+      const modeContext = {
+        texture: 'This is a fashion photo inpainting task to remove a knit graphic and restore clean fabric.',
+        outfit: 'This is a garment modification task in a fashion photo.',
+        general: 'This is an image inpainting task.'
+      }[editMode0] || '';
+      const instrParts = [{
+        text: "You are an expert image editing prompt engineer for Gemini Nano Banana 2 (an image inpainting model).\n" + "".concat(modeContext, "\n") + "Generate a single, detailed English inpainting prompt based on the user instruction below.\n\n" + "CRITICAL REQUIREMENTS for the prompt:\n" + "- Describe precisely what the FINAL STATE of the edited area should look like\n" + "- Specify fabric/material texture, surface quality, color, and how lighting falls on it\n" + "- Include: \"The edit must blend seamlessly with adjacent areas — matching texture grain, surface sheen, and lighting gradients exactly\"\n" + "- Include: \"The boundary between edited and unedited areas must be invisible\"\n" + "- Include: \"Everything outside the edit region must remain pixel-perfect identical to the original\"\n" + "- Write in positive terms (describe what it should LOOK LIKE, not what to remove)\n" + "- Be specific about the garment type, fabric texture, and color values\n" + "Output ONLY the prompt text, no explanation, no prefix.\n\n" + "User instruction: \"".concat(promptRaw, "\"") + (c ? "\nAdditional context: \"".concat(c, "\"") : '')
+      }];
+      if (refB64) instrParts.push({
+        inline_data: {
+          mime_type: 'image/jpeg',
+          data: refB64
+        }
+      });
+      const promptGenModel = 'gemini-2.5-flash';
+      try {
+        var _genData$candidates;
+        const genRes = await fetch("https://generativelanguage.googleapis.com/v1/models/".concat(promptGenModel, ":generateContent?key=").concat(key), {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            contents: [{
+              parts: instrParts
+            }]
+          })
+        });
+        const genData = await genRes.json();
+        if (genData.error) throw new Error(genData.error.message);
+        finalPrompt = ((_genData$candidates = genData.candidates) === null || _genData$candidates === void 0 || (_genData$candidates = _genData$candidates[0]) === null || _genData$candidates === void 0 || (_genData$candidates = _genData$candidates.content) === null || _genData$candidates === void 0 || (_genData$candidates = _genData$candidates.parts) === null || _genData$candidates === void 0 || (_genData$candidates = _genData$candidates.find(p => p.text)) === null || _genData$candidates === void 0 || (_genData$candidates = _genData$candidates.text) === null || _genData$candidates === void 0 ? void 0 : _genData$candidates.trim()) || promptRaw;
+        promptNote = '【自動生成プロンプト】\n' + finalPrompt;
+        if (gpTextEl) gpTextEl.textContent = finalPrompt;
+        if (gpBox) gpBox.style.display = 'block';
+      } catch (e) {
+        try {
+          var _genData2$candidates;
+          const genRes2 = await fetch("https://generativelanguage.googleapis.com/v1/models/".concat(model, ":generateContent?key=").concat(key), {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              contents: [{
+                parts: instrParts
+              }]
+            })
+          });
+          const genData2 = await genRes2.json();
+          if (genData2.error) throw new Error(genData2.error.message);
+          finalPrompt = ((_genData2$candidates = genData2.candidates) === null || _genData2$candidates === void 0 || (_genData2$candidates = _genData2$candidates[0]) === null || _genData2$candidates === void 0 || (_genData2$candidates = _genData2$candidates.content) === null || _genData2$candidates === void 0 || (_genData2$candidates = _genData2$candidates.parts) === null || _genData2$candidates === void 0 || (_genData2$candidates = _genData2$candidates.find(p => p.text)) === null || _genData2$candidates === void 0 || (_genData2$candidates = _genData2$candidates.text) === null || _genData2$candidates === void 0 ? void 0 : _genData2$candidates.trim()) || promptRaw;
+          promptNote = '【自動生成プロンプト（フォールバック）】\n' + finalPrompt;
+          if (gpTextEl) gpTextEl.textContent = finalPrompt;
+          if (gpBox) gpBox.style.display = 'block';
+        } catch (e2) {
+          finalPrompt = promptRaw;
+          promptNote = '⚠️ プロンプト生成スキップ: ' + e2.message;
+        }
+      }
+    }
+    showDebug(promptNote);
+
+    // ── Step 2: 送信データ構築 ──
+    // 元画像はフル解像度で送信（縮小するとテクスチャ情報が失われる）
+    // マスクも同解像度で送信
+    const cleanOrigB64 = origB64; // 縮小しない
+    const cleanMaskB64 = mb64; // 縮小しない
+    // 赤オーバーレイも念のため構築（使用はしない）
+    const doodleB64 = await buildDoodleImage(origB64, mb64, origMime);
+    const sendDoodleB64 = await resizeImageForAPI(doodleB64, 'image/png', 1536);
+    let parts;
+    let requestBodyOverride = null;
+    const editMode = ((_document$querySelect3 = document.querySelector('input[name="editMode"]:checked')) === null || _document$querySelect3 === void 0 ? void 0 : _document$querySelect3.value) || 'general';
+    if (editMode === 'face' && refB64) {
+      // 顔モード専用送信方式:
+      // 参照顔を0番目・doodleを1番目に配置
+      // toolConfig:NONEでネイティブツールを無効化 → モデルが2枚を見て創造的に顔置換
+      // ネイティブツールはinput:0/mask:1の固定仕様で参照画像を扱えないため、あえて無効化
+      const refSendB64 = await resizeImageForAPI(refB64, 'image/jpeg', 1024);
+      const faceDoodleB64 = await resizeImageForAPI(doodleB64, 'image/png', 1536);
+      parts = [{
+        text: finalPrompt
+      }, {
+        inline_data: {
+          mime_type: 'image/jpeg',
+          data: refSendB64
+        }
+      }, {
+        inline_data: {
+          mime_type: 'image/png',
+          data: faceDoodleB64
+        }
+      }];
+      requestBodyOverride = {
+        contents: [{
+          parts
+        }],
+        generationConfig: {
+          responseModalities: ['TEXT', 'IMAGE']
+        },
+        toolConfig: {
+          functionCallingConfig: {
+            mode: 'NONE'
+          }
+        }
+      };
+    } else {
+      parts = [{
+        text: finalPrompt
+      }, {
+        inline_data: {
+          mime_type: 'image/png',
+          data: cleanOrigB64
+        }
+      }, {
+        inline_data: {
+          mime_type: 'image/png',
+          data: cleanMaskB64
+        }
+      }];
+      if (refB64) {
+        const refSendB64 = await resizeImageForAPI(refB64, 'image/jpeg', 512);
+        parts.push({
+          inline_data: {
+            mime_type: 'image/jpeg',
+            data: refSendB64
+          }
+        });
+      }
+    }
+    const requestBody = requestBodyOverride || {
+      contents: [{
+        parts
+      }],
+      generationConfig: {
+        responseModalities: ['TEXT', 'IMAGE']
+      }
+    };
+    setOv(true, 'APIリクエスト送信中...', '画像を処理しています');
+    const res = await fetch("https://generativelanguage.googleapis.com/v1/models/".concat(model, ":generateContent?key=").concat(key), {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(requestBody)
+    });
+    const rawText = await res.text();
+    // Strip base64 image data so the debug output is readable
+    const debugSafe = rawText.replace(/"data":"[A-Za-z0-9+/=]{40,}"/g, '"data":"[IMAGE_DATA]"');
+
+    // Append API response to debug panel (preserve translated prompt if shown)
+    const existingDbg = ((_document$getElementB = document.getElementById('dbgTxt')) === null || _document$getElementB === void 0 ? void 0 : _document$getElementB.textContent) || '';
+    showDebug((existingDbg ? existingDbg + '\n\n【APIレスポンス】\n' : '') + debugSafe);
+    let data;
+    try {
+      data = JSON.parse(rawText);
+    } catch (e) {
+      throw new Error('APIレスポンスのパース失敗:\n' + rawText.slice(0, 300));
+    }
+    if (data.error) throw new Error("APIエラー ".concat(data.error.code, ": ").concat(data.error.message));
+    const cand = (_data$candidates3 = data.candidates) === null || _data$candidates3 === void 0 ? void 0 : _data$candidates3[0];
+    if (!cand) {
+      var _data$promptFeedback, _data$promptFeedback2;
+      const block = ((_data$promptFeedback = data.promptFeedback) === null || _data$promptFeedback === void 0 ? void 0 : _data$promptFeedback.blockReason) || '';
+      const blockMsg = ((_data$promptFeedback2 = data.promptFeedback) === null || _data$promptFeedback2 === void 0 ? void 0 : _data$promptFeedback2.blockReasonMessage) || '';
+      throw new Error('APIからの応答が空です。\n' + (block ? "ブロック理由: ".concat(block, " ").concat(blockMsg, "\n") : '') + '↓下の「APIデバッグ情報」を開いて内容をコピーしてください');
+    }
+    let aiB64 = null,
+      aiMime = 'image/png';
+    const allParts = ((_cand$content = cand.content) === null || _cand$content === void 0 ? void 0 : _cand$content.parts) || [];
+    for (const part of allParts) {
+      if (part.thought) continue;
+      // Handle both snake_case (inline_data) and camelCase (inlineData) responses
+      const idata = part.inline_data || part.inlineData;
+      const imime = (idata === null || idata === void 0 ? void 0 : idata.mime_type) || (idata === null || idata === void 0 ? void 0 : idata.mimeType);
+      if (imime !== null && imime !== void 0 && imime.startsWith('image/')) {
+        aiB64 = idata.data;
+        aiMime = imime;
+        break;
+      }
+    }
+    if (!aiB64) {
+      const modelTxt = allParts.filter(p => !p.thought && p.text).map(p => p.text).join(' ').slice(0, 400);
+      const reason = cand.finishReason || '';
+      const blocked = (cand.safetyRatings || []).filter(r => r.blocked).map(r => r.category).join(', ');
+      throw new Error("画像が返されませんでした（終了理由: ".concat(reason, "）\n") + (blocked ? "安全フィルタ: ".concat(blocked, "\n") : '') + (modelTxt ? "モデル応答: ".concat(modelTxt, "\n") : '') + "\n↓「APIデバッグ情報」を開いて内容を教えてください");
+    }
+    resRaw = aiB64;
+    const doComp = document.getElementById('composite').checked;
+    resB64 = doComp ? await compositeImages(origB64, aiB64, mb64, origMime) : aiB64;
+    showResult(resB64);
+    setOv(false);
+  } catch (e) {
+    setOv(false);
+    showErr(e.message);
+  }
+}
+
+// ═══════════════════════════
+//  RESIZE IMAGE FOR API
+//  Reduces image to max dimension to avoid token limits
+// ═══════════════════════════
+function resizeImageForAPI(b64, mime, maxPx) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      let W = img.naturalWidth,
+        H = img.naturalHeight;
+      if (W <= maxPx && H <= maxPx) {
+        resolve(b64);
+        return;
+      }
+      const scale = maxPx / Math.max(W, H);
+      W = Math.round(W * scale);
+      H = Math.round(H * scale);
+      const cv = document.createElement('canvas');
+      cv.width = W;
+      cv.height = H;
+      cv.getContext('2d').drawImage(img, 0, 0, W, H);
+      const out = mime === 'image/jpeg' ? 'image/jpeg' : 'image/png';
+      resolve(cv.toDataURL(out, 0.92).split(',')[1]);
+    };
+    img.onerror = reject;
+    img.src = 'data:' + mime + ';base64,' + b64;
+  });
+}
+
+// ═══════════════════════════
+//  BUILD DOODLE IMAGE
+//  Composites red mask overlay onto original image for API submission
+//  (More reliable than sending separate mask file)
+// ═══════════════════════════
+function buildDoodleImage(oB64, mB64, mime) {
+  return new Promise((resolve, reject) => {
+    const oImg = new Image(),
+      mImg = new Image();
+    let loaded = 0;
+    const onLoad = () => {
+      if (++loaded === 2) go();
+    };
+    oImg.onload = onLoad;
+    oImg.onerror = reject;
+    mImg.onload = onLoad;
+    mImg.onerror = reject;
+    oImg.src = 'data:' + mime + ';base64,' + oB64;
+    mImg.src = 'data:image/png;base64,' + mB64;
+    function go() {
+      const W = oImg.naturalWidth,
+        H = oImg.naturalHeight;
+      const cv = document.createElement('canvas');
+      cv.width = W;
+      cv.height = H;
+      const cx = cv.getContext('2d');
+      // Draw original
+      cx.drawImage(oImg, 0, 0, W, H);
+      // Get mask pixels to find where mask is active
+      const tmpCv = document.createElement('canvas');
+      tmpCv.width = W;
+      tmpCv.height = H;
+      const tmpCx = tmpCv.getContext('2d');
+      tmpCx.drawImage(mImg, 0, 0, W, H);
+      const mData = tmpCx.getImageData(0, 0, W, H);
+      // Draw a semi-transparent red overlay only on masked pixels
+      cx.save();
+      cx.globalAlpha = 0.55;
+      cx.fillStyle = 'rgba(220, 38, 38, 1)';
+      // Use per-pixel approach via ImageData for precision
+      const overlayData = cx.getImageData(0, 0, W, H);
+      for (let i = 0; i < mData.data.length; i += 4) {
+        if (mData.data[i] > 16 || mData.data[i + 3] > 16) {
+          // Blend red on top of original pixel
+          const a = 0.55;
+          overlayData.data[i] = Math.round(overlayData.data[i] * (1 - a) + 220 * a);
+          overlayData.data[i + 1] = Math.round(overlayData.data[i + 1] * (1 - a) + 38 * a);
+          overlayData.data[i + 2] = Math.round(overlayData.data[i + 2] * (1 - a) + 38 * a);
+          overlayData.data[i + 3] = 255;
+        }
+      }
+      cx.putImageData(overlayData, 0, 0);
+      cx.restore();
+      resolve(cv.toDataURL('image/png').split(',')[1]);
+    }
+  });
+}
+
+// ═══════════════════════════
+//  COMPOSITE (protect non-mask area) with smooth edge blending
+//  マスク境界をガウシアンで拡張してシームレスブレンドを実現
+// ═══════════════════════════
+function compositeImages(oB, aB, mB, mime) {
+  return new Promise((resolve, reject) => {
+    const oI = new Image(),
+      aI = new Image(),
+      mI = new Image();
+    let n = 0;
+    const onLoad = () => {
+      if (++n === 3) go();
+    };
+    oI.onload = onLoad;
+    oI.onerror = reject;
+    aI.onload = onLoad;
+    aI.onerror = reject;
+    mI.onload = onLoad;
+    mI.onerror = reject;
+    oI.src = 'data:' + mime + ';base64,' + oB;
+    aI.src = 'data:image/png;base64,' + aB;
+    mI.src = 'data:image/png;base64,' + mB;
+    function go() {
+      const W = oI.naturalWidth,
+        H = oI.naturalHeight;
+      const cv = document.createElement('canvas');
+      cv.width = W;
+      cv.height = H;
+      const cx = cv.getContext('2d');
+      cx.drawImage(oI, 0, 0, W, H);
+      const od = cx.getImageData(0, 0, W, H);
+      cx.clearRect(0, 0, W, H);
+      cx.drawImage(aI, 0, 0, W, H);
+      const ad = cx.getImageData(0, 0, W, H);
+
+      // マスクを一旦取得し、境界をガウシアンで拡張してブレンドエッジを滑らかにする
+      cx.clearRect(0, 0, W, H);
+      cx.drawImage(mI, 0, 0, W, H);
+      const rawMd = cx.getImageData(0, 0, W, H);
+
+      // マスクを独立Canvasでぼかす（境界フェザー拡張: 合成時の追加ぼかし）
+      const blurCanvas = document.createElement('canvas');
+      blurCanvas.width = W;
+      blurCanvas.height = H;
+      const blurCtx = blurCanvas.getContext('2d');
+      blurCtx.filter = 'blur(6px)'; // 合成時の追加スムーズ処理
+      blurCtx.drawImage(mI, 0, 0, W, H);
+      blurCtx.filter = 'none';
+      const md = blurCtx.getImageData(0, 0, W, H);
+
+      // ラプラシアンピラミッドブレンドの簡易版:
+      // マスク中心部はAI生成画像を使い、境界帯(~12px)は元画像とグラデーションブレンド
+      const out = new ImageData(W, H);
+      for (let i = 0; i < od.data.length; i += 4) {
+        // ぼかしたマスク値（0〜1）でブレンド比率を決定
+        const t = Math.min(1, Math.max(0, md.data[i] / 255));
+        // イージング: linear より smooth step の方が境界が自然
+        const s = t * t * (3 - 2 * t); // smoothstep
+        out.data[i] = Math.round(od.data[i] * (1 - s) + ad.data[i] * s);
+        out.data[i + 1] = Math.round(od.data[i + 1] * (1 - s) + ad.data[i + 1] * s);
+        out.data[i + 2] = Math.round(od.data[i + 2] * (1 - s) + ad.data[i + 2] * s);
+        out.data[i + 3] = 255;
+      }
+      cx.putImageData(out, 0, 0);
+      resolve(cv.toDataURL('image/png').split(',')[1]);
+    }
+  });
+}
+
+// ═══════════════════════════
+//  RESULT PANEL
+// ═══════════════════════════
+function showResult(b64) {
+  const panel = document.getElementById('result-panel');
+  panel.style.display = 'flex';
+  document.getElementById('resultImg').src = 'data:image/png;base64,' + b64;
+  document.getElementById('rInfo').textContent = "".concat(origImg.naturalWidth, " × ").concat(origImg.naturalHeight, "px | PNG");
+}
+function switchView(v) {
+  ['vr', 'vo', 'vm'].forEach(id => document.getElementById(id).classList.remove('on'));
+  document.getElementById(v === 'result' ? 'vr' : v === 'original' ? 'vo' : 'vm').classList.add('on');
+  const img = document.getElementById('resultImg');
+  if (v === 'result' && resB64) img.src = 'data:image/png;base64,' + resB64;
+  if (v === 'original' && origB64) img.src = 'data:' + origMime + ';base64,' + origB64;
+  if (v === 'mask' && maskB64Saved) img.src = 'data:image/png;base64,' + maskB64Saved;
+}
+function setDlRes(r) {
+  dlRes = r;
+  ['1k', '2k', '4k'].forEach(k => {
+    document.getElementById('rs' + k).classList.toggle('on', k === r);
+  });
+}
+function dlResult() {
+  if (!resB64) return;
+  const resMap = {
+    '1k': 1024,
+    '2k': 2048,
+    '4k': 4096
+  };
+  const maxPx = resMap[dlRes] || 1024;
+
+  // Scale to target resolution
+  const img = new Image();
+  img.onload = () => {
+    const W = img.naturalWidth,
+      H = img.naturalHeight;
+    let dW = W,
+      dH = H;
+    if (W > maxPx || H > maxPx) {
+      const scale = maxPx / Math.max(W, H);
+      dW = Math.round(W * scale);
+      dH = Math.round(H * scale);
+    } else if (Math.max(W, H) < maxPx) {
+      // Upscale if smaller than target
+      const scale = maxPx / Math.max(W, H);
+      dW = Math.round(W * scale);
+      dH = Math.round(H * scale);
+    }
+    const cv = document.createElement('canvas');
+    cv.width = dW;
+    cv.height = dH;
+    cv.getContext('2d').drawImage(img, 0, 0, dW, dH);
+    const a = document.createElement('a');
+    a.href = cv.toDataURL('image/png');
+    a.download = origName + '_ai_mask_paint_' + dlRes + '.png';
+    a.click();
+  };
+  img.src = 'data:image/png;base64,' + resB64;
+}
+function dlMask() {
+  if (!origImg) {
+    alert('画像をアップロードしてください。');
+    return;
+  }
+  // マスク未描画の場合は真っ黒（全保持）マスクをダウンロード
+  let b64;
+  if (!hasMask()) {
+    const W = mCvs ? mCvs.width : origImg.naturalWidth;
+    const H = mCvs ? mCvs.height : origImg.naturalHeight;
+    const cv = document.createElement('canvas');
+    cv.width = W;
+    cv.height = H;
+    const cx = cv.getContext('2d');
+    cx.fillStyle = '#000';
+    cx.fillRect(0, 0, W, H);
+    b64 = cv.toDataURL('image/png').split(',')[1];
+  } else {
+    b64 = getMaskB64();
+  }
+  const a = document.createElement('a');
+  a.href = 'data:image/png;base64,' + b64;
+  a.download = (origName || 'image') + '_mask.png';
+  a.click();
+}
+function useAsBase() {
+  if (!resB64) return;
+  const img = new Image();
+  img.onload = () => {
+    origImg = img;
+    origB64 = resB64;
+    origMime = 'image/png';
+    initCanvas();
+    resetResult();
+    fitView();
+  };
+  img.src = 'data:image/png;base64,' + resB64;
+}
+function resetResult() {
+  resB64 = null;
+  resRaw = null;
+  document.getElementById('result-panel').style.display = 'none';
+}
+
+// ═══════════════════════════
+//  UI HELPERS
+// ═══════════════════════════
+function setOv(show, t = '', s = '') {
+  document.getElementById('ov').classList.toggle('on', show);
+  if (show) {
+    document.getElementById('ovT').textContent = t;
+    document.getElementById('ovS').textContent = s;
+    document.getElementById('execBtn').disabled = true;
+  } else {
+    document.getElementById('execBtn').disabled = false;
+  }
+}
+function showErr(msg) {
+  const b = document.getElementById('errBox');
+  b.style.display = 'block';
+  document.getElementById('errTxt').textContent = msg;
+  b.scrollIntoView({
+    behavior: 'smooth',
+    block: 'nearest'
+  });
+}
+function showDebug(info) {
+  const panel = document.getElementById('dbgPanel');
+  const txt = document.getElementById('dbgTxt');
+  if (!panel || !txt) return;
+  panel.style.display = 'block';
+  txt.textContent = info;
+}
+function copyDebug() {
+  var _document$getElementB2;
+  const txt = ((_document$getElementB2 = document.getElementById('dbgTxt')) === null || _document$getElementB2 === void 0 ? void 0 : _document$getElementB2.textContent) || '';
+  navigator.clipboard.writeText(txt).then(() => {
+    const b = document.getElementById('dbgCopyBtn');
+    if (b) {
+      b.textContent = '✓ コピー済み';
+      setTimeout(() => b.textContent = 'コピー', 2000);
+    }
+  });
+}
+function hideErr() {
+  document.getElementById('errBox').style.display = 'none';
+  const p = document.getElementById('dbgPanel');
+  if (p) p.style.display = 'none';
+}
+
+// === RECEIVE API KEY FROM PARENT ===
+window.addEventListener('message', function (e) {
+  if (e.data && e.data.type === 'setApiKey' && e.data.key) {
+    var el = document.getElementById('apiKey');
+    if (el) {
+      el.value = e.data.key;
+    }
+    // Try to set any global apiKey variable
+    if (typeof window.apiKey !== 'undefined') window.apiKey = e.data.key;
+  }
+});
+if (window.parent !== window) {
+  window.parent.postMessage({
+    type: 'requestApiKey'
+  }, '*');
+}
+
+// ===== Azure: 同一オリジンのスタジオ共通APIキーを読み込む =====
+try {
+  if (!window.__dcKeyLoaded) {
+    window.__dcKeyLoaded = true;
+    var __k = localStorage.getItem('dc_gemini_apikey');
+    if (__k) window.postMessage({ type: 'setApiKey', key: __k }, window.location.origin);
+  }
+} catch (e) {}
+</script>
+</body>
+</html>

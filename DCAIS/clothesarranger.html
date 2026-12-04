@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-CLOTHES ARRANGER</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --white: #ffffff;
+  --off-white: #f2f2f2;
+  --light: #f2f2f2;
+  --border: #e0e0e0;
+  --border-dark: #c0c0c0;
+  --text-primary: #111111;
+  --text-secondary: #555555;
+  --text-muted: #999999;
+  --accent: #0a0a0a;
+  --accent-blue: #1a6cff;
+  --accent-blue-hover: #0050cc;
+  --panel-bg: #ffffff;
+  --sidebar-bg: #fafafa;
+  --step-active: #111111;
+  --step-done: #1a6cff;
+  --step-inactive: #cccccc;
+  --danger: #e53935;
+  --success: #43a047;
+  --flat-color: #1a6cff;
+  --torso-color: #7b3fbe;
+}
+
+body {
+  font-family: 'Noto Sans JP', 'Meiryo UI', 'Meiryo', sans-serif;
+  background: var(--off-white);
+  color: var(--text-primary);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  overflow: hidden;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+  height: 56px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  flex-shrink: 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  user-select: none;
+}
+
+.logo-icon {
+  width: 30px;
+  height: 30px;
+  background: var(--accent);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo-icon svg { width: 17px; height: 17px; }
+
+.logo-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+  margin: 0 10px;
+}
+
+.logo-sub {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.header-badge {
+  margin-left: 10px;
+  background: #f0f4ff;
+  border: 1px solid #c8d8ff;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 10px;
+  color: var(--accent-blue);
+  letter-spacing: 0.06em;
+  font-weight: 500;
+}
+
+.header-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.api-key-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--light);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 11px;
+}
+
+.api-key-wrap label {
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.api-key-wrap input {
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: var(--text-primary);
+  width: 220px;
+}
+
+.api-status {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--border-dark);
+  transition: background 0.3s;
+  flex-shrink: 0;
+}
+.api-status.ok { background: var(--success); }
+
+/* ===== MAIN LAYOUT ===== */
+main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  height: calc(100vh - 56px);
+  min-height: 0;
+}
+
+/* ===== LEFT SIDEBAR ===== */
+.sidebar {
+  width: 300px;
+  min-width: 280px;
+  background: var(--white);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+}
+
+.sidebar-scroll {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sidebar-section {
+  padding: 18px 18px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 13px;
+}
+
+.step-num {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  border: 1.5px solid var(--step-inactive);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--step-inactive);
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.step-num.active { border-color: var(--step-active); color: var(--step-active); }
+.step-num.done { border-color: var(--step-done); background: var(--step-done); color: #fff; }
+
+.step-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ===== UPLOAD AREA ===== */
+.upload-area {
+  border: 1.5px dashed var(--border-dark);
+  border-radius: 8px;
+  padding: 22px 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--off-white);
+  position: relative;
+  user-select: none;
+}
+
+.upload-area:hover, .upload-area.dragover {
+  border-color: var(--accent-blue);
+  background: #f0f5ff;
+}
+
+.upload-area input[type=file] { display: none; }
+
+.upload-placeholder { display: block; }
+.upload-icon {
+  width: 36px;
+  height: 36px;
+  margin: 0 auto 8px;
+  color: var(--text-muted);
+}
+
+.upload-text { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+.upload-text strong { color: var(--text-primary); }
+.upload-hint { font-size: 10px; color: var(--text-muted); margin-top: 5px; }
+
+.uploaded-preview {
+  display: none;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+}
+
+.uploaded-preview img {
+  width: 58px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.uploaded-info { flex: 1; min-width: 0; }
+.uploaded-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.uploaded-size { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+.remove-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 10px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.remove-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+/* ===== BG UPLOAD ===== */
+.bg-upload-area {
+  border: 1.5px dashed var(--border-dark);
+  border-radius: 8px;
+  padding: 12px 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--off-white);
+  position: relative;
+  user-select: none;
+}
+.bg-upload-area:hover, .bg-upload-area.dragover {
+  border-color: #e8a000;
+  background: #fffbf0;
+}
+.bg-upload-area input[type=file] { display: none; }
+
+.bg-placeholder { display: block; }
+.bg-placeholder .upload-icon { width: 28px; height: 28px; margin: 0 auto 6px; color: var(--text-muted); }
+.bg-placeholder .upload-text { font-size: 11px; color: var(--text-secondary); }
+.bg-placeholder .upload-hint { font-size: 10px; color: var(--text-muted); margin-top: 4px; }
+
+.bg-uploaded {
+  display: none;
+  gap: 9px;
+  align-items: center;
+  text-align: left;
+}
+.bg-uploaded img {
+  width: 52px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.bg-uploaded-info { flex: 1; min-width: 0; }
+.bg-uploaded-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bg-uploaded-size { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+.bg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 7px;
+  padding: 3px 8px;
+  background: #fff8e6;
+  border: 1px solid #f5c842;
+  border-radius: 4px;
+  font-size: 10px;
+  color: #a07000;
+  font-weight: 500;
+}
+
+/* ===== MODE SELECTION ===== */
+.mode-tabs {
+  display: flex;
+  gap: 7px;
+}
+
+.mode-tab {
+  flex: 1;
+  padding: 10px 6px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--off-white);
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+  letter-spacing: 0.02em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.mode-tab svg { width: 20px; height: 20px; opacity: 0.5; transition: opacity 0.15s; }
+
+.mode-tab:hover { border-color: var(--border-dark); background: var(--white); }
+
+.mode-tab.active-flat {
+  border-color: var(--flat-color);
+  background: #f0f4ff;
+  color: var(--flat-color);
+}
+.mode-tab.active-flat svg { opacity: 1; color: var(--flat-color); }
+
+.mode-tab.active-torso {
+  border-color: var(--torso-color);
+  background: #f8f0ff;
+  color: var(--torso-color);
+}
+.mode-tab.active-torso svg { opacity: 1; color: var(--torso-color); }
+
+.mode-desc {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 9px;
+  line-height: 1.6;
+  padding: 8px 10px;
+  background: var(--off-white);
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+/* ===== PROMPT ===== */
+.prompt-textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 9px 11px;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--text-primary);
+  background: var(--off-white);
+  resize: none;
+  outline: none;
+  line-height: 1.7;
+  transition: border-color 0.15s;
+  height: 76px;
+}
+.prompt-textarea:focus { border-color: var(--accent-blue); background: var(--white); }
+.prompt-hint { font-size: 10px; color: var(--text-muted); margin-top: 6px; line-height: 1.5; }
+
+/* ===== OUTPUT SETTINGS ===== */
+.setting-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 7px;
+}
+
+.ratio-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 13px;
+}
+
+.ratio-btn, .size-btn {
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--off-white);
+  cursor: pointer;
+  transition: all 0.12s;
+  letter-spacing: 0.02em;
+}
+
+.ratio-btn:hover, .size-btn:hover { border-color: var(--border-dark); background: var(--white); }
+.ratio-btn.selected, .size-btn.selected {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--white);
+}
+
+.size-grid { display: flex; gap: 5px; }
+
+/* ===== GENERATE BUTTON ===== */
+.gen-section {
+  padding: 14px 18px;
+  border-top: 1px solid var(--border);
+  background: var(--white);
+  flex-shrink: 0;
+}
+
+.gen-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--accent);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.gen-btn:hover:not(:disabled) { background: #333; }
+.gen-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.gen-btn svg { width: 15px; height: 15px; }
+
+.spinner-ring {
+  display: inline-block;
+  vertical-align: middle;
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+.gen-btn-content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ===== CANVAS / PREVIEW AREA ===== */
+.canvas-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--off-white);
+}
+
+.canvas-toolbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.toolbar-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mode-badge {
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mode-badge.flat { background: #e8f0ff; color: var(--flat-color); }
+.mode-badge.torso { background: #f3e8ff; color: var(--torso-color); }
+
+.toolbar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+
+.dl-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  background: var(--accent-blue);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.dl-btn:hover { background: var(--accent-blue-hover); }
+.dl-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.dl-btn svg { width: 13px; height: 13px; }
+
+/* ===== PREVIEW PANEL ===== */
+.preview-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.preview-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: auto;
+}
+
+.preview-empty {
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.preview-empty-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  opacity: 0.25;
+}
+
+.preview-empty-text {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.preview-empty-sub { font-size: 11px; opacity: 0.7; line-height: 1.6; }
+
+.preview-img-wrap {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: fadeInUp 0.4s ease forwards;
+  max-width: 100%;
+}
+
+.preview-img-wrap img {
+  max-width: 100%;
+  max-height: calc(100vh - 200px);
+  border-radius: 8px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+  object-fit: contain;
+  display: block;
+}
+
+.preview-meta {
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+/* ===== PROGRESS LOG ===== */
+.log-panel {
+  border-top: 1px solid var(--border);
+  background: var(--white);
+  padding: 10px 18px;
+  max-height: 110px;
+  overflow-y: auto;
+  flex-shrink: 0;
+  display: none;
+}
+
+.log-line {
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 2px 0;
+  line-height: 1.5;
+}
+.log-line.ok { color: var(--success); }
+.log-line.err { color: var(--danger); }
+.log-line.info { color: var(--text-secondary); }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--accent);
+  color: var(--white);
+  padding: 10px 22px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  z-index: 9999;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.toast.err { background: var(--danger); }
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #ddd; border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 20 20" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 6l3-3h6l3 3M4 6v10h12V6M4 6h12"/>
+        <path d="M8 10h4M10 8v4"/>
+      </svg>
+    </div>
+    AI-CLOTHES ARRANGER
+    <div class="logo-divider"></div>
+    <span class="logo-sub">DIGITALCLOTHING AI STUDIO</span>
+    <span class="header-badge">Gemini 3.1 Flash Image</span>
+    <span class="header-badge" style="background:#1d9b54;color:#fff" title="height確定修正版">v6 fix</span>
+  </div>
+
+  <div class="header-right">
+    <div class="api-key-wrap">
+      <label>Gemini API KEY</label>
+      <input type="password" id="apiKeyInput" placeholder="AIza..." autocomplete="off" spellcheck="false">
+      <div class="api-status" id="apiStatus"></div>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+
+  <div class="sidebar-scroll">
+
+    <!-- Step 1: Upload -->
+    <div class="sidebar-section">
+      <div class="step-header">
+        <div class="step-num active" id="step1num">1</div>
+        <span class="step-title">画像アップロード</span>
+      </div>
+
+      <div class="upload-area" id="uploadArea">
+        <input type="file" id="fileInput" accept="image/*">
+        <div class="upload-placeholder" id="uploadPlaceholder">
+          <div class="upload-icon">
+            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="6" width="28" height="24" rx="3"/>
+              <circle cx="13" cy="15" r="3"/>
+              <path d="M4 27l8-7 5 4 5-5 10 8"/>
+            </svg>
+          </div>
+          <div class="upload-text">
+            <strong>クリックまたはドラッグ&amp;ドロップ</strong><br>
+            モデル着用画像・衣服単品画像
+          </div>
+          <div class="upload-hint">JPG / PNG / WEBP 対応</div>
+        </div>
+
+        <div class="uploaded-preview" id="uploadedPreview">
+          <img id="thumbImg" src="" alt="">
+          <div class="uploaded-info">
+            <div class="uploaded-name" id="uploadedName">—</div>
+            <div class="uploaded-size" id="uploadedSize">—</div>
+          </div>
+          <button class="remove-btn" id="removeBtn">削除</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Mode -->
+    <div class="sidebar-section">
+      <div class="step-header">
+        <div class="step-num active" id="step2num">2</div>
+        <span class="step-title">生成タイプ</span>
+      </div>
+
+      <div class="mode-tabs">
+        <button class="mode-tab active-flat" id="tabFlat" data-mode="flat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="10" width="18" height="7" rx="2"/>
+            <path d="M7 10V8a3 3 0 0 1 5-2M17 10V8a3 3 0 0 0-5-2"/>
+          </svg>
+          平置き
+        </button>
+        <button class="mode-tab" id="tabTorso" data-mode="torso">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3c1.5 0 3 .8 3 2.5V8l3 2v8H6v-8l3-2V5.5C9 3.8 10.5 3 12 3z"/>
+            <path d="M9 18v2M15 18v2"/>
+          </svg>
+          トルソー
+        </button>
+      </div>
+
+      <div class="mode-desc" id="modeDesc">
+        白い床に平置きされた衣服を真上から撮影。EC掲載用のフラットレイ画像を生成します。
+      </div>
+    </div>
+
+    <!-- Step 3: Prompt -->
+    <div class="sidebar-section">
+      <div class="step-header">
+        <div class="step-num active" id="step3num">3</div>
+        <span class="step-title">追加プロンプト（任意）</span>
+      </div>
+      <textarea class="prompt-textarea" id="promptInput" placeholder="例：背景をグレーにする、斜め45度から撮影など"></textarea>
+      <div class="prompt-hint">※ プロンプトで「斜め」「背景色」などを指定した場合、そちらを優先します。</div>
+    </div>
+
+
+    <!-- Step 3-2: Background Image -->
+    <div class="sidebar-section">
+      <div class="step-header">
+        <div class="step-num active">3-2</div>
+        <span class="step-title">背景画像（任意）</span>
+      </div>
+
+      <div class="bg-upload-area" id="bgUploadArea">
+        <input type="file" id="bgFileInput" accept="image/*">
+
+        <div class="bg-placeholder" id="bgPlaceholder">
+          <div class="upload-icon">
+            <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="24" height="20" rx="3"/>
+              <circle cx="9" cy="11" r="2.5"/>
+              <path d="M2 20l7-6 4 4 4-4 9 6"/>
+            </svg>
+          </div>
+          <div class="upload-text"><strong>背景画像をアップロード</strong></div>
+          <div class="upload-hint">未設定の場合は白背景で生成</div>
+        </div>
+
+        <div class="bg-uploaded" id="bgUploaded">
+          <img id="bgThumb" src="" alt="">
+          <div class="bg-uploaded-info">
+            <div class="bg-uploaded-name" id="bgUploadedName">—</div>
+            <div class="bg-uploaded-size" id="bgUploadedSize">—</div>
+          </div>
+          <button class="remove-btn" id="bgRemoveBtn">削除</button>
+        </div>
+      </div>
+
+      <div class="bg-badge" id="bgBadge" style="display:none">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="1" width="10" height="10" rx="2"/><path d="M1 8l3-3 2 2 2-2 3 3"/></svg>
+        背景画像を使用して生成します
+      </div>
+
+      <div style="font-size:10px;color:var(--text-muted);margin-top:8px;line-height:1.5;">
+        ※ 背景画像が設定された場合、白背景指定より優先されます。
+      </div>
+    </div>
+
+    <!-- Step 4: Output Settings -->
+    <div class="sidebar-section">
+      <div class="step-header">
+        <div class="step-num active" id="step4num">4</div>
+        <span class="step-title">出力設定</span>
+      </div>
+
+      <div class="setting-label">アスペクト比</div>
+      <div class="ratio-grid">
+        <button class="ratio-btn selected" data-ratio="1:1">1:1</button>
+        <button class="ratio-btn" data-ratio="3:2">3:2 横</button>
+        <button class="ratio-btn" data-ratio="4:3">4:3 横</button>
+        <button class="ratio-btn" data-ratio="3:4">3:4 縦</button>
+        <button class="ratio-btn" data-ratio="2:3">2:3 縦</button>
+      </div>
+
+      <div class="setting-label">画像サイズ</div>
+      <div class="size-grid">
+        <button class="size-btn selected" data-size="1K">1K</button>
+        <button class="size-btn" data-size="2K">2K</button>
+        <button class="size-btn" data-size="4K">4K</button>
+      </div>
+    </div>
+
+  </div><!-- /.sidebar-scroll -->
+
+      <!-- Generate Button -->
+    <div class="gen-section">
+      <button class="gen-btn" id="genBtn" disabled>
+        <span class="gen-btn-content" id="genBtnContent">
+          <svg viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M10 3a7 7 0 100 14A7 7 0 0010 3zm-1 7V6.5a1 1 0 012 0V10h3.5a1 1 0 010 2H11v3.5a1 1 0 01-2 0V12H5.5a1 1 0 010-2H9z" clip-rule="evenodd"/>
+          </svg>
+          画像生成
+        </span>
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- ===== CANVAS AREA ===== -->
+  <div class="canvas-area">
+
+    <!-- Toolbar -->
+    <div class="canvas-toolbar">
+      <span class="toolbar-label">プレビュー</span>
+      <span class="mode-badge flat" id="modeBadge">平置き</span>
+      <span class="toolbar-label" id="settingsBadge" style="color:var(--text-muted)">1:1 · 1K</span>
+      <div class="toolbar-right">
+        <button class="dl-btn" id="dlBtn" disabled>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 2v8M5 7l3 3 3-3M2 13h12"/>
+          </svg>
+          ダウンロード
+        </button>
+      </div>
+    </div>
+
+    <!-- Preview Panel -->
+    <div class="preview-panel">
+      <div class="preview-body" id="previewBody">
+
+        <!-- Empty state -->
+        <div class="preview-empty" id="emptyState">
+          <div class="preview-empty-icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="8" y="8" width="48" height="48" rx="6"/>
+              <circle cx="24" cy="24" r="5"/>
+              <path d="M8 44l14-12 9 8 9-10 16 14"/>
+            </svg>
+          </div>
+          <div class="preview-empty-text">生成画像がここに表示されます</div>
+          <div class="preview-empty-sub">画像をアップロードして「画像生成」を押してください</div>
+        </div>
+
+        <!-- Result image -->
+        <div class="preview-img-wrap" id="previewImgWrap">
+          <img id="resultImg" src="" alt="生成画像">
+          <div class="preview-meta" id="previewMeta">—</div>
+        </div>
+
+      </div>
+
+      <!-- Progress Log -->
+      <div class="log-panel" id="logPanel"></div>
+    </div>
+
+  </div>
+
+</main>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Hidden canvas for resizing -->
+<canvas id="resizeCanvas" style="display:none"></canvas>
+
+<script>
+'use strict';
+
+// ─── Constants ───────────────────────────────────────────────────────────────
+const MODEL_IMAGE = 'gemini-3.1-flash-image';
+
+// TORSO reference image (base64, embedded)
+const TORSO_B64 = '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';
+
+// ─── State ────────────────────────────────────────────────────────────────────
+const state = {
+  imageFile: null,
+  imageBase64: null,
+  imageMime: null,
+  bgFile: null,
+  // background image
+  bgMime: null,
+  mode: 'flat',
+  // 'flat' | 'torso'
+  ratio: '1:1',
+  size: '1K',
+  generatedB64: null,
+  generating: false
+};
+
+// ─── Element refs ─────────────────────────────────────────────────────────────
+const apiKeyInput = document.getElementById('apiKeyInput');
+const apiStatus = document.getElementById('apiStatus');
+const uploadArea = document.getElementById('uploadArea');
+const fileInput = document.getElementById('fileInput');
+const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+const uploadedPreview = document.getElementById('uploadedPreview');
+const thumbImg = document.getElementById('thumbImg');
+const uploadedName = document.getElementById('uploadedName');
+const uploadedSize = document.getElementById('uploadedSize');
+const removeBtn = document.getElementById('removeBtn');
+const tabFlat = document.getElementById('tabFlat');
+const tabTorso = document.getElementById('tabTorso');
+const modeDesc = document.getElementById('modeDesc');
+const promptInput = document.getElementById('promptInput');
+const genBtn = document.getElementById('genBtn');
+const genBtnContent = document.getElementById('genBtnContent');
+const dlBtn = document.getElementById('dlBtn');
+
+// ボタンの中身を一元管理（どの経路でも必ずラベルが復元される）
+const GEN_BTN_IDLE_HTML = '<svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 3a7 7 0 100 14A7 7 0 0010 3zm-1 7V6.5a1 1 0 012 0V10h3.5a1 1 0 010 2H11v3.5a1 1 0 01-2 0V12H5.5a1 1 0 010-2H9z" clip-rule="evenodd"/></svg> 画像生成';
+const GEN_BTN_BUSY_HTML = '<span class="spinner-ring"></span> 生成中...';
+function setGenBtnBusy(busy) {
+  genBtnContent.innerHTML = busy ? GEN_BTN_BUSY_HTML : GEN_BTN_IDLE_HTML;
+}
+const modeBadge = document.getElementById('modeBadge');
+const settingsBadge = document.getElementById('settingsBadge');
+const emptyState = document.getElementById('emptyState');
+const previewImgWrap = document.getElementById('previewImgWrap');
+const resultImg = document.getElementById('resultImg');
+const previewMeta = document.getElementById('previewMeta');
+const logPanel = document.getElementById('logPanel');
+const toast = document.getElementById('toast');
+const resizeCanvas = document.getElementById('resizeCanvas');
+const bgUploadArea = document.getElementById('bgUploadArea');
+const bgFileInput = document.getElementById('bgFileInput');
+const bgPlaceholder = document.getElementById('bgPlaceholder');
+const bgUploaded = document.getElementById('bgUploaded');
+const bgThumb = document.getElementById('bgThumb');
+const bgUploadedName = document.getElementById('bgUploadedName');
+const bgUploadedSize = document.getElementById('bgUploadedSize');
+const bgRemoveBtn = document.getElementById('bgRemoveBtn');
+const bgBadge = document.getElementById('bgBadge');
+
+// ─── Mode descriptions ────────────────────────────────────────────────────────
+const MODE_DESC = {
+  flat: '白い床に平置きされた衣服を真上から撮影。EC掲載用のフラットレイ画像を生成します。',
+  torso: 'ヘッドレスマネキントルソーに着用した状態を正面から撮影。EC標準の商品画像を生成します。'
+};
+
+// ─── Utility ─────────────────────────────────────────────────────────────────
+function showToast(msg, isErr = false) {
+  toast.textContent = msg;
+  toast.className = 'toast' + (isErr ? ' err' : '') + ' show';
+  setTimeout(() => {
+    toast.className = 'toast' + (isErr ? ' err' : '');
+  }, 3200);
+}
+function log(msg, type = 'info') {
+  logPanel.style.display = 'block';
+  const div = document.createElement('div');
+  div.className = 'log-line ' + type;
+  div.textContent = msg;
+  logPanel.appendChild(div);
+  logPanel.scrollTop = logPanel.scrollHeight;
+}
+function clearLog() {
+  logPanel.innerHTML = '';
+  logPanel.style.display = 'none';
+}
+function formatSize(bytes) {
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+  return (bytes / 1048576).toFixed(1) + ' MB';
+}
+function getMime(file) {
+  return file.type || 'image/jpeg';
+}
+function fileToBase64(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = e => res(e.target.result.split(',')[1]);
+    r.onerror = rej;
+    r.readAsDataURL(file);
+  });
+}
+function getTimestamp() {
+  const d = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  return "".concat(d.getFullYear()).concat(pad(d.getMonth() + 1)).concat(pad(d.getDate()), "-").concat(pad(d.getHours())).concat(pad(d.getMinutes())).concat(pad(d.getSeconds()));
+}
+function getTargetDimensions(ratio, size) {
+  const BASE = {
+    '1K': 1024,
+    '2K': 2048,
+    '4K': 4096
+  };
+  const base = BASE[size] || 1024;
+  const RATIOS = {
+    '1:1': [1, 1],
+    '3:2': [3, 2],
+    '4:3': [4, 3],
+    '3:4': [3, 4],
+    '2:3': [2, 3]
+  };
+  const [rw, rh] = RATIOS[ratio] || [1, 1];
+  if (rw >= rh) {
+    return {
+      w: base,
+      h: Math.round(base * rh / rw)
+    };
+  } else {
+    return {
+      w: Math.round(base * rw / rh),
+      h: base
+    };
+  }
+}
+async function resizeImageB64(b64, targetW, targetH) {
+  return new Promise((res, rej) => {
+    const img = new Image();
+    let settled = false;
+    // 万一onload/onerrorがどちらも発火しない場合の保険（15秒でタイムアウト）
+    const timer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      rej(new Error('画像の処理がタイムアウトしました'));
+    }, 15000);
+    img.onload = () => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      try {
+        resizeCanvas.width = targetW;
+        resizeCanvas.height = targetH;
+        const ctx = resizeCanvas.getContext('2d');
+        ctx.clearRect(0, 0, targetW, targetH);
+        // Fill white background
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, targetW, targetH);
+        // Draw image scaled to contain
+        const scale = Math.min(targetW / img.width, targetH / img.height);
+        const sw = img.width * scale;
+        const sh = img.height * scale;
+        const sx = (targetW - sw) / 2;
+        const sy = (targetH - sh) / 2;
+        ctx.drawImage(img, sx, sy, sw, sh);
+        res(resizeCanvas.toDataURL('image/png'));
+      } catch (e) {
+        rej(e);
+      }
+    };
+    img.onerror = () => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      rej(new Error('生成画像の読み込みに失敗しました'));
+    };
+    // MIMEを固定しない（PNG以外が返ってもデコードできるようにする）
+    img.src = b64.startsWith('data:') ? b64 : 'data:image/png;base64,' + b64;
+  });
+}
+
+// ─── API Key validation hint ──────────────────────────────────────────────────
+apiKeyInput.addEventListener('input', () => {
+  const v = apiKeyInput.value.trim();
+  apiStatus.className = 'api-status' + (v.startsWith('AIza') && v.length > 30 ? ' ok' : '');
+});
+
+// ─── Upload ───────────────────────────────────────────────────────────────────
+uploadArea.addEventListener('click', e => {
+  if (state.generating) return;
+  if (e.target === removeBtn || removeBtn.contains(e.target)) return;
+  fileInput.value = ''; // reset so same file re-triggers change event
+  fileInput.click();
+});
+uploadArea.addEventListener('dragover', e => {
+  e.preventDefault();
+  uploadArea.classList.add('dragover');
+});
+uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+uploadArea.addEventListener('drop', e => {
+  e.preventDefault();
+  uploadArea.classList.remove('dragover');
+  if (state.generating) return;
+  const file = e.dataTransfer.files[0];
+  if (file && file.type.startsWith('image/')) setFile(file);else showToast('画像ファイルを選択してください', true);
+});
+fileInput.addEventListener('change', () => {
+  if (fileInput.files[0]) setFile(fileInput.files[0]);
+});
+removeBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  clearFile();
+});
+function setFile(file) {
+  state.imageFile = file;
+  state.imageBase64 = null; // 差し替え時に古い画像データをクリア
+  state.imageMime = getMime(file);
+  const url = URL.createObjectURL(file);
+  thumbImg.src = url;
+  uploadedName.textContent = file.name.length > 22 ? file.name.slice(0, 20) + '…' : file.name;
+  uploadedSize.textContent = formatSize(file.size);
+  uploadPlaceholder.style.display = 'none';
+  uploadedPreview.style.display = 'flex';
+  updateGenBtn();
+  // Step 1 done
+  document.getElementById('step1num').className = 'step-num done';
+}
+function clearFile() {
+  state.imageFile = null;
+  state.imageBase64 = null;
+  state.imageMime = null;
+  fileInput.value = '';
+  thumbImg.src = '';
+  uploadPlaceholder.style.display = 'block';
+  uploadedPreview.style.display = 'none';
+  updateGenBtn();
+  document.getElementById('step1num').className = 'step-num active';
+}
+
+// ─── Mode tabs ────────────────────────────────────────────────────────────────
+tabFlat.addEventListener('click', () => setMode('flat'));
+tabTorso.addEventListener('click', () => setMode('torso'));
+function setMode(mode) {
+  state.mode = mode;
+  tabFlat.className = 'mode-tab' + (mode === 'flat' ? ' active-flat' : '');
+  tabTorso.className = 'mode-tab' + (mode === 'torso' ? ' active-torso' : '');
+  modeDesc.textContent = MODE_DESC[mode];
+  modeBadge.textContent = mode === 'flat' ? '平置き' : 'トルソー';
+  modeBadge.className = 'mode-badge ' + mode;
+}
+
+// ─── Ratio buttons ────────────────────────────────────────────────────────────
+document.querySelectorAll('.ratio-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.ratio-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    state.ratio = btn.dataset.ratio;
+    updateSettingsBadge();
+  });
+});
+
+// ─── Size buttons ─────────────────────────────────────────────────────────────
+document.querySelectorAll('.size-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    state.size = btn.dataset.size;
+    updateSettingsBadge();
+  });
+});
+function updateSettingsBadge() {
+  settingsBadge.textContent = state.ratio + ' · ' + state.size;
+}
+
+// ─── Generate button state ────────────────────────────────────────────────────
+function updateGenBtn() {
+  genBtn.disabled = !state.imageFile || state.generating;
+  // ボタンの表示状態をgeneratingフラグと同期させる
+  setGenBtnBusy(state.generating);
+}
+
+// ─── Prompt builder ───────────────────────────────────────────────────────────
+function buildPrompt(mode, ratio, userPrompt, hasBg) {
+  const ratioDesc = {
+    '1:1': '1:1 square',
+    '3:2': '3:2 landscape (wider than tall)',
+    '4:3': '4:3 landscape (wider than tall)',
+    '3:4': '3:4 portrait (taller than wide)',
+    '2:3': '2:3 portrait (taller than wide)'
+  }[ratio] || '1:1 square';
+  const userOverridesAngle = userPrompt && /斜め|angle|diagonal|side|横|後ろ|back/i.test(userPrompt);
+  const userOverridesBg = userPrompt && /背景|background/i.test(userPrompt);
+  const absoluteProhibitions = "\n━━━ ABSOLUTE PROHIBITIONS — DO NOT ADD UNDER ANY CIRCUMSTANCES ━━━\n❌ Pockets — do NOT add any pocket unless it is clearly and explicitly visible in the source image\n❌ Brand labels, name tags, woven labels, hang tags, care labels, or any text/logo/branding — do NOT include unless visible in source\n❌ Buttons, snaps, zippers — only include if clearly present in source image\n❌ Decorative elements, embroidery, patches, prints, graphics — only if visible in source\n❌ Any design feature you cannot clearly see in the uploaded image\nRULE: You are REPRODUCING the exact garment. Do NOT hallucinate or invent ANY design details. If you cannot see it in the source image, it does NOT exist on this garment.";
+  let basePrompt = '';
+  if (mode === 'flat') {
+    const bgInstruction = hasBg ? 'Background: use the provided background image exactly as the scene background, compositing the garment naturally into it with matching lighting and shadows. ' : userOverridesBg ? '' : 'Background: pure white seamless studio surface (#FFFFFF). No shadows, no gradients. ';
+    const angleInstruction = userOverridesAngle ? '' : "Camera angle: directly overhead, top-down (bird's eye view), perfectly perpendicular to the surface. ";
+    basePrompt = "You are a professional EC (e-commerce) product photographer generating a flat-lay product image.\n\n━━━ TASK ━━━\nReproduce ONLY the exact garment visible in the uploaded source image as a flat-lay photograph.\n".concat(absoluteProhibitions, "\n\n━━━ GARMENT FIDELITY — TOP PRIORITY ━━━\nPreserve with 100% accuracy ONLY what is visible in the source image:\n• Silhouette and overall shape (oversized, slim, cropped, etc.)\n• Exact color(s) and any patterns/stripes/prints exactly as shown\n• Only the design details actually visible: collar style, sleeve length, hem style, visible closures\n• Fabric texture as shown (matte, shiny, textured, etc.)\n• Nothing more, nothing less — reproduce ONLY what you see\n\n━━━ PRESENTATION ━━━\nFlat lay — garment placed flat on a surface:\n").concat(angleInstruction).concat(bgInstruction, "• Garment neatly spread, front side facing up\n• Natural fabric draping with gentle wrinkles\n• Soft, even studio lighting — no harsh shadows\n• No mannequin, no model, no hands, no props\n\n━━━ OUTPUT FORMAT ━━━\nAspect ratio: ").concat(ratioDesc, "\nPhotorealistic EC product photograph");
+  } else {
+    const bgInstruction = hasBg ? 'Background: use the provided background image exactly as the scene background, compositing the mannequin and garment naturally into it with matching lighting and shadows. ' : userOverridesBg ? '' : 'Background: pure white or very light neutral gray seamless studio background. ';
+    const angleInstruction = userOverridesAngle ? '' : 'Camera: front-facing, at garment level, straight-on view. ';
+    basePrompt = "You are a professional EC (e-commerce) product photographer generating a torso mannequin product image.\n\n━━━ TASK ━━━\nReproduce ONLY the exact garment visible in the uploaded source image, displayed on a headless mannequin torso.\n".concat(absoluteProhibitions, "\n\n━━━ GARMENT FIDELITY — TOP PRIORITY ━━━\nPreserve with 100% accuracy ONLY what is visible in the source image:\n• Silhouette and overall shape (oversized, slim, cropped, etc.)\n• Exact color(s) and any patterns/stripes/prints exactly as shown\n• Only the design details actually visible: collar style, sleeve length, hem style, visible closures\n• Fabric texture as shown (matte, shiny, textured, etc.)\n• Nothing more, nothing less — reproduce ONLY what you see\n\n━━━ PRESENTATION ━━━\nTorso mannequin product photography:\n• White or light beige headless mannequin torso (no head, no legs unless needed)\n• Garment properly fitted, front side facing camera\n").concat(angleInstruction).concat(bgInstruction, "• Soft, even professional studio lighting from both sides\n• Clean minimalist retail look — no props, no accessories\n\n━━━ OUTPUT FORMAT ━━━\nAspect ratio: ").concat(ratioDesc, "\nPhotorealistic EC product photograph");
+  }
+  if (userPrompt && userPrompt.trim()) {
+    basePrompt += "\n\n━━━ ADDITIONAL INSTRUCTIONS (PRIORITY) ━━━\n".concat(userPrompt.trim());
+  }
+  return basePrompt;
+}
+
+// ─── Background Upload ───────────────────────────────────────────────────────
+bgUploadArea.addEventListener('click', e => {
+  if (e.target === bgRemoveBtn || bgRemoveBtn.contains(e.target)) return;
+  bgFileInput.value = '';
+  bgFileInput.click();
+});
+bgUploadArea.addEventListener('dragover', e => {
+  e.preventDefault();
+  bgUploadArea.classList.add('dragover');
+});
+bgUploadArea.addEventListener('dragleave', () => bgUploadArea.classList.remove('dragover'));
+bgUploadArea.addEventListener('drop', e => {
+  e.preventDefault();
+  bgUploadArea.classList.remove('dragover');
+  const file = e.dataTransfer.files[0];
+  if (file && file.type.startsWith('image/')) setBgFile(file);else showToast('画像ファイルを選択してください', true);
+});
+bgFileInput.addEventListener('change', () => {
+  if (bgFileInput.files[0]) setBgFile(bgFileInput.files[0]);
+});
+bgRemoveBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  clearBgFile();
+});
+function setBgFile(file) {
+  state.bgFile = file;
+  state.bgMime = file.type || 'image/jpeg';
+  bgThumb.src = URL.createObjectURL(file);
+  bgUploadedName.textContent = file.name.length > 22 ? file.name.slice(0, 20) + '…' : file.name;
+  bgUploadedSize.textContent = formatSize(file.size);
+  bgPlaceholder.style.display = 'none';
+  bgUploaded.style.display = 'flex';
+  bgBadge.style.display = 'inline-flex';
+}
+function clearBgFile() {
+  state.bgFile = null;
+  state.bgMime = null;
+  bgFileInput.value = '';
+  bgThumb.src = '';
+  bgPlaceholder.style.display = 'block';
+  bgUploaded.style.display = 'none';
+  bgBadge.style.display = 'none';
+}
+
+// ─── Generate ─────────────────────────────────────────────────────────────────
+genBtn.addEventListener('click', generate);
+async function generate() {
+  const apiKey = apiKeyInput.value.trim();
+  if (!apiKey) {
+    showToast('Gemini APIキーを入力してください', true);
+    return;
+  }
+  if (!state.imageFile) {
+    showToast('画像をアップロードしてください', true);
+    return;
+  }
+  if (state.generating) return; // 二重起動を防止
+
+  state.generating = true;
+  updateGenBtn();
+  dlBtn.disabled = true;
+  clearLog();
+
+  // ウォッチドッグ: 万一処理が固まっても120秒で必ず状態を復旧する
+  const watchdog = setTimeout(() => {
+    if (!state.generating) return;
+    state.generating = false;
+    updateGenBtn();
+    log('❌ 生成がタイムアウトしました。もう一度お試しください。', 'err');
+    showToast('生成がタイムアウトしました', true);
+  }, 120000);
+
+  // Hide previous result
+  previewImgWrap.style.display = 'none';
+  emptyState.style.display = 'block';
+  state.generatedB64 = null;
+  try {
+    var _data$candidates, _imgPart$inlineData, _imgPart$inline_data;
+    log('🔄 画像データを準備中...');
+    const imageB64 = await fileToBase64(state.imageFile);
+    const prompt = buildPrompt(state.mode, state.ratio, promptInput.value, !!state.bgFile);
+    log('📝 プロンプトを構築しました');
+
+    // Build parts array
+    const parts = [{
+      text: prompt
+    }, {
+      inline_data: {
+        mime_type: state.imageMime || 'image/jpeg',
+        data: imageB64
+      }
+    }];
+
+    // For torso mode, add the reference torso image
+    if (state.mode === 'torso') {
+      log('🪆 トルソー参照画像を追加中...');
+      parts.push({
+        text: 'Reference mannequin torso style image (for display format reference only — do NOT copy the clothing from this image, only use it to understand the mannequin presentation format):'
+      });
+      parts.push({
+        inline_data: {
+          mime_type: 'image/jpeg',
+          data: TORSO_B64
+        }
+      });
+    }
+
+    // Add background image if provided
+    if (state.bgFile) {
+      log('🖼️ 背景画像を追加中...');
+      const bgB64 = await fileToBase64(state.bgFile);
+      parts.push({
+        text: 'Background image: use this exact image as the background scene. Composite the garment/mannequin naturally into this background with realistic lighting and shadows that match the background environment.'
+      });
+      parts.push({
+        inline_data: {
+          mime_type: state.bgMime,
+          data: bgB64
+        }
+      });
+    }
+    log('🤖 Gemini 3.1 Flash Image に送信中...');
+    const response = await fetch("https://generativelanguage.googleapis.com/v1/models/".concat(MODEL_IMAGE, ":generateContent?key=").concat(apiKey), {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        contents: [{
+          parts
+        }],
+        generationConfig: {
+          responseModalities: ['TEXT', 'IMAGE']
+        }
+      })
+    });
+    const data = await response.json();
+    if (data.error) {
+      throw new Error("API エラー: ".concat(data.error.message));
+    }
+
+    // Extract image from response
+    const allParts = ((_data$candidates = data.candidates) === null || _data$candidates === void 0 || (_data$candidates = _data$candidates[0]) === null || _data$candidates === void 0 || (_data$candidates = _data$candidates.content) === null || _data$candidates === void 0 ? void 0 : _data$candidates.parts) || [];
+    const imgPart = allParts.find(p => {
+      var _p$inlineData, _p$inline_data;
+      return ((_p$inlineData = p.inlineData) === null || _p$inlineData === void 0 ? void 0 : _p$inlineData.data) || ((_p$inline_data = p.inline_data) === null || _p$inline_data === void 0 ? void 0 : _p$inline_data.data);
+    });
+    if (!imgPart) {
+      // Check for text-only response (safety block etc.)
+      const textPart = allParts.find(p => p.text);
+      if (textPart) {
+        throw new Error('画像が生成されませんでした: ' + textPart.text.slice(0, 120));
+      }
+      throw new Error('画像データが返されませんでした。');
+    }
+    const rawB64 = ((_imgPart$inlineData = imgPart.inlineData) === null || _imgPart$inlineData === void 0 ? void 0 : _imgPart$inlineData.data) || ((_imgPart$inline_data = imgPart.inline_data) === null || _imgPart$inline_data === void 0 ? void 0 : _imgPart$inline_data.data);
+    log('✅ 画像を受信しました', 'ok');
+
+    // Resize to target dimensions
+    log("🔧 ".concat(state.size, " (").concat(state.ratio, ") にリサイズ中..."));
+    const dim = getTargetDimensions(state.ratio, state.size);
+    const finalDataUrl = await resizeImageB64(rawB64, dim.w, dim.h);
+    state.generatedB64 = finalDataUrl;
+
+    // Show preview
+    resultImg.src = finalDataUrl;
+    emptyState.style.display = 'none';
+    previewImgWrap.style.display = 'flex';
+    previewMeta.textContent = "".concat(state.mode === 'flat' ? '平置き' : 'トルソー', " · ").concat(state.ratio, " · ").concat(state.size, " · ").concat(dim.w, "×").concat(dim.h, "px");
+    dlBtn.disabled = false;
+    log("🎉 生成完了: ".concat(dim.w, "×").concat(dim.h, "px"), 'ok');
+  } catch (err) {
+    log('❌ ' + err.message, 'err');
+    showToast(err.message, true);
+  } finally {
+    clearTimeout(watchdog);
+    state.generating = false;
+    updateGenBtn();
+  }
+}
+
+// ─── Download ─────────────────────────────────────────────────────────────────
+dlBtn.addEventListener('click', () => {
+  if (!state.generatedB64) return;
+  const _base = state.imageFile ? state.imageFile.name.replace(/\.[^.]+$/, '') : 'AI-CLOTHES-ARRANGER_' + getTimestamp();
+  const filename = _base + '_arranged.png';
+  const a = document.createElement('a');
+  a.href = state.generatedB64;
+  a.download = filename;
+  a.click();
+});
+
+// ─── Init ─────────────────────────────────────────────────────────────────────
+setMode('flat');
+updateSettingsBadge();
+updateGenBtn();
+
+// Load saved API key from sessionStorage
+// sessionStorage not available in blob URL iframes - skip
+
+apiKeyInput.addEventListener('change', () => {
+  try {
+    sessionStorage.setItem('dcas_apikey', apiKeyInput.value.trim());
+  } catch (e) {}
+});
+
+// ===== STUDIO IFRAME INTEGRATION =====
+(function () {
+  // Hide API key UI and version badges when running inside iframe
+  try {
+    const isIframe = window.self !== window.top;
+    if (isIframe) {
+      const hr = document.querySelector('.header-right');
+      if (hr) hr.style.display = 'none';
+      document.querySelectorAll('.header-badge').forEach(el => el.style.display = 'none');
+    }
+  } catch (e) {
+    const hr = document.querySelector('.header-right');
+    if (hr) hr.style.display = 'none';
+    document.querySelectorAll('.header-badge').forEach(el => el.style.display = 'none');
+  }
+})();
+
+// Receive API key from parent studio
+window.addEventListener('message', e => {
+  if (e.data && e.data.type === 'setApiKey' && e.data.key) {
+    apiKeyInput.value = e.data.key;
+    apiKeyInput.dispatchEvent(new Event('input'));
+  }
+});
+// Request API key from parent on load
+try {
+  window.parent.postMessage({
+    type: 'requestApiKey'
+  }, '*');
+} catch (e) {}
+
+// ===== Azure: 同一オリジンのスタジオ共通APIキーを読み込む =====
+try {
+  if (!window.__dcKeyLoaded) {
+    window.__dcKeyLoaded = true;
+    var __k = localStorage.getItem('dc_gemini_apikey');
+    if (__k) window.postMessage({ type: 'setApiKey', key: __k }, window.location.origin);
+  }
+} catch (e) {}
+</script>
+</body>
+</html>

@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-MODEL GENERATOR</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-sub: #f7f7f7;
+    --bg-card: #ffffff;
+    --border: #e0e0e0;
+    --border-strong: #c8c8c8;
+    --text-primary: #111111;
+    --text-secondary: #555555;
+    --text-muted: #999999;
+    --accent: #111111;
+    --accent-hover: #333333;
+    --accent-light: #f0f0f0;
+    --selected-bg: #111111;
+    --selected-text: #ffffff;
+    --blue: #2563eb;
+    --blue-light: #eff6ff;
+    --success: #16a34a;
+    --panel-width: 600px;
+    --header-h: 56px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', 'Meiryo UI', 'Meiryo', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    height: var(--header-h);
+    background: #111;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    gap: 16px;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+  }
+  .logo-mark {
+    width: 28px; height: 28px;
+    background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: -0.5px;
+  }
+  .header-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .header-sep { width: 1px; height: 20px; background: #333; margin: 0 4px; }
+  .header-sub {
+    font-size: 11px;
+    color: #666;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .header-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+  .api-badge {
+    display: flex; align-items: center; gap: 6px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 4px;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .api-badge:hover { border-color: #555; }
+  .api-dot { width: 6px; height: 6px; border-radius: 50%; background: #ef4444; }
+  .api-dot.connected { background: #22c55e; }
+  .api-badge-text { font-size: 11px; color: #888; letter-spacing: 0.06em; }
+
+  /* LAYOUT */
+  .main-layout {
+    display: flex;
+    height: calc(100vh - var(--header-h));
+    margin-top: var(--header-h);
+  }
+
+  /* LEFT PANEL */
+  .left-panel {
+    width: var(--panel-width);
+    min-width: var(--panel-width);
+    height: 100%;
+    overflow-y: auto;
+    background: var(--bg);
+    border-right: 1px solid var(--border);
+    scroll-behavior: smooth;
+  }
+  .left-panel::-webkit-scrollbar { width: 4px; }
+  .left-panel::-webkit-scrollbar-track { background: transparent; }
+  .left-panel::-webkit-scrollbar-thumb { background: #ddd; border-radius: 2px; }
+
+  .panel-inner { padding: 24px; padding-bottom: 120px; }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 16px;
+    background: var(--bg-sub);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+  .section-num {
+    width: 22px; height: 22px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    flex: 1;
+  }
+  .section-title-ja {
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-weight: 400;
+  }
+  .section-toggle {
+    font-size: 16px;
+    color: var(--text-muted);
+    line-height: 1;
+    transition: transform 0.2s;
+  }
+  .section-toggle.collapsed { transform: rotate(-90deg); }
+  .section-body { padding: 16px; }
+  .section-body.hidden { display: none; }
+
+  /* CHIPS / SELECT GRID */
+  .chip-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    padding: 7px 15px;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: var(--bg);
+    color: var(--text-primary);
+    white-space: nowrap;
+    user-select: none;
+  }
+  .chip:hover { border-color: var(--accent); background: var(--accent-light); }
+  .chip.selected {
+    background: var(--selected-bg);
+    color: var(--selected-text);
+    border-color: var(--selected-bg);
+  }
+
+  /* INPUT */
+  .input-row { display: flex; align-items: center; gap: 12px; }
+  .input-label { font-size: 12px; color: var(--text-secondary); min-width: 72px; }
+  .input-field {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: inherit;
+    background: var(--bg);
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .input-field:focus { border-color: var(--accent); }
+  .input-unit { font-size: 12px; color: var(--text-secondary); min-width: 26px; }
+  .input-num {
+    width: 90px;
+    padding: 8px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: inherit;
+    background: var(--bg);
+    color: var(--text-primary);
+    outline: none;
+    text-align: center;
+    transition: border-color 0.15s;
+  }
+  .input-num:focus { border-color: var(--accent); }
+
+  /* POSE SELECTOR */
+  .pose-grid {
+    display: flex;
+    gap: 12px;
+  }
+  .pose-card {
+    flex: 1;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    padding: 12px 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.15s;
+    background: var(--bg);
+  }
+  .pose-card:hover { border-color: var(--accent); background: var(--accent-light); }
+  .pose-card.selected { border-color: var(--accent); background: #f8f8f8; box-shadow: inset 0 0 0 1px var(--accent); }
+  .pose-label { font-size: 11px; color: var(--text-secondary); text-align: center; }
+  .pose-card.selected .pose-label { color: var(--text-primary); font-weight: 600; }
+
+  /* SHOE GRID */
+  .shoe-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .shoe-card {
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    padding: 10px 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.15s;
+    background: var(--bg);
+  }
+  .shoe-card:hover { border-color: var(--accent); background: var(--accent-light); }
+  .shoe-card.selected { border-color: var(--accent); background: #f8f8f8; box-shadow: inset 0 0 0 1px var(--accent); }
+  .shoe-label { font-size: 10px; color: var(--text-secondary); text-align: center; line-height: 1.3; }
+  .shoe-card.selected .shoe-label { color: var(--text-primary); font-weight: 600; }
+
+  /* FACE SETTINGS */
+  .face-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .face-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .face-row-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    min-width: 76px;
+    padding-top: 4px;
+    flex-shrink: 0;
+  }
+  .face-row .chip-grid { flex: 1; }
+
+  /* BACKGROUND */
+  .bg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .bg-card {
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.15s;
+  }
+  .bg-card:hover { border-color: var(--accent); }
+  .bg-card.selected { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .bg-preview {
+    height: 48px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .bg-label {
+    font-size: 10px;
+    text-align: center;
+    padding: 4px 4px 6px;
+    color: var(--text-secondary);
+    line-height: 1.3;
+  }
+  .bg-card.selected .bg-label { color: var(--text-primary); font-weight: 600; }
+
+  /* RATIO & RESOLUTION */
+  .ratio-grid { display: flex; gap: 8px; }
+  .ratio-card {
+    flex: 1;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    padding: 8px 6px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.15s;
+    background: var(--bg);
+  }
+  .ratio-card:hover { border-color: var(--accent); background: var(--accent-light); }
+  .ratio-card.selected { border-color: var(--accent); background: #f8f8f8; box-shadow: inset 0 0 0 1px var(--accent); }
+  .ratio-visual {
+    border: 1.5px solid #bbb;
+    background: #f5f5f5;
+  }
+  .ratio-card.selected .ratio-visual { border-color: #555; }
+  .ratio-text { font-size: 11px; color: var(--text-secondary); }
+  .ratio-card.selected .ratio-text { color: var(--text-primary); font-weight: 600; }
+
+  /* PROMPT TEXTAREA */
+  .prompt-area {
+    width: 100%;
+    min-height: 70px;
+    padding: 8px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: inherit;
+    background: var(--bg);
+    color: var(--text-primary);
+    outline: none;
+    resize: vertical;
+    transition: border-color 0.15s;
+    line-height: 1.6;
+  }
+  .prompt-area:focus { border-color: var(--accent); }
+  .prompt-hint { font-size: 10px; color: var(--text-muted); margin-top: 5px; }
+
+  /* GENERATED PROMPT BOX */
+  .gen-prompt-box {
+    background: var(--bg-sub);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-height: 120px;
+    overflow-y: auto;
+    display: none;
+    margin-top: 8px;
+    white-space: pre-wrap;
+  }
+  .gen-prompt-box.visible { display: block; }
+
+  /* BUTTONS */
+  .btn {
+    width: 100%;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 5px;
+    font-size: 12px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .btn-outline {
+    background: var(--bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+  }
+  .btn-outline:hover { background: var(--accent-light); border-color: var(--accent); }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-primary:active { transform: scale(0.99); }
+  .btn-primary:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .btn-group { display: flex; flex-direction: column; gap: 8px; }
+
+  /* RIGHT PANEL */
+  .right-panel {
+    flex: 1;
+    height: 100%;
+    overflow-y: auto;
+    background: var(--bg-sub);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 32px;
+  }
+
+  .preview-wrapper {
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .preview-area {
+    width: 100%;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .preview-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 60px 40px;
+    text-align: center;
+  }
+  .preview-icon {
+    width: 64px; height: 64px;
+    background: var(--bg-sub);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+  .preview-title { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+  .preview-desc { font-size: 12px; color: var(--text-muted); line-height: 1.7; max-width: 280px; }
+
+  #generated-image {
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    display: none;
+  }
+
+  /* LOADING */
+  .loading-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.92);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    z-index: 10;
+  }
+  .loading-overlay.active { display: flex; }
+  .spinner {
+    width: 36px; height: 36px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text { font-size: 12px; color: var(--text-secondary); letter-spacing: 0.06em; }
+
+  /* PREVIEW CONTROLS */
+  .preview-controls {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+  }
+  .btn-download {
+    flex: 1;
+    padding: 11px;
+    background: #111;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 12px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: background 0.15s;
+    display: none;
+  }
+  .btn-download:hover { background: #222; }
+  .btn-download.visible { display: flex; }
+  .btn-regen {
+    padding: 11px 18px;
+    background: var(--bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 5px;
+    font-size: 12px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.15s;
+    display: none;
+  }
+  .btn-regen:hover { background: var(--accent-light); }
+  .btn-regen.visible { display: block; }
+
+  /* ERROR */
+  .error-msg {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+    padding: 10px 14px;
+    border-radius: 5px;
+    font-size: 12px;
+    display: none;
+    line-height: 1.6;
+    width: 100%;
+  }
+  .error-msg.visible { display: block; }
+
+  /* PROMPT RESULT */
+  .prompt-result-box {
+    width: 100%;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    display: none;
+  }
+  .prompt-result-box.visible { display: block; }
+  .prompt-result-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .prompt-result-text {
+    font-size: 12px;
+    color: var(--text-primary);
+    line-height: 1.8;
+    background: var(--bg-sub);
+    border-radius: 4px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin-bottom: 10px;
+  }
+  .btn-copy {
+    padding: 7px 14px;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    font-size: 11px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+  .btn-copy:hover { background: var(--accent-light); }
+  .btn-copy.copied { background: #f0fdf4; border-color: #86efac; color: var(--success); }
+
+  /* IMAGE META */
+  .image-meta {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-align: center;
+    letter-spacing: 0.04em;
+    display: none;
+  }
+  .image-meta.visible { display: block; }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 10px;
+    padding: 24px;
+    width: 380px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  }
+  .modal-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .modal-desc { font-size: 12px; color: var(--text-secondary); margin-bottom: 16px; line-height: 1.6; }
+  .modal-input-wrap { display: flex; gap: 8px; margin-bottom: 12px; }
+  .modal-input {
+    flex: 1;
+    padding: 9px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: 'Courier New', monospace;
+    outline: none;
+  }
+  .modal-input:focus { border-color: var(--accent); }
+  .modal-save {
+    padding: 9px 16px;
+    background: #111;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .modal-note { font-size: 10px; color: var(--text-muted); line-height: 1.6; }
+  .api-test-result { font-size: 11px; min-height: 16px; margin-bottom: 8px; font-weight: 600; }
+  .api-test-result.ok { color: #16a34a; }
+  .api-test-result.error { color: #dc2626; }
+  .api-test-result.testing { color: #888; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 6px 0; }
+
+  /* SMALL LABEL */
+  .small-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  /* COLOR SWATCH */
+  .color-chip {
+    padding: 5px 10px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 4px;
+    font-size: 11px;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 5px;
+    transition: all 0.15s;
+    background: var(--bg);
+    white-space: nowrap;
+    user-select: none;
+  }
+  .color-chip:hover { border-color: var(--accent); background: var(--accent-light); }
+  .color-chip.selected { border-color: var(--accent); background: var(--accent-light); font-weight: 600; }
+  .swatch {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.1);
+    flex-shrink: 0;
+  }
+
+  .bottom-actions {
+    padding: 14px 24px;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+  .bottom-actions .btn-outline {
+    flex: 1;
+    padding: 11px 16px;
+    font-size: 11px;
+  }
+  .bottom-actions .btn-primary {
+    flex: 1.4;
+    padding: 13px 20px;
+    font-size: 13px;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-mark">AI</div>
+  <div class="header-title">AI-MODEL GENERATOR</div>
+  <div class="header-sep"></div>
+  <div class="header-sub">Digital Clothing AI Studio</div>
+  <div class="header-right">
+    <div class="api-badge" onclick="openApiModal()">
+      <div class="api-dot" id="api-dot"></div>
+      <span class="api-badge-text" id="api-badge-text">API KEY NOT SET</span>
+    </div>
+  </div>
+</header>
+
+<!-- API KEY MODAL -->
+<div class="modal-overlay" id="api-modal">
+  <div class="modal">
+    <div class="modal-title">Google AI Studio API Key</div>
+    <div class="modal-desc">Google AI Studio の APIキーを入力してください。キーはこのセッション中のみ保持されます。</div>
+    <div class="modal-input-wrap">
+      <input class="modal-input" type="text" id="api-key-input" placeholder="AIzaSy..." autocomplete="off" spellcheck="false">
+      <button class="modal-save" onclick="saveApiKey()">保存</button>
+    </div>
+    <div style="display:flex; gap:8px; margin-bottom:10px;">
+      <button onclick="testApiKey()" style="padding:7px 14px; background:#f0f0f0; border:1px solid #ccc; border-radius:4px; font-size:11px; cursor:pointer; font-family:inherit; font-weight:600;">🔍 キーをテスト</button>
+    </div>
+    <div id="api-test-result" class="api-test-result"></div>
+    <div class="modal-note">※ APIキーはブラウザのlocalStorageに保存され、次回以降の起動時も自動でロードされます。<br>削除したい場合はキーを空にして「保存」を押してください。<br>画像生成: <strong>gemini-3.1-flash-image</strong> → <strong>gemini-2.5-flash-image</strong> 順に自動フォールバック</div>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="main-layout">
+
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+    <div class="panel-inner">
+
+      <!-- 1. RACE -->
+      <div class="section">
+        <div class="section-header" onclick="toggleSection('race')">
+          <div class="section-num">1</div>
+          <div>
+            <div class="section-title">Race <span class="section-title-ja">人種</span></div>
+          </div>
+          <div class="section-toggle" id="toggle-race">▾</div>
+        </div>
+        <div class="section-body" id="body-race">
+          <div class="chip-grid">
+            <div class="chip selected" data-group="race" data-value="Japanese" onclick="selectChip(this)">日本人</div>
+            <div class="chip" data-group="race" data-value="Caucasian" onclick="selectChip(this)">白人</div>
+            <div class="chip" data-group="race" data-value="Black" onclick="selectChip(this)">黒人</div>
+            <div class="chip" data-group="race" data-value="East Asian" onclick="selectChip(this)">東洋人</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 & 3 & 4. AGE / BODY / HEIGHT -->
+      <div class="section">
+        <div class="section-header" onclick="toggleSection('basic')">
+          <div class="section-num">2</div>
+          <div>
+            <div class="section-title">Basic Info <span class="section-title-ja">基本設定</span></div>
+          </div>
+          <div class="section-toggle" id="toggle-basic">▾</div>
+        </div>
+        <div class="section-body" id="body-basic">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div>
+              <div class="small-label" style="margin-bottom:8px;">性別</div>
+              <div class="chip-grid">
+                <div class="chip selected" data-group="gender" data-value="male" onclick="selectChip(this)">♂ 男性</div>
+                <div class="chip" data-group="gender" data-value="female" onclick="selectChip(this)">♀ 女性</div>
+              </div>
+            </div>
+            <div class="input-row">
+              <span class="input-label">年齢</span>
+              <input class="input-num" type="number" id="input-age" value="25" min="18" max="70" placeholder="25">
+              <span class="input-unit">歳</span>
+            </div>
+            <div>
+              <div class="small-label" style="margin-bottom:8px;">体型</div>
+              <div class="chip-grid">
+                <div class="chip selected" data-group="body" data-value="average build" onclick="selectChip(this)">標準</div>
+                <div class="chip" data-group="body" data-value="muscular athletic build" onclick="selectChip(this)">筋肉質</div>
+                <div class="chip" data-group="body" data-value="plus size curvy build" onclick="selectChip(this)">太め</div>
+                <div class="chip" data-group="body" data-value="slim slender build" onclick="selectChip(this)">細め</div>
+              </div>
+            </div>
+            <div class="input-row">
+              <span class="input-label">身長</span>
+              <input class="input-num" type="number" id="input-height" value="170" min="140" max="210" placeholder="170">
+              <span class="input-unit">cm</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. POSE -->
+      <div class="section">
+        <div class="section-header" onclick="toggleSection('pose')">
+          <div class="section-num">5</div>
+          <div>
+            <div class="section-title">Pose <span class="section-title-ja">ポーズ</span></div>
+          </div>
+          <div class="section-toggle" id="toggle-pose">▾</div>
+        </div>
+        <div class="section-body" id="body-pose">
+          <div class="pose-grid">
+            <div class="pose-card selected" data-group="pose" data-value="standing upright facing camera, feet hip-width apart, BOTH ARMS MUST BE VISIBLY SEPARATED from the torso — each arm hangs straight down at the sides with at least 10cm gap between the upper arm and the rib cage, NO part of the arms touches the body, upper arms point straight down away from hips, forearms hang vertical, hands open relaxed — the gap between arm and body must be clearly visible in the photograph" onclick="selectCard(this, 'pose')">
+              <svg width="44" height="90" viewBox="0 0 44 90" fill="none">
+                <circle cx="22" cy="10" r="8" stroke="#333" stroke-width="1.5" fill="none"/>
+                <line x1="22" y1="18" x2="22" y2="52" stroke="#333" stroke-width="1.5"/>
+                <!-- Arms slightly apart -->
+                <line x1="22" y1="26" x2="7" y2="44" stroke="#333" stroke-width="1.5"/>
+                <line x1="22" y1="26" x2="37" y2="44" stroke="#333" stroke-width="1.5"/>
+                <line x1="22" y1="52" x2="16" y2="78" stroke="#333" stroke-width="1.5"/>
+                <line x1="22" y1="52" x2="28" y2="78" stroke="#333" stroke-width="1.5"/>
+                <line x1="16" y1="78" x2="12" y2="82" stroke="#333" stroke-width="1.5"/>
+                <line x1="28" y1="78" x2="32" y2="82" stroke="#333" stroke-width="1.5"/>
+              </svg>
+              <div class="pose-label">直立</div>
+            </div>
+            <div class="pose-card" data-group="pose" data-value="A-pose: person standing straight, feet shoulder-width apart, both arms extended diagonally outward and downward at 45 degrees away from the torso forming an A-shape, arms clearly separated from the body with visible gap, hands open and relaxed at thigh level, NOT touching the body" onclick="selectCard(this, 'pose')">
+              <svg width="44" height="90" viewBox="0 0 44 90" fill="none">
+                <circle cx="22" cy="10" r="8" stroke="#333" stroke-width="1.5" fill="none"/>
+                <line x1="22" y1="18" x2="22" y2="52" stroke="#333" stroke-width="1.5"/>
+                <!-- A-pose arms ~45 degrees -->
+                <line x1="22" y1="26" x2="4" y2="48" stroke="#333" stroke-width="1.5"/>
+                <line x1="22" y1="26" x2="40" y2="48" stroke="#333" stroke-width="1.5"/>
+                <!-- Legs slightly apart -->
+                <line x1="22" y1="52" x2="14" y2="78" stroke="#333" stroke-width="1.5"/>
+                <line x1="22" y1="52" x2="30" y2="78" stroke="#333" stroke-width="1.5"/>
+                <line x1="14" y1="78" x2="10" y2="82" stroke="#333" stroke-width="1.5"/>
+                <line x1="30" y1="78" x2="34" y2="82" stroke="#333" stroke-width="1.5"/>
+              </svg>
+              <div class="pose-label">Aポーズ</div>
+            </div>
+            <div class="pose-card" data-group="pose" data-value="standing with right foot slightly forward, natural walking pose" onclick="selectCard(this, 'pose')">
+              <svg width="44" height="90" viewBox="0 0 44 90" fill="none">
+                <circle cx="22" cy="10" r="8" stroke="#333" stroke-width="1.5" fill="none"/>
+                <line x1="22" y1="18" x2="22" y2="52" stroke="#333" stroke-width="1.5"/>
+                <line x1="22" y1="26" x2="10" y2="44" stroke="#333" stroke-width="1.5"/>
+                <line x1="22" y1="26" x2="34" y2="40" stroke="#333" stroke-width="1.5"/>
+                <line x1="22" y1="52" x2="28" y2="72" stroke="#333" stroke-width="1.5"/>
+                <line x1="22" y1="52" x2="16" y2="76" stroke="#333" stroke-width="1.5"/>
+                <line x1="28" y1="72" x2="35" y2="74" stroke="#333" stroke-width="1.5"/>
+                <line x1="16" y1="76" x2="12" y2="82" stroke="#333" stroke-width="1.5"/>
+              </svg>
+              <div class="pose-label">右足前</div>
+            </div>
+            <div class="pose-card" data-group="pose" data-value="standing with left foot slightly forward, natural walking pose" onclick="selectCard(this, 'pose')">
+              <svg width="44" height="90" viewBox="0 0 44 90" fill="none">
+                <circle cx="22" cy="10" r="8" stroke="#333" stroke-width="1.5" fill="none"/>
+                <line x1="22" y1="18" x2="22" y2="52" stroke="#333" stroke-width="1.5"/>
+                <line x1="22" y1="26" x2="10" y2="40" stroke="#333" stroke-width="1.5"/>
+                <line x1="22" y1="26" x2="34" y2="44" stroke="#333" stroke-width="1.5"/>
+                <line x1="22" y1="52" x2="16" y2="72" stroke="#333" stroke-width="1.5"/>
+                <line x1="22" y1="52" x2="28" y2="76" stroke="#333" stroke-width="1.5"/>
+                <line x1="16" y1="72" x2="9" y2="74" stroke="#333" stroke-width="1.5"/>
+                <line x1="28" y1="76" x2="32" y2="82" stroke="#333" stroke-width="1.5"/>
+              </svg>
+              <div class="pose-label">左足前</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. SHOES -->
+      <div class="section">
+        <div class="section-header" onclick="toggleSection('shoes')">
+          <div class="section-num">6</div>
+          <div>
+            <div class="section-title">Shoes <span class="section-title-ja">靴</span></div>
+          </div>
+          <div class="section-toggle" id="toggle-shoes">▾</div>
+        </div>
+        <div class="section-body" id="body-shoes">
+          <div class="shoe-grid">
+            <!-- Black Sneakers -->
+            <div class="shoe-card selected" data-group="shoes" data-value="black sneakers" onclick="selectCard(this, 'shoes')">
+              <svg width="48" height="28" viewBox="0 0 48 28" fill="none">
+                <path d="M4 20 Q4 14 12 13 L36 12 Q44 12 44 18 L44 22 Q44 24 42 24 L6 24 Q4 24 4 22 Z" fill="#ccc" stroke="#999" stroke-width="0.8"/>
+                <path d="M12 13 L16 8 Q20 5 26 7 L36 12" fill="#bbb" stroke="#999" stroke-width="0.8"/>
+                <line x1="20" y1="8" x2="22" y2="15" stroke="#aaa" stroke-width="0.8"/>
+                <line x1="26" y1="7" x2="28" y2="14" stroke="#aaa" stroke-width="0.8"/>
+              </svg>
+              <div class="shoe-label">黒い<br>スニーカー</div>
+            </div>
+            <!-- White Sneakers -->
+            <div class="shoe-card" data-group="shoes" data-value="white sneakers" onclick="selectCard(this, 'shoes')">
+              <svg width="48" height="28" viewBox="0 0 48 28" fill="none">
+                <path d="M4 20 Q4 14 12 13 L36 12 Q44 12 44 18 L44 22 Q44 24 42 24 L6 24 Q4 24 4 22 Z" fill="#e8e8e8" stroke="#bbb" stroke-width="0.8"/>
+                <path d="M12 13 L16 8 Q20 5 26 7 L36 12" fill="#ddd" stroke="#bbb" stroke-width="0.8"/>
+                <line x1="20" y1="8" x2="22" y2="15" stroke="#ccc" stroke-width="0.8"/>
+                <line x1="26" y1="7" x2="28" y2="14" stroke="#ccc" stroke-width="0.8"/>
+              </svg>
+              <div class="shoe-label">白い<br>スニーカー</div>
+            </div>
+            <!-- Black Oxford -->
+            <div class="shoe-card" data-group="shoes" data-value="black leather oxford shoes" onclick="selectCard(this, 'shoes')">
+              <svg width="48" height="28" viewBox="0 0 48 28" fill="none">
+                <path d="M4 20 Q4 15 10 14 L32 13 Q40 13 44 17 L44 22 Q44 24 42 24 L6 24 Q4 24 4 22 Z" fill="#ccc" stroke="#999" stroke-width="0.8"/>
+                <path d="M10 14 L12 9 Q15 6 20 7 L30 10 L32 13" fill="#bbb" stroke="#999" stroke-width="0.8"/>
+                <path d="M18 7 Q22 6 28 9" stroke="#aaa" stroke-width="0.8" fill="none"/>
+              </svg>
+              <div class="shoe-label">黒い<br>革靴</div>
+            </div>
+            <!-- Brown Oxford -->
+            <div class="shoe-card" data-group="shoes" data-value="brown leather shoes" onclick="selectCard(this, 'shoes')">
+              <svg width="48" height="28" viewBox="0 0 48 28" fill="none">
+                <path d="M4 20 Q4 15 10 14 L32 13 Q40 13 44 17 L44 22 Q44 24 42 24 L6 24 Q4 24 4 22 Z" fill="#c8a882" stroke="#a08060" stroke-width="0.8"/>
+                <path d="M10 14 L12 9 Q15 6 20 7 L30 10 L32 13" fill="#b89870" stroke="#a08060" stroke-width="0.8"/>
+                <path d="M18 7 Q22 6 28 9" stroke="#9a7850" stroke-width="0.8" fill="none"/>
+              </svg>
+              <div class="shoe-label">茶色い<br>革靴</div>
+            </div>
+            <!-- Black Slip-on -->
+            <div class="shoe-card" data-group="shoes" data-value="black slip-on shoes" onclick="selectCard(this, 'shoes')">
+              <svg width="48" height="28" viewBox="0 0 48 28" fill="none">
+                <path d="M4 20 Q4 15 10 14 L34 13 Q42 13 44 18 L44 22 Q44 24 42 24 L6 24 Q4 24 4 22 Z" fill="#ccc" stroke="#999" stroke-width="0.8"/>
+                <path d="M10 14 Q12 9 18 8 L28 9 Q34 10 34 13" fill="#bbb" stroke="#999" stroke-width="0.8"/>
+              </svg>
+              <div class="shoe-label">黒い<br>スリッポン</div>
+            </div>
+            <!-- Black Pumps -->
+            <div class="shoe-card" data-group="shoes" data-value="black high heel pumps" onclick="selectCard(this, 'shoes')">
+              <svg width="48" height="28" viewBox="0 0 48 28" fill="none">
+                <path d="M6 22 Q8 16 16 13 L34 12 Q40 12 42 16 L42 20 Q42 22 40 22 L8 22" fill="#ccc" stroke="#999" stroke-width="0.8"/>
+                <path d="M16 13 Q14 8 18 7 Q22 6 24 9 L34 12" fill="#bbb" stroke="#999" stroke-width="0.8"/>
+                <line x1="6" y1="22" x2="7" y2="26" stroke="#999" stroke-width="1.2"/>
+              </svg>
+              <div class="shoe-label">黒い<br>パンプス</div>
+            </div>
+            <!-- Black Boots -->
+            <div class="shoe-card" data-group="shoes" data-value="black boots" onclick="selectCard(this, 'shoes')">
+              <svg width="48" height="28" viewBox="0 0 48 28" fill="none">
+                <path d="M12 4 L12 18 Q12 22 16 23 L36 23 Q40 23 40 19 L40 16 Q36 16 34 14 L30 14 L30 4 Z" fill="#bbb" stroke="#999" stroke-width="0.8"/>
+                <line x1="12" y1="12" x2="30" y2="12" stroke="#aaa" stroke-width="0.8" stroke-dasharray="2,2"/>
+              </svg>
+              <div class="shoe-label">黒い<br>ブーツ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. FACE -->
+      <div class="section">
+        <div class="section-header" onclick="toggleSection('face')">
+          <div class="section-num">7</div>
+          <div>
+            <div class="section-title">Face Details <span class="section-title-ja">顔の設定</span></div>
+          </div>
+          <div class="section-toggle" id="toggle-face">▾</div>
+        </div>
+        <div class="section-body" id="body-face">
+
+          <div class="face-row">
+            <div class="face-row-label">髪型</div>
+            <div class="chip-grid">
+              <div class="chip" data-group="hair_length" data-value="shaved head, bald" onclick="selectChip(this)">スキンヘッド</div>
+              <div class="chip" data-group="hair_length" data-value="buzz cut, very short hair" onclick="selectChip(this)">ベリーショート</div>
+              <div class="chip selected" data-group="hair_length" data-value="short hair" onclick="selectChip(this)">ショート</div>
+              <div class="chip" data-group="hair_length" data-value="bob haircut, chin length hair" onclick="selectChip(this)">ボブ</div>
+              <div class="chip" data-group="hair_length" data-value="medium length hair, shoulder length" onclick="selectChip(this)">ミディアム</div>
+              <div class="chip" data-group="hair_length" data-value="semi-long hair, below shoulder" onclick="selectChip(this)">セミロング</div>
+              <div class="chip" data-group="hair_length" data-value="long hair" onclick="selectChip(this)">ロング</div>
+            </div>
+          </div>
+
+          <div class="face-row">
+            <div class="face-row-label">質感</div>
+            <div class="chip-grid">
+              <div class="chip selected" data-group="hair_texture" data-value="straight hair" onclick="selectChip(this)">ストレート</div>
+              <div class="chip" data-group="hair_texture" data-value="wavy hair" onclick="selectChip(this)">ウェーブ</div>
+            </div>
+          </div>
+
+          <div class="face-row">
+            <div class="face-row-label">前髪</div>
+            <div class="chip-grid">
+              <div class="chip selected" data-group="hair_bangs" data-value="no bangs, hair swept back" onclick="selectChip(this)">前髪なし</div>
+              <div class="chip" data-group="hair_bangs" data-value="with bangs, fringe" onclick="selectChip(this)">前髪あり</div>
+            </div>
+          </div>
+
+          <div class="face-row">
+            <div class="face-row-label">髪色</div>
+            <div class="chip-grid">
+              <div class="color-chip selected" data-group="hair_color" data-value="black hair" onclick="selectChip(this)">
+                <div class="swatch" style="background:#1a1a1a;"></div>黒
+              </div>
+              <div class="color-chip" data-group="hair_color" data-value="brown hair" onclick="selectChip(this)">
+                <div class="swatch" style="background:#7b4f2e;"></div>茶色
+              </div>
+              <div class="color-chip" data-group="hair_color" data-value="golden blonde hair" onclick="selectChip(this)">
+                <div class="swatch" style="background:#d4a843;"></div>ゴールド
+              </div>
+              <div class="color-chip" data-group="hair_color" data-value="silver gray hair" onclick="selectChip(this)">
+                <div class="swatch" style="background:#b0b0b0;"></div>シルバー
+              </div>
+            </div>
+          </div>
+
+          <div class="face-row">
+            <div class="face-row-label">目の色</div>
+            <div class="chip-grid">
+              <div class="color-chip selected" data-group="eye_color" data-value="dark brown eyes" onclick="selectChip(this)">
+                <div class="swatch" style="background:#2a1a0a;"></div>黒
+              </div>
+              <div class="color-chip" data-group="eye_color" data-value="blue eyes" onclick="selectChip(this)">
+                <div class="swatch" style="background:#3d7acd;"></div>青
+              </div>
+              <div class="color-chip" data-group="eye_color" data-value="brown eyes" onclick="selectChip(this)">
+                <div class="swatch" style="background:#8b5e3c;"></div>ブラウン
+              </div>
+            </div>
+          </div>
+
+          <div class="face-row">
+            <div class="face-row-label">輪郭</div>
+            <div class="chip-grid">
+              <div class="chip selected" data-group="face_shape" data-value="oval face shape" onclick="selectChip(this)">卵型</div>
+              <div class="chip" data-group="face_shape" data-value="round face shape" onclick="selectChip(this)">丸型</div>
+              <div class="chip" data-group="face_shape" data-value="square jaw face shape" onclick="selectChip(this)">ベース型</div>
+              <div class="chip" data-group="face_shape" data-value="long oblong face shape" onclick="selectChip(this)">面長</div>
+              <div class="chip" data-group="face_shape" data-value="inverted triangle face shape" onclick="selectChip(this)">逆三角</div>
+            </div>
+          </div>
+
+          <div class="face-row">
+            <div class="face-row-label">瞼</div>
+            <div class="chip-grid">
+              <div class="chip selected" data-group="eyelid" data-value="monolid eyes" onclick="selectChip(this)">一重</div>
+              <div class="chip" data-group="eyelid" data-value="double eyelid eyes" onclick="selectChip(this)">二重</div>
+            </div>
+          </div>
+
+          <div class="face-row">
+            <div class="face-row-label">目の大きさ</div>
+            <div class="chip-grid">
+              <div class="chip selected" data-group="eye_size" data-value="average normal eyes" onclick="selectChip(this)">標準</div>
+              <div class="chip" data-group="eye_size" data-value="large expressive eyes" onclick="selectChip(this)">大きい</div>
+              <div class="chip" data-group="eye_size" data-value="small delicate eyes" onclick="selectChip(this)">小さい</div>
+            </div>
+          </div>
+
+          <div class="face-row">
+            <div class="face-row-label">目の特徴<br><span style="font-size:9px;color:#aaa;">任意・複数可</span></div>
+            <div class="chip-grid" id="eye-shape-grid">
+              <div class="chip" data-group="eye_shape" data-value="narrow almond-shaped eyes" onclick="toggleMultiChip(this)">細い</div>
+              <div class="chip" data-group="eye_shape" data-value="upturned eyes" onclick="toggleMultiChip(this)">吊り目</div>
+              <div class="chip" data-group="eye_shape" data-value="downturned gentle eyes" onclick="toggleMultiChip(this)">垂れ目</div>
+            </div>
+          </div>
+
+          <div class="face-row">
+            <div class="face-row-label">眉毛・太さ</div>
+            <div class="chip-grid">
+              <div class="chip selected" data-group="eyebrow_thickness" data-value="average thickness eyebrows" onclick="selectChip(this)">標準</div>
+              <div class="chip" data-group="eyebrow_thickness" data-value="thin eyebrows" onclick="selectChip(this)">細い</div>
+              <div class="chip" data-group="eyebrow_thickness" data-value="thick bold eyebrows" onclick="selectChip(this)">太い</div>
+            </div>
+          </div>
+
+          <div class="face-row">
+            <div class="face-row-label">眉毛・角度</div>
+            <div class="chip-grid">
+              <div class="chip selected" data-group="eyebrow_angle" data-value="straight natural eyebrow angle" onclick="selectChip(this)">標準</div>
+              <div class="chip" data-group="eyebrow_angle" data-value="sharply angled upswept eyebrows, outer ends higher than inner ends" onclick="selectChip(this)">吊り気味</div>
+              <div class="chip" data-group="eyebrow_angle" data-value="softly downward-slanting eyebrows, outer ends lower than inner ends" onclick="selectChip(this)">下がり気味</div>
+            </div>
+          </div>
+
+          <div class="face-row">
+            <div class="face-row-label">睫毛</div>
+            <div class="chip-grid">
+              <div class="chip selected" data-group="lashes" data-value="natural eyelashes" onclick="selectChip(this)">標準</div>
+              <div class="chip" data-group="lashes" data-value="long lush eyelashes" onclick="selectChip(this)">長い</div>
+              <div class="chip" data-group="lashes" data-value="short eyelashes" onclick="selectChip(this)">短い</div>
+            </div>
+          </div>
+
+          <div class="face-row">
+            <div class="face-row-label">鼻</div>
+            <div class="chip-grid">
+              <div class="chip selected" data-group="nose" data-value="average nose" onclick="selectChip(this)">標準</div>
+              <div class="chip" data-group="nose" data-value="high bridge nose" onclick="selectChip(this)">高い</div>
+              <div class="chip" data-group="nose" data-value="flat low nose" onclick="selectChip(this)">低い</div>
+            </div>
+          </div>
+
+          <div class="face-row">
+            <div class="face-row-label">唇</div>
+            <div class="chip-grid">
+              <div class="chip selected" data-group="lips" data-value="average lips" onclick="selectChip(this)">標準</div>
+              <div class="chip" data-group="lips" data-value="full thick lips" onclick="selectChip(this)">厚い</div>
+              <div class="chip" data-group="lips" data-value="thin lips" onclick="selectChip(this)">薄い</div>
+            </div>
+          </div>
+
+          <div class="face-row">
+            <div class="face-row-label">メイク</div>
+            <div class="chip-grid">
+              <div class="chip selected" data-group="makeup" data-value="no makeup, bare face" onclick="selectChip(this)">なし</div>
+              <div class="chip" data-group="makeup" data-value="natural subtle makeup" onclick="selectChip(this)">ナチュラル</div>
+              <div class="chip" data-group="makeup" data-value="full glam makeup" onclick="selectChip(this)">しっかり</div>
+            </div>
+          </div>
+
+          <div class="face-row">
+            <div class="face-row-label">目線</div>
+            <div class="chip-grid">
+              <div class="chip selected" data-group="gaze" data-value="direct camera gaze, looking straight into the camera" onclick="selectChip(this)">カメラ目線</div>
+              <div class="chip" data-group="gaze" data-value="slightly off-camera gaze, looking slightly away" onclick="selectChip(this)">少し外す</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 8. PROMPT -->
+      <div class="section">
+        <div class="section-header" onclick="toggleSection('prompt')">
+          <div class="section-num">8</div>
+          <div>
+            <div class="section-title">Extra Prompt <span class="section-title-ja">追加プロンプト</span></div>
+          </div>
+          <div class="section-toggle" id="toggle-prompt">▾</div>
+        </div>
+        <div class="section-body" id="body-prompt">
+          <textarea class="prompt-area" id="extra-prompt" placeholder="追加の指示を入力（任意）&#10;例: with short bob haircut, wearing sunglasses..."></textarea>
+          <div class="prompt-hint">※ 上記の選択内容と競合する場合、このプロンプトが優先されます。</div>
+        </div>
+      </div>
+
+      <!-- 9. BACKGROUND -->
+      <div class="section">
+        <div class="section-header" onclick="toggleSection('bg')">
+          <div class="section-num">9</div>
+          <div>
+            <div class="section-title">Background <span class="section-title-ja">背景</span></div>
+          </div>
+          <div class="section-toggle" id="toggle-bg">▾</div>
+        </div>
+        <div class="section-body" id="body-bg">
+          <div class="bg-grid" style="grid-template-columns: repeat(2, 1fr);">
+            <div class="bg-card selected" data-group="bg" data-value="pure white seamless studio background, white cyc wall, bright studio lighting illuminating the full body evenly, professional e-commerce photography" onclick="selectCard(this, 'bg')">
+              <div class="bg-preview" style="background: #ffffff; border-bottom: 1px solid #eee;">
+                <span style="font-size:10px; color:#bbb;">白ホリ</span>
+              </div>
+              <div class="bg-label">白ホリ<br>（スタジオ）</div>
+            </div>
+            <div class="bg-card" data-group="bg" data-value="light gray studio wall and floor background, seamless gray backdrop, soft gradient from light gray wall to slightly darker gray floor, bright professional studio lighting" onclick="selectCard(this, 'bg')">
+              <div class="bg-preview" style="background: linear-gradient(180deg, #d8d8d8 50%, #c0c0c0 100%);">
+              </div>
+              <div class="bg-label">ライトグレー<br>の壁と床</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 & 11. ASPECT RATIO & RESOLUTION -->
+      <div class="section">
+        <div class="section-header" onclick="toggleSection('output')">
+          <div class="section-num">10</div>
+          <div>
+            <div class="section-title">Output <span class="section-title-ja">出力設定</span></div>
+          </div>
+          <div class="section-toggle" id="toggle-output">▾</div>
+        </div>
+        <div class="section-body" id="body-output">
+          <div class="small-label" style="margin-bottom:10px;">アスペクト比</div>
+          <div class="ratio-grid" style="margin-bottom:16px;">
+            <div class="ratio-card" data-group="ratio" data-value="3:4" onclick="selectCard(this, 'ratio')">
+              <div class="ratio-visual" style="width:30px; height:40px;"></div>
+              <div class="ratio-text">3 : 4</div>
+            </div>
+            <div class="ratio-card selected" data-group="ratio" data-value="4:5" onclick="selectCard(this, 'ratio')">
+              <div class="ratio-visual" style="width:32px; height:40px;"></div>
+              <div class="ratio-text">4 : 5</div>
+            </div>
+            <div class="ratio-card" data-group="ratio" data-value="9:16" onclick="selectCard(this, 'ratio')">
+              <div class="ratio-visual" style="width:22px; height:40px;"></div>
+              <div class="ratio-text">9 : 16</div>
+            </div>
+          </div>
+          <div class="small-label" style="margin-bottom:10px;">解像度</div>
+          <div class="chip-grid">
+            <div class="chip" data-group="resolution" data-value="1K" onclick="selectChip(this)">1K</div>
+            <div class="chip selected" data-group="resolution" data-value="2K" onclick="selectChip(this)">2K</div>
+            <div class="chip" data-group="resolution" data-value="4K" onclick="selectChip(this)">4K</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /panel-inner -->
+
+    <!-- BOTTOM ACTIONS -->
+    <div class="bottom-actions">
+      <button class="btn btn-outline" onclick="generatePromptForOthers()">他AIサービス用プロンプトを生成</button>
+      <button class="btn btn-primary" id="generate-btn" onclick="generateImage()">
+        ▶ 生成する
+      </button>
+    </div>
+
+  </div><!-- /left-panel -->
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+    <div class="preview-wrapper">
+
+      <div class="error-msg" id="error-msg"></div>
+
+      <!-- PROMPT RESULT -->
+      <div class="prompt-result-box" id="prompt-result-box">
+        <div class="prompt-result-label">Generated Prompt for Other AI Services</div>
+        <div class="prompt-result-text" id="prompt-result-text"></div>
+        <button class="btn-copy" id="copy-btn" onclick="copyPrompt()">コピー</button>
+      </div>
+
+      <!-- PREVIEW -->
+      <div class="preview-area" id="preview-area">
+        <div class="loading-overlay" id="loading-overlay">
+          <div class="spinner"></div>
+          <div class="loading-text">GENERATING IMAGE...</div>
+        </div>
+        <div class="preview-placeholder" id="preview-placeholder">
+          <div class="preview-icon">🖼</div>
+          <div class="preview-title">AI-MODEL GENERATOR</div>
+          <div class="preview-desc">設定を選択して「生成する」を押すと、超フォトリアルなモデル画像が生成されます。<br><br>API KeyをヘッダーのAPI KEY NOT SETから設定してください。</div>
+        </div>
+        <img id="generated-image" alt="Generated model">
+      </div>
+
+      <div class="image-meta" id="image-meta"></div>
+
+      <div class="preview-controls">
+        <button class="btn-download" id="download-btn" onclick="downloadImage()">
+          ↓ &nbsp;ダウンロード
+        </button>
+        <button class="btn-regen" id="regen-btn" onclick="generateImage()">再生成</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== STATE ====================
+// Load API key from localStorage on startup (persists across page reloads)
+let apiKey = '';
+try {
+  apiKey = localStorage.getItem('ai_model_gen_apikey') || localStorage.getItem('dc_gemini_apikey') || '';
+} catch (e) {}
+let generatedImageData = null;
+let generatedImageMimeType = 'image/png';
+
+// Apply saved key to UI on load
+window.addEventListener('DOMContentLoaded', () => {
+  updateApiStatus();
+  if (apiKey) {
+    document.getElementById('api-key-input').value = apiKey;
+  }
+});
+const selections = {
+  race: 'Japanese',
+  gender: 'male',
+  body: 'average build',
+  pose: 'standing upright facing camera, feet hip-width apart, BOTH ARMS MUST BE VISIBLY SEPARATED from the torso — each arm hangs straight down at the sides with at least 10cm gap between the upper arm and the rib cage, NO part of the arms touches the body, upper arms point straight down away from hips, forearms hang vertical, hands open relaxed — the gap between arm and body must be clearly visible in the photograph',
+  shoes: 'black sneakers',
+  hair_length: 'short hair',
+  hair_texture: 'straight hair',
+  hair_bangs: 'no bangs',
+  hair_color: 'black hair',
+  eye_color: 'dark brown eyes',
+  face_shape: 'oval face shape',
+  eyelid: 'monolid eyes',
+  eye_size: 'average normal eyes',
+  eye_shape: [],
+  // multi-select, optional
+  eyebrow_thickness: 'average thickness eyebrows',
+  eyebrow_angle: 'straight natural eyebrow angle',
+  lashes: 'natural eyelashes',
+  nose: 'average nose',
+  lips: 'average lips',
+  makeup: 'no makeup, bare face',
+  gaze: 'direct camera gaze, looking straight into the camera',
+  bg: 'pure white seamless studio background, white cyc wall, bright studio lighting illuminating the full body evenly, professional e-commerce photography',
+  ratio: '4:5',
+  resolution: '2K'
+};
+
+// ==================== CHIP / CARD SELECTION ====================
+function selectChip(el) {
+  const group = el.dataset.group;
+  document.querySelectorAll("[data-group=\"".concat(group, "\"]")).forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selections[group] = el.dataset.value;
+}
+function selectCard(el, group) {
+  document.querySelectorAll("[data-group=\"".concat(group, "\"]")).forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selections[group] = el.dataset.value;
+}
+
+// Multi-select toggle (for eye_shape — optional, any number)
+function toggleMultiChip(el) {
+  const group = el.dataset.group;
+  el.classList.toggle('selected');
+  // Rebuild array from currently selected chips in this group
+  selections[group] = Array.from(document.querySelectorAll("[data-group=\"".concat(group, "\"].selected"))).map(c => c.dataset.value);
+}
+
+// ==================== SECTION TOGGLE ====================
+function toggleSection(id) {
+  const body = document.getElementById("body-".concat(id));
+  const toggle = document.getElementById("toggle-".concat(id));
+  body.classList.toggle('hidden');
+  toggle.classList.toggle('collapsed');
+}
+
+// ==================== API KEY ====================
+function openApiModal() {
+  document.getElementById('api-modal').classList.add('active');
+  document.getElementById('api-key-input').value = apiKey;
+  document.getElementById('api-test-result').textContent = '';
+  document.getElementById('api-test-result').className = 'api-test-result';
+}
+function saveApiKey() {
+  // Strip ALL whitespace including newlines, tabs, zero-width chars
+  apiKey = document.getElementById('api-key-input').value.replace(/\s/g, '');
+  if (apiKey) {
+    try {
+      localStorage.setItem('ai_model_gen_apikey', apiKey);
+    } catch (e) {}
+  } else {
+    localStorage.removeItem('ai_model_gen_apikey');
+  }
+  document.getElementById('api-modal').classList.remove('active');
+  updateApiStatus();
+}
+async function testApiKey() {
+  const rawKey = document.getElementById('api-key-input').value.replace(/\s/g, '');
+  if (!rawKey) {
+    setTestResult('error', 'APIキーを入力してください');
+    return;
+  }
+  setTestResult('testing', 'テスト中...');
+  try {
+    // Use a lightweight text call to verify the key
+    const url = "https://generativelanguage.googleapis.com/v1/models/gemini-2.5-flash:generateContent?key=".concat(encodeURIComponent(rawKey));
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        contents: [{
+          parts: [{
+            text: 'hi'
+          }]
+        }]
+      })
+    });
+    const data = await res.json();
+    if (res.ok) {
+      setTestResult('ok', '✓ APIキー有効です — 保存しました');
+      apiKey = rawKey;
+      localStorage.setItem('ai_model_gen_apikey', apiKey);
+      updateApiStatus();
+    } else {
+      var _data$error;
+      setTestResult('error', '✗ ' + ((data === null || data === void 0 || (_data$error = data.error) === null || _data$error === void 0 ? void 0 : _data$error.message) || "HTTP ".concat(res.status)));
+    }
+  } catch (e) {
+    setTestResult('error', '✗ ネットワークエラー: ' + e.message);
+  }
+}
+function setTestResult(state, msg) {
+  const el = document.getElementById('api-test-result');
+  el.textContent = msg;
+  el.className = 'api-test-result ' + state;
+}
+function updateApiStatus() {
+  const dot = document.getElementById('api-dot');
+  const text = document.getElementById('api-badge-text');
+  if (apiKey) {
+    dot.classList.add('connected');
+    text.textContent = 'API KEY SET';
+  } else {
+    dot.classList.remove('connected');
+    text.textContent = 'API KEY NOT SET';
+  }
+}
+
+// Close modal on overlay click
+document.getElementById('api-modal').addEventListener('click', function (e) {
+  if (e.target === this) this.classList.remove('active');
+});
+
+// ==================== PROMPT BUILDER ====================
+function buildPrompt() {
+  const age = document.getElementById('input-age').value || '25';
+  const height = document.getElementById('input-height').value || '170';
+  const extraPrompt = document.getElementById('extra-prompt').value.trim();
+  const resolution = selections.resolution;
+
+  // Calculate proportional body description based on height
+  const h = parseInt(height);
+  let heightDesc = '';
+  if (h <= 155) heightDesc = 'petite stature, short height';else if (h <= 165) heightDesc = 'below average height';else if (h <= 175) heightDesc = 'average height';else if (h <= 185) heightDesc = 'tall stature';else heightDesc = 'very tall stature';
+  let genderHint = selections.gender === 'female' ? 'female woman model, ' : 'male man model, ';
+
+  // ── FACE RANDOMIZER v5 — 4 approaches ──────────────────────────────────
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const rng = (min, max) => (Math.random() * (max - min) + min).toFixed(1);
+
+  // ── Approach 1: Random name + personality keyword
+  const namesByRace = {
+    'Japanese': ['Aiko', 'Yuna', 'Haruki', 'Sota', 'Mizuki', 'Ren', 'Hana', 'Kaito', 'Noa', 'Yuki', 'Sora', 'Mei', 'Riku', 'Emi', 'Tsubasa', 'Koharu', 'Daiki', 'Sakura', 'Ryota', 'Asahi'],
+    'East Asian': ['Meilin', 'Jinho', 'Xiuying', 'Junho', 'Chaeyeon', 'Mingyu', 'Siyeon', 'Jaewon', 'Yiting', 'Seojun', 'Hyunwoo', 'Baekhyun', 'Sumin', 'Taewoo', 'Naeun', 'Jihoon', 'Yeonwoo', 'Donghyun', 'Chaerin', 'Sungjin'],
+    'Caucasian': ['Emma', 'Liam', 'Sophia', 'Noah', 'Olivia', 'Lucas', 'Ava', 'Mason', 'Isabella', 'Ethan', 'Mia', 'Aiden', 'Charlotte', 'James', 'Amelia', 'Logan', 'Harper', 'Jackson', 'Evelyn', 'Sebastian'],
+    'Black': ['Zara', 'Malik', 'Amara', 'Kofi', 'Imani', 'Jabari', 'Nia', 'Kwame', 'Adaeze', 'Theo', 'Naomi', 'Darius', 'Chisom', 'Leon', 'Fatima', 'Jordan', 'Ayana', 'Marcus', 'Sade', 'Elijah']
+  };
+  const personalityKW = ['intellectual', 'cheerful', 'mysterious', 'introverted', 'confident', 'calm', 'vibrant', 'serene', 'bold', 'gentle', 'stoic', 'expressive', 'dreamy', 'intense', 'radiant'];
+  const modelName = pick(namesByRace[selections.race] || namesByRace['Japanese']);
+  const personality = pick(personalityKW);
+
+  // ── Approach 2: Structural geometry (no overlap with user selections)
+  const ipd = rng(58, 72);
+  const faceRatio = rng(0.63, 0.90);
+  const jawAngle = rng(82, 132);
+  const geoPool = [pick(['very narrow face', 'broad wide face', 'medium-width face', 'elongated narrow face', 'compact round face', 'wide heart-shaped face', 'angular diamond face']), pick(['very high prominent cheekbones', 'flat low cheekbones', 'wide flared cheekbones', 'soft undefined cheekbones', 'chubby full cheeks', 'hollowed angular cheeks', 'strong sculpted cheekbones']), pick(['wide-set eyes', 'close-set eyes', 'normally-spaced eyes', 'slightly wide-set', 'slightly close-set']), pick(['strong prominent chin', 'receding soft chin', 'round soft chin', 'pointy sharp chin', 'wide square jaw', 'small delicate chin', 'neutral medium chin']), pick(['high broad forehead', 'low narrow forehead', 'medium forehead', 'wide flat forehead', 'compact low forehead', 'tall rounded forehead'])];
+
+  // Approach 2 extras: mixed heritage / asymmetry / distinctive features
+  const heritageHints = ['', '', '',
+  // mostly empty to apply ~33% of the time
+  'with subtle mixed-heritage facial hints', 'with slight natural facial asymmetry', 'with distinctive characteristic features', 'with unique ethnic blend facial traits', 'with naturally asymmetric balance'];
+  const heritageHint = pick(heritageHints);
+
+  // Skin tone by race
+  const skinTones = {
+    'Japanese': ['porcelain white fair skin', 'light warm beige skin', 'medium ivory skin', 'warm golden skin tone', 'light tan skin'],
+    'East Asian': ['fair cool-toned skin', 'light golden skin', 'warm medium skin', 'ivory beige skin', 'medium light tan skin'],
+    'Caucasian': ['pale pinkish-fair skin', 'light rosy skin', 'warm beige skin', 'olive Mediterranean skin', 'medium tan skin'],
+    'Black': ['very deep ebony skin', 'deep rich brown skin', 'warm medium brown skin', 'chestnut brown skin', 'warm golden-brown skin']
+  };
+  const skinDesc = pick(skinTones[selections.race] || skinTones['Japanese']);
+
+  // ── Approach 3: Random lighting + lens focal length
+  const lightingVariants = ['bright flat e-commerce studio lighting', 'soft diffused window-style studio light', 'high-key white studio with gentle fill', 'clean overhead softbox studio lighting', 'subtle side-key studio light with soft fill', 'bright ring-light style even illumination'];
+  const lensVariants = ['85mm portrait lens f/8', '80mm lens f/8', '100mm macro lens f/8', '90mm lens f/8', '75mm lens f/7.1'];
+  const lightingChoice = pick(lightingVariants);
+  const lensChoice = pick(lensVariants);
+
+  // ── Approach 4: UUID / unique identity ref
+  const faceSeed = Math.floor(Math.random() * 99999999);
+  const uuid = 'xxxxxxxx-xxxx-4xxx-yxxx'.replace(/[xy]/g, c => {
+    const r = Math.random() * 16 | 0;
+    return (c === 'x' ? r : r & 0x3 | 0x8).toString(16);
+  });
+  const timestamp = Date.now();
+  const randomGeoDesc = "face W/H ratio ".concat(faceRatio, ", IPD ").concat(ipd, "mm, jaw ").concat(jawAngle, "°, ").concat(geoPool.join(', '), ", ").concat(skinDesc).concat(heritageHint ? ', ' + heritageHint : '');
+
+  // Eye description: combine size + optional shape tags
+  const eyeShapeArr = Array.isArray(selections.eye_shape) ? selections.eye_shape : [];
+  const eyeDesc = eyeShapeArr.length > 0 ? "".concat(selections.eye_size, " with ").concat(eyeShapeArr.join(' and ')) : selections.eye_size;
+
+  // Hair description — skip texture/bangs if shaved
+  const isShaved = selections.hair_length.includes('bald') || selections.hair_length.includes('buzz cut');
+  const hairDesc = isShaved ? selections.hair_length : "".concat(selections.hair_length, ", ").concat(selections.hair_texture, ", ").concat(selections.hair_bangs);
+  const prompt = "uid:".concat(uuid, " seed:").concat(faceSeed, " t:").concat(timestamp, "\nSINGLE IMAGE ONLY — no grid, no collage, no variations.\n\nUltra-photorealistic professional e-commerce fashion photography. Subject: a completely fictional person named ").concat(modelName, " — ").concat(personality, " expression — ").concat(selections.race, " ").concat(genderHint).concat(age, " years old, ").concat(heightDesc, " ").concat(h, "cm, ").concat(selections.body, ".\n\nUNIQUE FACIAL GEOMETRY (define this individual's structure): ").concat(randomGeoDesc, ".\n\nUSER-SPECIFIED FEATURES — MUST BE RENDERED EXACTLY — HIGHEST PRIORITY — DO NOT SUBSTITUTE:\n• Face shape: ").concat(selections.face_shape, "\n• Eyelid type: ").concat(selections.eyelid, "\n• Eyes: ").concat(eyeDesc, " — reproduce exactly\n• Eye color: ").concat(selections.eye_color, "\n• Eyebrows: ").concat(selections.eyebrow_thickness, ", ").concat(selections.eyebrow_angle, "\n• Eyelashes: ").concat(selections.lashes, "\n• Nose: ").concat(selections.nose, " — reproduce exactly, do not change\n• Lips: ").concat(selections.lips, " — reproduce exactly, do not change\n• Makeup: ").concat(selections.makeup, "\n\nHAIR: ").concat(hairDesc, ", ").concat(selections.hair_color, ".\n\nOUTFIT: Black tight sleeveless T-shirt (crew neck, full length to waist). Black tight short shorts (above mid-thigh). ").concat(selections.shoes, ".\n\nPOSE: ").concat(selections.pose, "\n\nLIGHTING: ").concat(lightingChoice, ", full body illuminated head to toe, soft ground shadow under feet, catchlights in eyes.\n\nGAZE: ").concat(selections.gaze, ".\n\nBACKGROUND — DO NOT CHANGE: ").concat(selections.bg, "\n\nCAMERA: Full body head to toe in frame, subject centered, eye-level, Phase One ").concat(lensChoice, " ISO100, ").concat(resolution, ", tack-sharp entire body.\n\n").concat(extraPrompt ? "OVERRIDE (highest priority): ".concat(extraPrompt) : '', "\n\nFictional AI-generated person. Single image. unique identity ref ").concat(uuid).trim();
+  return prompt;
+}
+
+// ==================== GENERATE PROMPT FOR OTHER AI ====================
+async function generatePromptForOthers() {
+  const box = document.getElementById('prompt-result-box');
+  const text = document.getElementById('prompt-result-text');
+  const btn = document.getElementById('copy-btn');
+
+  // Always build the full JS prompt first — this is the stable fallback
+  const basePrompt = buildPromptForExport();
+  box.classList.add('visible');
+  text.textContent = '生成中...';
+  btn.style.display = 'none';
+  box.scrollIntoView({
+    behavior: 'smooth',
+    block: 'nearest'
+  });
+  if (!apiKey) {
+    // No API key — just show the JS-built prompt directly
+    text.textContent = basePrompt;
+    btn.style.display = '';
+    return;
+  }
+  try {
+    var _data$error2, _data$candidates;
+    const PROMPT_MODEL = 'gemini-2.5-flash';
+    const url = "https://generativelanguage.googleapis.com/v1/models/".concat(PROMPT_MODEL, ":generateContent?key=").concat(encodeURIComponent(apiKey));
+    const systemInstruction = "You are a professional AI image generation prompt engineer specializing in ultra-photorealistic fashion model photography.\nYour task: rewrite the provided specification into a single, highly detailed English prompt optimized for Midjourney, DALL-E, Stable Diffusion, and Firefly.\nCRITICAL RULES — MUST FOLLOW ALL:\n- Output ONLY the final prompt — no preamble, no explanation, no markdown, no labels, no headers, no line breaks between sections\n- The output MUST be at least 300 words and include ALL details from the input specification without exception\n- PRESERVE the BACKGROUND specification EXACTLY as written — do not change it to an outdoor scene, room, or anything else\n- PRESERVE the POSE specification EXACTLY as written — describe it in full detail including arm and leg positions\n- Include explicit instruction: \"single image only, no grid, no collage, no multiple variations\"\n- Do NOT omit any physical feature, hairstyle, outfit detail, lighting, or technical spec\n- Write as flowing comma-separated descriptors or prose — never use bullet points, labels, or section headers";
+    const body = {
+      system_instruction: {
+        parts: [{
+          text: systemInstruction
+        }]
+      },
+      contents: [{
+        parts: [{
+          text: "Rewrite ALL of the following specifications into a complete, detailed image generation prompt. Do not shorten or omit anything:\n\n".concat(basePrompt)
+        }]
+      }],
+      generationConfig: {
+        temperature: 0.4,
+        maxOutputTokens: 2048
+      }
+    };
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(body)
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error((data === null || data === void 0 || (_data$error2 = data.error) === null || _data$error2 === void 0 ? void 0 : _data$error2.message) || "HTTP ".concat(response.status));
+    const rawOutput = (data === null || data === void 0 || (_data$candidates = data.candidates) === null || _data$candidates === void 0 || (_data$candidates = _data$candidates[0]) === null || _data$candidates === void 0 || (_data$candidates = _data$candidates.content) === null || _data$candidates === void 0 || (_data$candidates = _data$candidates.parts) === null || _data$candidates === void 0 || (_data$candidates = _data$candidates[0]) === null || _data$candidates === void 0 ? void 0 : _data$candidates.text) || '';
+    // If API output is suspiciously short (< 200 chars), fall back to JS prompt
+    const finalPrompt = rawOutput.trim().length > 200 ? rawOutput.trim() : basePrompt;
+    text.textContent = finalPrompt;
+  } catch (err) {
+    // Always fall back to the complete JS-built prompt
+    text.textContent = basePrompt;
+  }
+  btn.style.display = '';
+  btn.textContent = 'コピー';
+  btn.classList.remove('copied');
+}
+
+// Separate export prompt builder — no random tokens, clean and complete
+function buildPromptForExport() {
+  const age = document.getElementById('input-age').value || '25';
+  const height = document.getElementById('input-height').value || '170';
+  const extraPrompt = document.getElementById('extra-prompt').value.trim();
+  const h = parseInt(height);
+  let heightDesc = '';
+  if (h <= 155) heightDesc = 'petite stature, short height';else if (h <= 165) heightDesc = 'below average height';else if (h <= 175) heightDesc = 'average height';else if (h <= 185) heightDesc = 'tall stature';else heightDesc = 'very tall stature';
+  const genderHint = selections.gender === 'female' ? 'female woman model' : 'male man model';
+  const isShaved = selections.hair_length.includes('bald') || selections.hair_length.includes('buzz cut');
+  const hairDesc = isShaved ? selections.hair_length : "".concat(selections.hair_length, ", ").concat(selections.hair_texture, ", ").concat(selections.hair_bangs);
+  return "IMPORTANT: Single image only — do NOT generate multiple images, grid, collage, or variations. ONE photograph only.\n\nUltra-photorealistic, hyperrealistic professional e-commerce fashion photography of a completely fictional, non-existent ".concat(selections.race, " ").concat(genderHint, ", ").concat(age, " years old, ").concat(heightDesc, " (").concat(h, "cm tall), ").concat(selections.body, ".\n\nFACE & APPEARANCE: Completely fictional synthetic person who does not exist in real life — ").concat(selections.face_shape, ", ").concat(selections.eyelid, ", ").concat(selections.eye_size, ", ").concat(selections.eye_color, ", ").concat(selections.eyebrow, ", ").concat(selections.lashes, ", ").concat(selections.nose, ", ").concat(selections.lips, ", ").concat(selections.makeup, ". Photorealistic skin texture with natural pores.\n\nHAIR: ").concat(hairDesc, ", ").concat(selections.hair_color, ".\n\nOUTFIT: Wearing a black tight sleeveless T-shirt (form-fitting, ribbed fabric) and black tight short shorts (form-fitting, above mid-thigh). Footwear: ").concat(selections.shoes, ".\n\nPOSE (MUST follow exactly — do not change): ").concat(selections.pose, ". Full-body shot from head to toe, entire figure visible including feet and shoes, perfectly centered in frame, facing directly forward toward camera, eye-level camera angle.\n\nLIGHTING & SHADOW: Professional studio lighting with bright, even illumination across the entire body, natural ground shadow beneath the feet, catchlights visible in eyes, no harsh shadows, clean studio light.\n\nGAZE: ").concat(selections.gaze, ".\n\nBACKGROUND (MUST follow exactly — do not change): ").concat(selections.bg, "\n\nTECHNICAL QUALITY: Phase One medium format digital camera, 80mm portrait lens, f/8, ISO 100, tack-sharp focus, photorealistic skin with visible pores and hair strands, fabric texture visible, professional color grading, ").concat(selections.resolution, " resolution.\n\n").concat(extraPrompt ? "ADDITIONAL (HIGHEST PRIORITY): ".concat(extraPrompt) : '', "\n\nCompletely synthetic AI-generated fictional person, no real person depicted, safe for commercial use. ONE single image only.").trim();
+}
+function copyPrompt() {
+  const text = document.getElementById('prompt-result-text').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copy-btn');
+    btn.textContent = '✓ コピー完了';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'コピー';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+
+// ==================== GENERATE IMAGE ====================
+// Use gemini-3.1-flash-image exclusively
+const IMAGE_MODEL_ID = 'gemini-3.1-flash-image';
+// Keep IMAGE_MODELS as single-element array so generateImage loop works unchanged
+const IMAGE_MODELS = [{
+  id: IMAGE_MODEL_ID,
+  label: 'Nano Banana 2 (gemini-3.1-flash-image)'
+}];
+async function tryModel(modelInfo, prompt, aspectRatio, imageSize) {
+  const url = "https://generativelanguage.googleapis.com/v1/models/".concat(modelInfo.id, ":generateContent?key=").concat(encodeURIComponent(apiKey));
+  // v1 endpoint: embed aspect ratio and resolution in the prompt text
+  const sizeHint = "Output image aspect ratio: ".concat(aspectRatio, ". Target resolution: ").concat(imageSize, ".");
+  const fullPrompt = prompt + "\n\n" + sizeHint;
+  const body = {
+    contents: [{
+      parts: [{
+        text: fullPrompt
+      }]
+    }]
+  };
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(body)
+  });
+  const data = await response.json();
+  if (!response.ok) {
+    var _data$error3;
+    const errMsg = (data === null || data === void 0 || (_data$error3 = data.error) === null || _data$error3 === void 0 ? void 0 : _data$error3.message) || "HTTP ".concat(response.status);
+    throw new Error(errMsg);
+  }
+  return data;
+}
+async function generateImage() {
+  if (!apiKey) {
+    showError('APIキーが設定されていません。ヘッダーの「API KEY NOT SET」をクリックして設定してください。');
+    openApiModal();
+    return;
+  }
+  hideError();
+  setLoading(true);
+  document.getElementById('preview-placeholder').style.display = 'none';
+  document.getElementById('generated-image').style.display = 'none';
+  document.getElementById('download-btn').classList.remove('visible');
+  document.getElementById('regen-btn').classList.remove('visible');
+  document.getElementById('image-meta').classList.remove('visible');
+  updateLoadingText('GENERATING IMAGE...');
+  const prompt = buildPrompt();
+  const aspectRatio = selections.ratio || '4:5';
+  const imageSize = selections.resolution || '2K';
+  let data = null;
+  let usedModel = null;
+  const errors = [];
+  for (const modelInfo of IMAGE_MODELS) {
+    try {
+      updateLoadingText('GENERATING IMAGE...');
+      data = await tryModel(modelInfo, prompt, aspectRatio, imageSize);
+      usedModel = modelInfo;
+      break; // success
+    } catch (err) {
+      errors.push("[".concat(modelInfo.id, "]: ").concat(err.message));
+      // If it's a hard auth error on a non-preview-access issue, keep trying
+      // If all models fail we'll surface the errors below
+    }
+  }
+  if (!data) {
+    setLoading(false);
+    showError('生成に失敗しました。\n\nエラー: ' + errors.join('\n') + '\n\n▶ 対処方法:\n' + '① "API Key not found": APIキーの設定を確認 (Google Cloud Console でHTTPリファラー制限があれば解除)\n' + '② Google AI Studio (aistudio.google.com) でAPIキーを再確認\n' + '③ 画像生成は有料課金 (Pay-as-you-go) が必要です');
+    document.getElementById('preview-placeholder').style.display = 'flex';
+    return;
+  }
+  try {
+    var _data;
+    // Extract image from response
+    let imageData = null;
+    let mimeType = 'image/png';
+    const parts = ((_data = data) === null || _data === void 0 || (_data = _data.candidates) === null || _data === void 0 || (_data = _data[0]) === null || _data === void 0 || (_data = _data.content) === null || _data === void 0 ? void 0 : _data.parts) || [];
+    for (const part of parts) {
+      if (part.inlineData) {
+        imageData = part.inlineData.data;
+        mimeType = part.inlineData.mimeType || 'image/png';
+        break;
+      }
+    }
+    if (!imageData) {
+      var _data2;
+      const candidates = ((_data2 = data) === null || _data2 === void 0 ? void 0 : _data2.candidates) || [];
+      for (const cand of candidates) {
+        for (const part of (cand === null || cand === void 0 || (_cand$content = cand.content) === null || _cand$content === void 0 ? void 0 : _cand$content.parts) || []) {
+          var _cand$content;
+          if (part.inlineData) {
+            imageData = part.inlineData.data;
+            mimeType = part.inlineData.mimeType || 'image/png';
+            break;
+          }
+        }
+        if (imageData) break;
+      }
+    }
+    if (!imageData) {
+      const textParts = parts.filter(p => p.text).map(p => p.text).join(' ');
+      throw new Error('画像データが返却されませんでした。' + (textParts ? " モデル応答: ".concat(textParts.substring(0, 200)) : ''));
+    }
+    generatedImageData = imageData;
+    generatedImageMimeType = mimeType;
+    const imgEl = document.getElementById('generated-image');
+    imgEl.src = "data:".concat(mimeType, ";base64,").concat(imageData);
+    imgEl.style.display = 'block';
+
+    // Set preview area height based on ratio
+    const ratio = selections.ratio;
+    const previewArea = document.getElementById('preview-area');
+    if (ratio === '9:16') previewArea.style.minHeight = '600px';else if (ratio === '4:5') previewArea.style.minHeight = '500px';else previewArea.style.minHeight = '480px';
+    document.getElementById('download-btn').classList.add('visible');
+    document.getElementById('regen-btn').classList.add('visible');
+    const age = document.getElementById('input-age').value || '25';
+    const height = document.getElementById('input-height').value || '170';
+    const genderLabel = selections.gender === 'female' ? '女性' : '男性';
+    const meta = document.getElementById('image-meta');
+    meta.textContent = "".concat(selections.race, " • ").concat(genderLabel, " • ").concat(age, "歳 • ").concat(height, "cm • ").concat(selections.ratio, " • ").concat(selections.resolution, " • ").concat(usedModel.id, " • ").concat(new Date().toLocaleTimeString('ja-JP'));
+    meta.classList.add('visible');
+  } catch (err) {
+    console.error(err);
+    showError("生成エラー: ".concat(err.message));
+    document.getElementById('preview-placeholder').style.display = 'flex';
+  } finally {
+    setLoading(false);
+  }
+}
+
+// ==================== DOWNLOAD ====================
+function downloadImage() {
+  if (!generatedImageData) return;
+  const ext = generatedImageMimeType.includes('png') ? 'png' : 'jpg';
+  const a = document.createElement('a');
+  a.href = "data:".concat(generatedImageMimeType, ";base64,").concat(generatedImageData);
+  const ts = new Date().toISOString().replace(/[:.]/g, '-').substring(0, 19);
+  a.download = "ai-model-".concat(ts, ".").concat(ext);
+  a.click();
+}
+
+// ==================== HELPERS ====================
+function updateLoadingText(msg) {
+  const el = document.querySelector('.loading-text');
+  if (el) el.textContent = msg;
+}
+function setLoading(active) {
+  const overlay = document.getElementById('loading-overlay');
+  const btn = document.getElementById('generate-btn');
+  if (active) {
+    overlay.classList.add('active');
+    btn.disabled = true;
+    btn.textContent = '生成中...';
+  } else {
+    overlay.classList.remove('active');
+    btn.disabled = false;
+    btn.textContent = '▶ 生成する';
+  }
+}
+function showError(msg) {
+  const el = document.getElementById('error-msg');
+  el.textContent = msg;
+  el.classList.add('visible');
+  el.scrollIntoView({
+    behavior: 'smooth',
+    block: 'nearest'
+  });
+}
+function hideError() {
+  document.getElementById('error-msg').classList.remove('visible');
+}
+
+// === RECEIVE API KEY FROM PARENT ===
+window.addEventListener('message', function (e) {
+  if (e.data && e.data.type === 'setApiKey' && e.data.key) {
+    apiKey = e.data.key;
+    try {
+      localStorage.setItem('aimodel_apikey', apiKey);
+    } catch (e) {}
+    document.getElementById('api-dot').classList.add('connected');
+    document.getElementById('api-badge-text').textContent = 'API KEY SET';
+  }
+});
+// Request API key from parent on load
+if (window.parent !== window) {
+  window.parent.postMessage({
+    type: 'requestApiKey'
+  }, '*');
+}
+</script>
+</body>
+</html>
